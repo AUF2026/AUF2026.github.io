@@ -1,0 +1,3087 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AUF2026/FDM — Dossier Faure</title>
+
+<style>
+:root {
+  --bg: #0b1020;
+  --panel: #131c30;
+  --panel2: #1b2940;
+  --text: #e9effb;
+  --muted: #a9b8ce;
+  --line: #30415c;
+  --accent: #64d5c2;
+  --blue: #82b5ff;
+  --gold: #f2c879;
+  --red: #ff8c91;
+  --green: #80d9a8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, Arial, sans-serif;
+  line-height: 1.65;
+}
+
+header {
+  padding: 55px 24px;
+  background: linear-gradient(130deg,#142c42,#172039,#102d35);
+  border-bottom: 1px solid var(--line);
+}
+
+.container {
+  max-width: 1180px;
+  margin: auto;
+  padding: 0 22px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-weight: 800;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+
+h1 {
+  font-size: clamp(30px,5vw,48px);
+  line-height: 1.15;
+  margin: 14px 0;
+}
+
+h2 {
+  font-size: 25px;
+  margin-top: 0;
+}
+
+h3 {
+  font-size: 19px;
+  margin-top: 25px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 18px;
+  max-width: 850px;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #10192aee;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  padding: 10px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+}
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+nav a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+main {
+  max-width: 1180px;
+  margin: auto;
+  padding: 30px 22px 80px;
+}
+
+section {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 27px;
+  margin: 22px 0;
+  scroll-margin-top: 75px;
+}
+
+.section-number {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.lead {
+  font-size: 17px;
+  color: #dce8f6;
+}
+
+.muted, .small {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 12px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 14px;
+}
+
+.card {
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  padding: 17px;
+  border-radius: 11px;
+}
+
+.card strong {
+  color: var(--accent);
+}
+
+.formula {
+  background: #091321;
+  border: 1px solid #344d68;
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 15px 18px;
+  margin: 15px 0;
+  overflow-x: auto;
+  font: 17px/1.8 Georgia,serif;
+}
+
+.center {
+  text-align: center;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+  font-size: 13px;
+}
+
+th, td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+
+th {
+  background: #1b2b43;
+  color: var(--accent);
+}
+
+th:first-child, td:first-child {
+  text-align: left;
+}
+
+tr:hover td {
+  background: #ffffff08;
+}
+
+.callout {
+  border-left: 3px solid var(--gold);
+  padding: 12px 16px;
+  background: #282519;
+  border-radius: 5px;
+  margin: 15px 0;
+}
+
+button {
+  background: #205b62;
+  color: white;
+  border: 1px solid #397f83;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+button:hover {
+  background: #287b7c;
+}
+
+input, select, textarea {
+  background: #091321;
+  color: var(--text);
+  border: 1px solid #40516a;
+  border-radius: 7px;
+  padding: 10px;
+  width: 100%;
+  font: inherit;
+}
+
+label {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin: 10px 0 4px;
+}
+
+.metric {
+  font-size: 27px;
+  font-weight: 750;
+  color: var(--accent);
+}
+
+.metric-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+details {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  margin: 12px 0;
+}
+
+summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 650;
+}
+
+canvas {
+  width: 100%;
+  max-height: 360px;
+  background: #0b1525;
+  border-radius: 9px;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 30px;
+  text-align: center;
+  color: var(--muted);
+}
+
+@media(max-width:600px) {
+  section {
+    padding: 17px;
+  }
+
+  main {
+    padding: 15px 12px;
+  }
+
+  th, td {
+    padding: 8px;
+    font-size: 12px;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+
+  nav, button {
+    display: none;
+  }
+
+  section, .card {
+    background: white;
+    color: black;
+    border-color: #aaa;
+    break-inside: avoid;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container">
+
+<div class="eyebrow">
+DOSSIER SCIENTIFICO · AUF2026 · FDM
+</div>
+
+<h1>Framework AUF2026/FDM</h1>
+
+<p class="subtitle">
+Firme informative minime, equivalenze predittive,
+inversione differenziale dei residui e operatori
+multidominio per la ricostruzione strutturale
+dei sistemi complessi.
+</p>
+
+<p class="muted">
+Dossier Faure · Relazioni 962.2 – 963.3
+</p>
+
+<div class="grid">
+
+<div class="card">
+<strong>Fondamento</strong>
+<br>
+Firme informative minime sufficienti
+</div>
+
+<div class="card">
+<strong>Metodo</strong>
+<br>
+Inversione differenziale dei residui
+</div>
+
+<div class="card">
+<strong>Operatori</strong>
+<br>
+FDM · K · P · J · L · Q · ORCF
+</div>
+
+<div class="card">
+<strong>Obiettivo</strong>
+<br>
+Ricostruzione e previsione strutturale
+</div>
+
+</div>
+</div>
+</header>
+
+<nav>
+<a href="#abstract">Abstract</a>
+<a href="#teoria">Fondamenti</a>
+<a href="#firme">Firme nucleari</a>
+<a href="#inversione">962.2</a>
+<a href="#orcf">963.3 ORCF</a>
+<a href="#calcolo">Calcolatori</a>
+<a href="#residui">Residui</a>
+<a href="#validazione">Validazione</a>
+<a href="#conclusioni">Conclusioni</a>
+</nav>
+
+<main>
+
+
+<section id="abstract">
+
+<div class="section-number">01 · ABSTRACT</div>
+
+<h2>Abstract scientifico</h2>
+
+<p class="lead">
+AUF2026/FDM: firme informative minime, equivalenze predittive e operatori multidominio per la ricostruzione strutturale di sistemi complessi.
+</p>
+
+<p>
+Il framework AUF2026/FDM sviluppa una struttura matematica e operativa per identificare le informazioni minime necessarie alla determinazione degli esiti osservabili di sistemi complessi.
+</p>
+
+<p>
+Il nucleo teorico è costituito dalla nozione di firma informativa minima sufficiente, formalizzata mediante relazioni di equivalenza e inclusioni fra nuclei funzionali.
+</p>
+
+<div class="formula center">
+ker(S) ⊆ ker(H)
+<br><br>
+ker(S) = ker(H)
+</div>
+
+<p>
+La prima relazione esprime la sufficienza della rappresentazione S rispetto all'esito H. La seconda esprime la minimalità della rappresentazione rispetto all'esito considerato.
+</p>
+
+<p>
+Sul piano applicativo AUF2026/FDM introduce operatori differenziali discreti costruiti sulle superfici delle masse nucleari:
+</p>
+
+<div class="formula center">
+C<sub>N</sub> = Δ<sub>N</sub><sup>2</sup>M
+<br>
+K = −Δ<sub>Z</sub>C<sub>N</sub>
+<br>
+P = Δ<sub>Z</sub><sup>2</sup>C<sub>N</sub>
+</div>
+
+<p>
+L'applicazione delle medesime definizioni nelle regioni N=28, 50, 82 e 126 ha prodotto la ricorrenza della firma qualitativa:
+</p>
+
+<div class="formula center">
+S<sub>K</sub> = (+1, −1)
+</div>
+
+<h3>Firme quantitative registrate</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Regione</th>
+<th>K₁ (keV)</th>
+<th>K₂ (keV)</th>
+<th>P (keV)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N=28</td>
+<td>+71,063</td>
+<td>−2385,992</td>
+<td>+2457,055</td>
+</tr>
+<tr>
+<td>N=50</td>
+<td>+181,533</td>
+<td>−762,657</td>
+<td>+944,190</td>
+</tr>
+<tr>
+<td>N=82</td>
+<td>+329,859</td>
+<td>−659,303</td>
+<td>+989,162</td>
+</tr>
+<tr>
+<td>N=126</td>
+<td>+79,937</td>
+<td>−384,817</td>
+<td>+464,754</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>
+La Relazione 962.2 introduce il Principio Faure di inversione differenziale: la discrepanza fra osservazione e ricostruzione viene utilizzata per estrarre l'operatore differenziale che rappresenta l'informazione non inclusa nella ricostruzione precedente.
+</p>
+
+<p>
+La gerarchia risultante comprende gli operatori:
+</p>
+
+<div class="formula center">
+J = Δ<sub>Z</sub><sup>3</sup>C<sub>N</sub>
+<br>
+L = Δ<sub>Z</sub><sup>4</sup>C<sub>N</sub>
+<br>
+Q = Δ<sub>Z</sub><sup>5</sup>C<sub>N</sub>
+</div>
+
+<p>
+La Relazione 963.3 introduce l'Operatore di Ricostruzione Complementare Faure (ORCF), basato sulla decomposizione locale in livello, pendenza e curvatura.
+</p>
+
+<div class="formula center">
+M(Z,j) = a(Z) + b(Z)j + c(Z)j²
+<br><br>
+A<sub>F</sub> = Δ<sub>Z</sub>a
+<br>
+B<sub>F</sub> = Δ<sub>Z</sub>b
+<br>
+C<sub>F</sub> = Δ<sub>Z</sub>c
+</div>
+
+<p>
+Il programma comprende inoltre una previsione quantitativa indipendente su Ni-56, con errore registrato di 1,749 MeV e riduzione del 45,3% rispetto alla baseline adottata.
+</p>
+
+<p>
+Il framework integra analisi differenziale dei residui, confronti con FRDM2012 e HFB-24, verifiche cieche, controlli ripetuti e applicazioni multidominio.
+</p>
+
+<div class="callout">
+<strong>Principio fondamentale Faure.</strong>
+La discrepanza non viene eliminata mediante una correzione arbitraria: viene analizzata per estrarne la struttura differenziale, seguirne l'evoluzione e utilizzare l'informazione ottenuta nella ricostruzione e nella previsione.
+</div>
+
+</section>
+
+
+<section id="teoria">
+
+<div class="section-number">02 · FONDAMENTI TEORICI</div>
+
+<h2>Firme informative minime sufficienti</h2>
+
+<p>
+Sia X lo spazio degli stati di un sistema, S una rappresentazione informativa e H un esito osservabile.
+</p>
+
+<div class="formula">
+S : X → Y
+<br>
+H : X → Z
+</div>
+
+<h3>2.1 Sufficienza informativa</h3>
+
+<p>
+La rappresentazione S è sufficiente per determinare H quando due stati indistinguibili attraverso S non possono produrre esiti differenti attraverso H.
+</p>
+
+<div class="formula center">
+ker(S) ⊆ ker(H)
+</div>
+
+<p>
+L'inclusione significa che ogni equivalenza introdotta dalla rappresentazione S è compatibile con le equivalenze dell'esito H.
+</p>
+
+<h3>2.2 Minimalità</h3>
+
+<p>
+La rappresentazione è minima rispetto all'esito considerato quando conserva esattamente le distinzioni necessarie, senza ulteriori distinzioni informative.
+</p>
+
+<div class="formula center">
+ker(S) = ker(H)
+</div>
+
+<h3>2.3 Conseguenze strutturali</h3>
+
+<div class="grid">
+
+<div class="card">
+<strong>Equivalenza osservativa</strong>
+<p>
+Stati differenti possono appartenere alla stessa classe quando producono lo stesso esito osservabile.
+</p>
+</div>
+
+<div class="card">
+<strong>Compressione informativa</strong>
+<p>
+La rappresentazione conserva soltanto le distinzioni necessarie alla determinazione dell'esito.
+</p>
+</div>
+
+<div class="card">
+<strong>Firma predittiva</strong>
+<p>
+La firma contiene l'informazione sufficiente a determinare l'esito considerato.
+</p>
+</div>
+
+<div class="card">
+<strong>Rappresentazione indotta</strong>
+<p>
+Le equivalenze osservabili generano una descrizione ridotta della dinamica.
+</p>
+</div>
+
+</div>
+
+<h3>2.4 Principio di ricostruzione</h3>
+
+<div class="formula center">
+Osservazione
+→ Struttura
+→ Firma
+→ Ricostruzione
+→ Previsione
+</div>
+
+<p>
+Il principio non richiede che sistemi fisici differenti condividano le stesse grandezze numeriche. Richiede che possano essere analizzati mediante la stessa architettura di relazioni informative.
+</p>
+
+</section>
+
+
+<section id="firme">
+
+<div class="section-number">03 · APPLICAZIONE NUCLEARE</div>
+
+<h2>Definizione degli operatori FDM</h2>
+
+<p>
+Consideriamo la superficie delle masse nucleari M(Z,N), con Z numero protonico e N numero neutronico.
+</p>
+
+<h3>3.1 Curvatura neutronica</h3>
+
+<div class="formula">
+C<sub>N</sub>(Z,N) =
+M(Z,N+1) − 2M(Z,N) + M(Z,N−1)
+</div>
+
+<h3>3.2 Operatore protonico primario</h3>
+
+<div class="formula center">
+K(Z,N) = −Δ<sub>Z</sub>C<sub>N</sub>(Z,N)
+</div>
+
+<h3>3.3 Seconda differenza protonica</h3>
+
+<div class="formula center">
+P(Z,N) = Δ<sub>Z</sub><sup>2</sup>C<sub>N</sub>(Z,N)
+</div>
+
+<h3>3.4 Firme quantitative nelle quattro regioni</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Regione</th>
+<th>K₁ (keV)</th>
+<th>K₂ (keV)</th>
+<th>P (keV)</th>
+<th>Firma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N=28</td>
+<td>+71,063</td>
+<td>−2385,992</td>
+<td>+2457,055</td>
+<td>+ / −</td>
+</tr>
+<tr>
+<td>N=50</td>
+<td>+181,533</td>
+<td>−762,657</td>
+<td>+944,190</td>
+<td>+ / −</td>
+</tr>
+<tr>
+<td>N=82</td>
+<td>+329,859</td>
+<td>−659,303</td>
+<td>+989,162</td>
+<td>+ / −</td>
+</tr>
+<tr>
+<td>N=126</td>
+<td>+79,937</td>
+<td>−384,817</td>
+<td>+464,754</td>
+<td>+ / −</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p class="small">
+Valori in keV. Le diverse versioni storiche dei valori sono conservate nel registro numerico.
+</p>
+
+<div class="formula center">
+S<sub>K</sub> = (+1, −1)
+</div>
+
+<div class="callout">
+La firma qualitativa descrive la configurazione dei segni. I valori quantitativi descrivono invece l'intensità delle differenze. Le due informazioni vengono mantenute distinte.
+</div>
+
+<h3>3.5 Interpretazione operativa</h3>
+
+<ul>
+<li>C<sub>N</sub> descrive la curvatura neutronica della superficie delle masse.</li>
+<li>K descrive la variazione protonica della curvatura.</li>
+<li>P descrive la seconda variazione protonica della curvatura.</li>
+<li>La ricorrenza della firma viene esaminata mantenendo invariate le definizioni operative.</li>
+</ul>
+
+</section>
+
+
+<section id="inversione">
+
+<div class="section-number">04 · RELAZIONE 962.2</div>
+
+<h2>Principio Faure di inversione differenziale</h2>
+
+<p class="lead">
+La discrepanza fra valore osservato e valore ricostruito viene utilizzata per estrarre l'operatore differenziale che rappresenta l'informazione non inclusa nella ricostruzione precedente.
+</p>
+
+<h3>4.1 Curvature della sequenza Mn–Ni a N=28</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Elemento</th><th>C<sub>N</sub> (keV)</th></tr>
+</thead>
+<tbody>
+<tr><td>Mn</td><td>+3111,066</td></tr>
+<tr><td>Fe</td><td>+4080,325</td></tr>
+<tr><td>Co</td><td>+4009,406</td></tr>
+<tr><td>Ni</td><td>+6395,376</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Le differenze documentate sono:</p>
+
+<div class="formula">
+K₀ = C<sub>Mn</sub> − C<sub>Fe</sub> = −969,259
+<br>
+K₁ = C<sub>Fe</sub> − C<sub>Co</sub> = +70,919
+<br>
+K₂ = C<sub>Co</sub> − C<sub>Ni</sub> = −2385,970
+</div>
+
+<h3>4.2 Estrazione della discrepanza</h3>
+
+<p>
+La precedente estrapolazione lineare forniva:
+</p>
+
+<div class="formula">
+K̂₂ = 2K₁ − K₀ = +1111,097 keV
+</div>
+
+<p>Il valore osservato è:</p>
+
+<div class="formula">
+K₂ = −2385,970 keV
+</div>
+
+<p>La discrepanza è:</p>
+
+<div class="formula">
+D<sub>K</sub> = K₂ − K̂₂
+<br>
+D<sub>K</sub> = −3497,067 keV
+</div>
+
+<p>Ma per definizione:</p>
+
+<div class="formula">
+Δ<sub>Z</sub><sup>2</sup>K =
+K₂ − 2K₁ + K₀
+</div>
+
+<p>Poiché K = −Δ<sub>Z</sub>C<sub>N</sub>, segue:</p>
+
+<div class="formula center">
+J = Δ<sub>Z</sub><sup>3</sup>C<sub>N</sub>
+<br>
+J = +3497,067 keV
+</div>
+
+<h3>4.3 Relazione con il residuo di massa</h3>
+
+<div class="formula">
+M(Z,N) =
+M(Z,N−1) + M(Z,N+1) − C<sub>N</sub>/2
+</div>
+
+<p>
+La differenza fra massa ricostruita e massa osservata è legata alla differenza fra curvature:
+</p>
+
+<div class="formula">
+r<sub>M</sub> =
+(C<sub>osservato</sub> − C<sub>ricostruito</sub>)/2
+</div>
+
+<p>Nel caso documentato:</p>
+
+<div class="formula center">
+r<sub>M</sub> = 3497,067/2
+<br>
+r<sub>M</sub> = 1748,5335 keV
+</div>
+
+<h3>4.4 Estensione alla sequenza del rame</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Isotopo</th><th>Eccesso di massa (keV)</th><th>Incertezza (keV)</th></tr>
+</thead>
+<tbody>
+<tr><td>Cu-56</td><td>−38629,733</td><td>±6,395</td></tr>
+<tr><td>Cu-57</td><td>−47309,014</td><td>±0,501</td></tr>
+<tr><td>Cu-58</td><td>−51667,851</td><td>±0,564</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="formula">
+C<sub>Cu</sub> = 4320,444 keV
+<br>
+Ĉ<sub>Cu</sub> = 14735,302 keV
+<br>
+D = −10414,858 keV
+</div>
+
+<p>
+La differenza viene identificata con l'operatore superiore:
+</p>
+
+<div class="formula center">
+L = Δ<sub>Z</sub><sup>4</sup>C<sub>N</sub>
+<br>
+L = −10414,858 keV
+</div>
+
+<h3>4.5 Estensione alla sequenza dello zinco</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Isotopo</th><th>Eccesso di massa (keV)</th><th>Incertezza (keV)</th></tr>
+</thead>
+<tbody>
+<tr><td>Zn-57</td><td>−32550</td><td>±200</td></tr>
+<tr><td>Zn-58</td><td>−42298,871</td><td>±50,001</td></tr>
+<tr><td>Zn-59</td><td>−47215,678</td><td>±0,759</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="formula">
+C<sub>Zn</sub> = 4832,064 keV
+<br>
+J₂ = C<sub>Zn</sub> − 3C<sub>Cu</sub>
++ 3C<sub>Ni</sub> − C<sub>Co</sub>
+<br>
+J₂ = +7047,454 keV
+</div>
+
+<h3>4.6 Sequenza documentata degli operatori J</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Intervallo</th><th>J (keV)</th></tr>
+</thead>
+<tbody>
+<tr><td>Mn–Ni</td><td>+3497,067</td></tr>
+<tr><td>Fe–Cu</td><td>−6917,791</td></tr>
+<tr><td>Co–Zn</td><td>+7047,454</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>
+La variazione successiva registrata è:
+</p>
+
+<div class="formula">
+L₁ = J₂ − J₁ = +13965,245 keV
+<br>
+L₀ = −10414,858 keV
+</div>
+
+<h3>4.7 Inversione predittiva su Zn-58</h3>
+
+<div class="formula">
+Ĉ<sub>Zn</sub> =
+5C<sub>Cu</sub> − 10C<sub>Ni</sub>
++ 10C<sub>Co</sub> − 5C<sub>Fe</sub>
++ C<sub>Mn</sub>
+</div>
+
+<div class="formula">
+Ĉ<sub>Zn</sub> = −19548,039 keV
+<br>
+M̂(58Zn) = −30108,819 keV
+<br>
+M<sub>exp</sub>(58Zn) = −42298,871 keV
+</div>
+
+<p>Il residuo registrato è:</p>
+
+<div class="formula center">
+r<sub>Zn58</sub> = +12190,052 keV
+</div>
+
+<p>L'inversione differenziale restituisce:</p>
+
+<div class="formula center">
+Q = Δ<sub>Z</sub><sup>5</sup>C<sub>N</sub>
+<br>
+Q = +24380,103 keV
+</div>
+
+<h3>4.8 Gerarchia risultante</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Ordine</th><th>Operatore</th><th>Valore (keV)</th></tr>
+</thead>
+<tbody>
+<tr><td>3</td><td>J</td><td>+3497,067</td></tr>
+<tr><td>4</td><td>L</td><td>−10414,858</td></tr>
+<tr><td>5</td><td>Q</td><td>+24380,103</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout">
+Il residuo non viene cancellato. Viene sottoposto alla stessa architettura differenziale dell'osservabile originario. La gerarchia registra le componenti successive non rappresentate dagli operatori precedenti.
+</div>
+
+</section>
+
+
+<section id="orcf">
+
+<div class="section-number">05 · RELAZIONE 963.3</div>
+
+<h2>Operatore di Ricostruzione Complementare Faure</h2>
+
+<h3>5.1 Rappresentazione della terna neutronica</h3>
+
+<p>
+Per tre isotopi consecutivi poniamo:
+</p>
+
+<div class="formula center">
+j = −1, 0, +1
+</div>
+
+<p>
+La terna viene rappresentata mediante:
+</p>
+
+<div class="formula center">
+M(Z,j) = a(Z) + b(Z)j + c(Z)j²
+</div>
+
+<p>I coefficienti sono:</p>
+
+<div class="formula">
+a(Z) = M(Z,0)
+<br>
+b(Z) = [M(Z,+1) − M(Z,−1)]/2
+<br>
+c(Z) = Δ<sub>N</sub><sup>2</sup>M(Z,0)/2
+</div>
+
+<h3>5.2 Derivazione dei canali complementari</h3>
+
+<div class="formula">
+Δ<sub>Z</sub>M(Z,j) =
+Δ<sub>Z</sub>a + Δ<sub>Z</sub>b·j + Δ<sub>Z</sub>c·j²
+</div>
+
+<p>Definiamo:</p>
+
+<div class="formula center">
+A<sub>F</sub> = Δ<sub>Z</sub>a
+<br>
+B<sub>F</sub> = Δ<sub>Z</sub>b
+<br>
+C<sub>F</sub> = Δ<sub>Z</sub>c
+</div>
+
+<p>Segue:</p>
+
+<div class="formula center">
+Δ<sub>Z</sub>M(Z,j) =
+A<sub>F</sub> + B<sub>F</sub>j + C<sub>F</sub>j²
+</div>
+
+<p>
+I tre canali rappresentano livello, pendenza e curvatura della variazione protonica.
+</p>
+
+<div class="grid">
+
+<div class="card">
+<strong>A<sub>F</sub></strong>
+<p>Variazione protonica del livello centrale.</p>
+</div>
+
+<div class="card">
+<strong>B<sub>F</sub></strong>
+<p>Variazione protonica della pendenza neutronica.</p>
+</div>
+
+<div class="card">
+<strong>C<sub>F</sub></strong>
+<p>Variazione protonica della curvatura neutronica.</p>
+</div>
+
+</div>
+
+<p>Poiché:</p>
+
+<div class="formula center">
+K = −C<sub>F</sub>
+</div>
+
+<p>la rappresentazione vettoriale è:</p>
+
+<div class="formula center">
+F<sub>Faure</sub> =
+(A<sub>F</sub>, B<sub>F</sub>, C<sub>F</sub>)
+</div>
+
+<h3>5.3 Chiusura locale</h3>
+
+<p>
+Per i tre punti neutronici, la variazione protonica viene ricostruita attraverso tre componenti indipendenti.
+</p>
+
+<p>
+La rappresentazione locale 3×3 è completa rispetto ai tre livelli considerati. Ciò non implica che l'intera superficie nucleare globale sia esaurita.
+</p>
+
+<h3>5.4 Applicazione N=50</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Elemento</th><th>a (keV)</th><th>b (keV)</th><th>c (keV)</th></tr>
+</thead>
+<tbody>
+<tr><td>Ge</td><td>−65414,139</td><td>+2657,627</td><td>+3560,105</td></tr>
+<tr><td>As</td><td>−69669,350</td><td>+2126,523</td><td>+3378,572</td></tr>
+<tr><td>Se</td><td>−75948,445</td><td>+1462,699</td><td>+4141,229</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Intervallo</th><th>A<sub>F</sub></th><th>B<sub>F</sub></th><th>K</th></tr>
+</thead>
+<tbody>
+<tr><td>Ge–As</td><td>−4255,211</td><td>−531,104</td><td>+181,533</td></tr>
+<tr><td>As–Se</td><td>−6279,095</td><td>−663,825</td><td>−762,657</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>5.5 Applicazione N=82</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Elemento</th><th>a (keV)</th><th>b (keV)</th><th>c (keV)</th></tr>
+</thead>
+<tbody>
+<tr><td>In</td><td>−62399,913</td><td>+5173,128</td><td>−902,659</td></tr>
+<tr><td>Sn</td><td>−70873,891</td><td>+5056,391</td><td>−1232,518</td></tr>
+<tr><td>Sb</td><td>−74019,005</td><td>+4615,280</td><td>−573,215</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Intervallo</th><th>A<sub>F</sub></th><th>B<sub>F</sub></th><th>K</th></tr>
+</thead>
+<tbody>
+<tr><td>In–Sn</td><td>−8473,978</td><td>−116,737</td><td>+329,859</td></tr>
+<tr><td>Sn–Sb</td><td>−3145,114</td><td>−441,111</td><td>−659,303</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>5.6 Applicazione N=126</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Elemento</th><th>a (keV)</th><th>b (keV)</th><th>c (keV)</th></tr>
+</thead>
+<tbody>
+<tr><td>Hg</td><td>−20934,118</td><td>+2921,163</td><td>+3133,450</td></tr>
+<tr><td>Tl</td><td>−21031,463</td><td>+2749,161</td><td>+3053,513</td></tr>
+<tr><td>Pb</td><td>−21749,925</td><td>+2422,613</td><td>+3438,330</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Intervallo</th><th>A<sub>F</sub></th><th>B<sub>F</sub></th><th>K</th></tr>
+</thead>
+<tbody>
+<tr><td>Hg–Tl</td><td>−97,345</td><td>−172,003</td><td>+79,937</td></tr>
+<tr><td>Tl–Pb</td><td>−718,462</td><td>−326,548</td><td>−384,817</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>5.7 Regolarità complementari</h3>
+
+<p>
+Nei sei intervalli documentati:
+</p>
+
+<div class="formula center">
+A<sub>F</sub> &lt; 0
+<br>
+B<sub>F</sub> &lt; 0
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Regione</th><th>ΔB<sub>F</sub> (keV)</th></tr>
+</thead>
+<tbody>
+<tr><td>N=50</td><td>−132,721</td></tr>
+<tr><td>N=82</td><td>−324,374</td></tr>
+<tr><td>N=126</td><td>−154,545</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>
+La variazione di B<sub>F</sub> fra il primo e il secondo intervallo è negativa nelle tre regioni.
+</p>
+
+<p>
+Il canale di curvatura conserva invece la struttura di segno (−,+) per C<sub>F</sub>, equivalente a (+,−) per K.
+</p>
+
+<div class="callout">
+L'ORCF completa la rappresentazione locale delle variazioni protoniche attraverso tre canali. K conserva una componente significativa, ma non esaurisce da solo l'informazione della terna.
+</div>
+
+</section>
+
+
+<section id="calcolo">
+
+<div class="section-number">06 · LABORATORIO INTERATTIVO</div>
+<h2>Calcolatori AUF2026/FDM</h2>
+
+<p class="lead">
+Strumenti per verificare le identità algebriche, calcolare le differenze finite e ricostruire le componenti ORCF.
+</p>
+
+<h3>6.1 Calcolatore della curvatura neutronica</h3>
+
+<p>
+Inserisci tre masse consecutive. Il calcolatore determina la seconda differenza finita.
+</p>
+
+<div class="grid">
+<div class="card">
+<label>M(Z,N−1)</label>
+<input id="massMinus" type="number" step="any" value="100">
+</div>
+<div class="card">
+<label>M(Z,N)</label>
+<input id="massCenter" type="number" step="any" value="120">
+</div>
+<div class="card">
+<label>M(Z,N+1)</label>
+<input id="massPlus" type="number" step="any" value="150">
+</div>
+</div>
+
+<button onclick="calculateCurvature()">Calcola Cn</button>
+
+<div id="curvatureResult" class="status">
+Inserisci i valori e avvia il calcolo.
+</div>
+
+<h3>6.2 Calcolatore K e P</h3>
+
+<p>
+Inserisci tre curvature protoniche consecutive. Vengono calcolati K e P secondo le definizioni FDM.
+</p>
+
+<div class="grid">
+<div class="card">
+<label>C(Z−1)</label>
+<input id="cMinus" type="number" step="any" value="100">
+</div>
+<div class="card">
+<label>C(Z)</label>
+<input id="cCenter" type="number" step="any" value="120">
+</div>
+<div class="card">
+<label>C(Z+1)</label>
+<input id="cPlus" type="number" step="any" value="150">
+</div>
+</div>
+
+<button onclick="calculateKP()">Calcola K e P</button>
+
+<div id="kpResult" class="status">
+In attesa dei dati.
+</div>
+
+<h3>6.3 Calcolatore della gerarchia J–L–Q</h3>
+
+<p>
+Inserisci una successione di valori Cn equidistanti rispetto a Z. Il calcolatore esegue le differenze finite successive.
+</p>
+
+<div class="card">
+<label>Valori Cn separati da virgola</label>
+<textarea id="hierarchyInput" rows="3">3111.066,4080.325,4009.406,6395.376,5000,4500,4200</textarea>
+<label>Ordine massimo</label>
+<select id="hierarchyOrder">
+<option value="2">Seconda differenza</option>
+<option value="3" selected>Terza differenza</option>
+<option value="4">Quarta differenza</option>
+<option value="5">Quinta differenza</option>
+</select>
+<button onclick="calculateHierarchy()">Calcola gerarchia</button>
+<div id="hierarchyResult" class="status"></div>
+</div>
+
+<h3>6.4 Calcolatore ORCF</h3>
+
+<p>
+La rappresentazione locale utilizza i tre livelli j = −1, 0, +1.
+</p>
+
+<div class="grid">
+<div class="card">
+<label>M(−1)</label>
+<input id="orcfMinus" type="number" step="any" value="100">
+</div>
+<div class="card">
+<label>M(0)</label>
+<input id="orcfCenter" type="number" step="any" value="120">
+</div>
+<div class="card">
+<label>M(+1)</label>
+<input id="orcfPlus" type="number" step="any" value="150">
+</div>
+</div>
+
+<button onclick="calculateORCF()">Calcola coefficienti ORCF</button>
+
+<div id="orcfResult" class="status">
+In attesa dei dati.
+</div>
+
+<h3>6.5 Ricostruzione della terna</h3>
+
+<p>
+Inserisci i coefficienti a, b e c. Il sistema ricostruisce i tre valori.
+</p>
+
+<div class="grid">
+<div class="card">
+<label>a</label>
+<input id="reconA" type="number" step="any" value="120">
+</div>
+<div class="card">
+<label>b</label>
+<input id="reconB" type="number" step="any" value="25">
+</div>
+<div class="card">
+<label>c</label>
+<input id="reconC" type="number" step="any" value="5">
+</div>
+</div>
+
+<button onclick="reconstructORCF()">Ricostruisci</button>
+
+<div id="reconResult" class="status"></div>
+
+<h3>6.6 Verifica dell'identità ORCF</h3>
+
+<p>
+La variazione protonica viene verificata nei tre livelli neutronici attraverso i coefficienti A, B e C.
+</p>
+
+<div class="grid">
+<div class="card">
+<label>A</label>
+<input id="verifyA" type="number" step="any" value="-10">
+</div>
+<div class="card">
+<label>B</label>
+<input id="verifyB" type="number" step="any" value="-5">
+</div>
+<div class="card">
+<label>C</label>
+<input id="verifyC" type="number" step="any" value="3">
+</div>
+</div>
+
+<button onclick="verifyORCF()">Verifica identità</button>
+
+<div id="verifyResult" class="status"></div>
+
+<h3>6.7 Calcolatore della previsione e del residuo</h3>
+
+<div class="grid">
+<div class="card">
+<label>Valore osservato</label>
+<input id="observed" type="number" step="any" value="100">
+</div>
+<div class="card">
+<label>Valore ricostruito</label>
+<input id="predicted" type="number" step="any" value="90">
+</div>
+<div class="card">
+<label>Errore baseline</label>
+<input id="baseline" type="number" step="any" value="20">
+</div>
+</div>
+
+<button onclick="calculateResidual()">Calcola residuo e riduzione</button>
+
+<div id="residualResult" class="status"></div>
+
+<h3>6.8 Grafico delle differenze successive</h3>
+
+<canvas id="hierarchyChart" width="1000" height="340"></canvas>
+
+<p class="small">
+Il grafico viene aggiornato dopo il calcolo della gerarchia.
+</p>
+
+</section>
+
+
+<section id="verifiche">
+
+<div class="section-number">07 · VERIFICHE NUMERICHE</div>
+
+<h2>Registro dei valori e confronto delle versioni</h2>
+
+<p>
+Il dossier conserva le registrazioni differenti senza sostituire arbitrariamente i valori storici.
+</p>
+
+<h3>7.1 N=28</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Registrazione</th><th>K₁</th><th>K₂</th></tr>
+</thead>
+<tbody>
+<tr><td>Abstract / firma multidominio</td><td>+71,063</td><td>−2385,992</td></tr>
+<tr><td>Relazione 962.2</td><td>+70,919</td><td>−2385,970</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>7.2 N=50</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Registrazione</th><th>K₁</th><th>K₂</th></tr>
+</thead>
+<tbody>
+<tr><td>Abstract / ORCF</td><td>+181,533</td><td>−762,657</td></tr>
+<tr><td>Calcolo precedente</td><td>+182,346</td><td>−761,607</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>7.3 N=126</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Registrazione</th><th>K₁</th><th>K₂</th></tr>
+</thead>
+<tbody>
+<tr><td>Abstract / ORCF</td><td>+79,937</td><td>−384,817</td></tr>
+<tr><td>Prima registrazione</td><td>+66,2</td><td>−365,7</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>7.4 Stato delle verifiche</h3>
+
+<div class="grid">
+
+<div class="card">
+<div class="metric">4</div>
+<div class="metric-label">Regioni nucleari considerate</div>
+</div>
+
+<div class="card">
+<div class="metric">3</div>
+<div class="metric-label">Canali ORCF</div>
+</div>
+
+<div class="card">
+<div class="metric">3</div>
+<div class="metric-label">Operatori superiori J–L–Q</div>
+</div>
+
+<div class="card">
+<div class="metric">45,3%</div>
+<div class="metric-label">Riduzione dell'errore Ni-56 registrata</div>
+</div>
+
+</div>
+
+<div class="callout">
+Le differenze fra registrazioni richiedono l'associazione ai rispettivi fogli di calcolo, convenzioni e dati originari per una riconciliazione definitiva. Questa pagina le conserva entrambe.
+</div>
+
+</section>
+
+
+<script>
+
+function getNumber(id){
+ const v=document.getElementById(id).value;
+ return Number(v);
+}
+
+function fmt(x){
+ return Number(x).toLocaleString('it-IT',{
+ minimumFractionDigits:3,
+ maximumFractionDigits:6
+ });
+}
+
+function show(id,html){
+ document.getElementById(id).innerHTML=html;
+}
+
+function calculateCurvature(){
+ const m=getNumber('massMinus');
+ const c=getNumber('massCenter');
+ const p=getNumber('massPlus');
+
+ const result=p-2*c+m;
+
+ show('curvatureResult',
+ '<strong>Curvatura neutronica Cn:</strong><br>'+
+ fmt(result)+'<br><span class="small">Unità identica a quella delle masse inserite.</span>'
+ );
+}
+
+function calculateKP(){
+ const a=getNumber('cMinus');
+ const b=getNumber('cCenter');
+ const c=getNumber('cPlus');
+
+ const k1=-(b-a);
+ const k2=-(c-b);
+ const p=c-2*b+a;
+
+ show('kpResult',
+ '<strong>K₁:</strong> '+fmt(k1)+'<br>'+
+ '<strong>K₂:</strong> '+fmt(k2)+'<br>'+
+ '<strong>P:</strong> '+fmt(p)+'<br>'+
+ '<span class="small">K = −ΔZ Cn; P = ΔZ² Cn.</span>'
+ );
+}
+
+let hierarchyData=[];
+
+function calculateHierarchy(){
+
+ const raw=document.getElementById('hierarchyInput').value;
+
+ const values=raw.split(',')
+ .map(x=>Number(x.trim()))
+ .filter(x=>Number.isFinite(x));
+
+ const max=Number(document.getElementById('hierarchyOrder').value);
+
+ if(values.length<max+1){
+ show('hierarchyResult','Servono almeno '+(max+1)+' valori.');
+ return;
+ }
+
+ let current=values;
+ let output='<strong>Gerarchia differenziale</strong>';
+
+ hierarchyData=[values];
+
+ for(let order=1;order<=max;order++){
+
+ let next=[];
+
+ for(let i=0;i<current.length-1;i++){
+ next.push(current[i+1]-current[i]);
+ }
+
+ current=next;
+ hierarchyData.push(current);
+
+ output+='<br><br><strong>Ordine '+order+'</strong><br>'+
+ current.map(fmt).join(' · ');
+ }
+
+ show('hierarchyResult',output);
+ drawHierarchy();
+}
+
+function calculateORCF(){
+
+ const minus=getNumber('orcfMinus');
+ const center=getNumber('orcfCenter');
+ const plus=getNumber('orcfPlus');
+
+ const a=center;
+ const b=(plus-minus)/2;
+ const c=(plus-2*center+minus)/2;
+
+ show('orcfResult',
+ '<strong>a:</strong> '+fmt(a)+'<br>'+
+ '<strong>b:</strong> '+fmt(b)+'<br>'+
+ '<strong>c:</strong> '+fmt(c)+'<br><br>'+
+ '<strong>Verifica ricostruzione:</strong><br>'+
+ 'M(−1) = '+fmt(a-b+c)+'<br>'+
+ 'M(0) = '+fmt(a)+'<br>'+
+ 'M(+1) = '+fmt(a+b+c)
+ );
+}
+
+function reconstructORCF(){
+
+ const a=getNumber('reconA');
+ const b=getNumber('reconB');
+ const c=getNumber('reconC');
+
+ show('reconResult',
+ '<strong>M(−1):</strong> '+fmt(a-b+c)+'<br>'+
+ '<strong>M(0):</strong> '+fmt(a)+'<br>'+
+ '<strong>M(+1):</strong> '+fmt(a+b+c)
+ );
+}
+
+function verifyORCF(){
+
+ const a=getNumber('verifyA');
+ const b=getNumber('verifyB');
+ const c=getNumber('verifyC');
+
+ show('verifyResult',
+ '<strong>ΔM(−1):</strong> '+fmt(a-b+c)+'<br>'+
+ '<strong>ΔM(0):</strong> '+fmt(a)+'<br>'+
+ '<strong>ΔM(+1):</strong> '+fmt(a+b+c)+'<br>'+
+ '<strong>Identità:</strong> ΔM(j)=A+Bj+Cj²'
+ );
+}
+
+function calculateResidual(){
+
+ const observed=getNumber('observed');
+ const predicted=getNumber('predicted');
+ const baseline=getNumber('baseline');
+
+ const residual=observed-predicted;
+ const error=Math.abs(residual);
+
+ const reduction=baseline!==0?
+ (1-error/baseline)*100:NaN;
+
+ show('residualResult',
+ '<strong>Residuo:</strong> '+fmt(residual)+'<br>'+
+ '<strong>Errore assoluto:</strong> '+fmt(error)+'<br>'+
+ '<strong>Baseline:</strong> '+fmt(baseline)+'<br>'+
+ '<strong>Riduzione:</strong> '+
+ (Number.isFinite(reduction)?fmt(reduction)+'%':'Non calcolabile')
+ );
+}
+
+function drawHierarchy(){
+
+ const canvas=document.getElementById('hierarchyChart');
+ const ctx=canvas.getContext('2d');
+
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ const colors=['#64d5c2','#82b5ff','#f2c879','#ff8c91','#80d9a8'];
+
+ ctx.fillStyle='#0b1525';
+ ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ hierarchyData.forEach((arr,index)=>{
+
+ if(!arr.length)return;
+
+ const max=Math.max(1,...arr.map(Math.abs));
+ const baseline=canvas.height/2;
+ const width=canvas.width/Math.max(arr.length,1);
+
+ ctx.strokeStyle=colors[index%colors.length];
+ ctx.fillStyle=colors[index%colors.length];
+ ctx.lineWidth=2;
+
+ arr.forEach((v,i)=>{
+
+ const height=(v/max)*130;
+ const x=i*width+width*.2;
+ const y=v>=0?baseline-height:baseline;
+
+ ctx.fillRect(x,y,width*.6,Math.abs(height));
+
+ });
+
+ ctx.font='12px sans-serif';
+ ctx.fillText('Ordine '+index,10+index*110,20+index*17);
+
+ });
+
+ ctx.strokeStyle='#52627a';
+ ctx.beginPath();
+ ctx.moveTo(0,canvas.height/2);
+ ctx.lineTo(canvas.width,canvas.height/2);
+ ctx.stroke();
+}
+
+
+/* ==========================================
+   SEZIONE 07 - LABORATORIO INTERATTIVO
+   ========================================== */
+
+// 7.3 - Inversione differenziale
+
+function calculateInversion(){
+
+ const k0=getNumber('k0');
+ const k1=getNumber('k1');
+ const k2=getNumber('k2');
+
+ const predicted=2*k1-k0;
+ const discrepancy=k2-predicted;
+ const secondDifference=k2-2*k1+k0;
+
+ show('inversionResult',
+  '<strong>K₂ previsto:</strong> '+fmt(predicted)+'<br>'+
+  '<strong>K₂ osservato:</strong> '+fmt(k2)+'<br>'+
+  '<strong>Discrepanza:</strong> '+fmt(discrepancy)+'<br>'+
+  '<strong>Seconda differenza:</strong> '+fmt(secondDifference)
+ );
+}
+
+
+// 7.4 - Ricostruzione massa centrale
+
+function calculateMass(){
+
+ const minus=getNumber('recMinus');
+ const plus=getNumber('recPlus');
+ const curvature=getNumber('recCurvature');
+
+ const mass=(minus+plus-curvature)/2;
+
+ show('massResult',
+  '<strong>Massa centrale ricostruita:</strong><br>'+
+  fmt(mass)+' keV'
+ );
+}
+
+
+/* ==========================================
+   SEZIONE 08 - LABORATORIO ORCF
+   ========================================== */
+
+// 8.3 - Ricostruzione protonica complementare
+
+function calculateComplementary(){
+
+ const a1=getNumber('a1');
+ const a2=getNumber('a2');
+
+ const b1=getNumber('b1');
+ const b2=getNumber('b2');
+
+ const c1=getNumber('c1');
+ const c2=getNumber('c2');
+
+ const AF=a2-a1;
+ const BF=b2-b1;
+ const CF=c2-c1;
+
+ const K=-CF;
+
+ show('complementaryResult',
+  '<strong>AF = ΔZ a:</strong> '+fmt(AF)+'<br>'+
+  '<strong>BF = ΔZ b:</strong> '+fmt(BF)+'<br>'+
+  '<strong>CF = ΔZ c:</strong> '+fmt(CF)+'<br>'+
+  '<strong>K = −CF:</strong> '+fmt(K)+'<br><br>'+
+  '<strong>Ricostruzione:</strong><br>'+
+  'j = −1: '+fmt(AF-BF+CF)+'<br>'+
+  'j = 0: '+fmt(AF)+'<br>'+
+  'j = +1: '+fmt(AF+BF+CF)
+ );
+}
+
+
+// 5.8 - Verificatore ORCF
+
+function calcolaORCF(){
+
+ const a0=getNumber('orcf-a0');
+ const b0=getNumber('orcf-b0');
+ const c0=getNumber('orcf-c0');
+
+ const a1=getNumber('orcf-a1');
+ const b1=getNumber('orcf-b1');
+ const c1=getNumber('orcf-c1');
+
+ const AF=a1-a0;
+ const BF=b1-b0;
+ const CF=c1-c0;
+
+ show('orcf-output',
+  '<strong>AF:</strong> '+fmt(AF)+'<br>'+
+  '<strong>BF:</strong> '+fmt(BF)+'<br>'+
+  '<strong>CF:</strong> '+fmt(CF)+'<br>'+
+  '<strong>K = −CF:</strong> '+fmt(-CF)+'<br><br>'+
+  '<strong>Verifica dei tre livelli:</strong><br>'+
+  'ΔM(−1): '+fmt(AF-BF+CF)+'<br>'+
+  'ΔM(0): '+fmt(AF)+'<br>'+
+  'ΔM(+1): '+fmt(AF+BF+CF)
+ );
+}
+
+
+/* ==========================================
+   SEZIONE 09 - ANALISI RESIDUI
+   ========================================== */
+
+// 9.2 - Riduzione dell'errore
+
+function calculateReduction(){
+
+ const before=getNumber('errorBefore');
+ const after=getNumber('errorAfter');
+
+ if(before<=0){
+  show('reductionResult','Errore iniziale non valido.');
+  return;
+ }
+
+ const reduction=(1-after/before)*100;
+
+ show('reductionResult',
+  '<strong>Errore iniziale:</strong> '+fmt(before)+'<br>'+
+  '<strong>Errore finale:</strong> '+fmt(after)+'<br>'+
+  '<strong>Riduzione:</strong> '+fmt(reduction)+'%'
+ );
+}
+
+
+// 9.3 - Confronto tra residui
+
+function compareResiduals(){
+
+ const initial=document.getElementById('initialResiduals')
+  .value.split(',')
+  .map(Number);
+
+ const final=document.getElementById('finalResiduals')
+  .value.split(',')
+  .map(Number);
+
+ if(
+  !initial.length ||
+  initial.length!==final.length ||
+  [...initial,...final].some(x=>!Number.isFinite(x))
+ ){
+  show('comparisonResult',
+   'Inserire due sequenze valide della stessa lunghezza.'
+  );
+  return;
+ }
+
+ function calculateStats(arr){
+
+  const mean=arr.reduce((s,x)=>s+x,0)/arr.length;
+
+  const sumSquares=arr.reduce((s,x)=>s+x*x,0);
+
+  const rmse=Math.sqrt(sumSquares/arr.length);
+
+  return {mean,sumSquares,rmse};
+ }
+
+ const before=calculateStats(initial);
+ const after=calculateStats(final);
+
+ show('comparisonResult',
+  '<strong>Residui iniziali</strong><br>'+
+  'Media: '+fmt(before.mean)+'<br>'+
+  'Somma quadrati: '+fmt(before.sumSquares)+'<br>'+
+  'RMSE: '+fmt(before.rmse)+'<br><br>'+
+  '<strong>Residui successivi</strong><br>'+
+  'Media: '+fmt(after.mean)+'<br>'+
+  'Somma quadrati: '+fmt(after.sumSquares)+'<br>'+
+  'RMSE: '+fmt(after.rmse)
+ );
+}
+
+
+/* ==========================================
+   SEZIONE 06 - RESIDUI STRUTTURALI
+   ========================================== */
+
+function calcolaResidui(){
+
+ const before=document.getElementById('res-before')
+  .value.split(',')
+  .map(Number);
+
+ const model=document.getElementById('res-model')
+  .value.split(',')
+  .map(Number);
+
+ if(
+  !before.length ||
+  before.length!==model.length ||
+  [...before,...model].some(x=>!Number.isFinite(x))
+ ){
+  show('res-output',
+   'Le due sequenze devono avere la stessa lunghezza e valori validi.'
+  );
+  return;
+ }
+
+ const residual=before.map((v,i)=>v-model[i]);
+
+ const errorBefore=before.reduce((s,v)=>s+v*v,0);
+
+ const errorAfter=residual.reduce((s,v)=>s+v*v,0);
+
+ const reduction=errorBefore!==0
+  ?(1-errorAfter/errorBefore)*100
+  :NaN;
+
+ show('res-output',
+  '<strong>E prima:</strong> '+fmt(errorBefore)+'<br>'+
+  '<strong>E dopo:</strong> '+fmt(errorAfter)+'<br>'+
+  '<strong>Riduzione:</strong> '+
+  (Number.isFinite(reduction)?fmt(reduction)+'%':'Non calcolabile')+
+  '<br><strong>Residuo conservato:</strong><br>'+
+  residual.map(fmt).join(' · ')
+ );
+}
+
+
+/* ==========================================
+   SEZIONE 07 - REGISTRO VALIDAZIONE
+   ========================================== */
+
+function aggiornaRegistro(){
+
+ const checks=getNumber('check-count');
+ const blind=getNumber('blind-count');
+ const repeat=getNumber('repeat-count');
+
+ if(
+  ![checks,blind,repeat].every(
+   x=>Number.isInteger(x)&&x>=0
+  )
+ ){
+  show('registry-output',
+   'Inserire numeri interi non negativi.'
+  );
+  return;
+ }
+
+ show('registry-output',
+  '<strong>Controlli registrati:</strong> '+checks+'<br>'+
+  '<strong>Verifiche cieche:</strong> '+blind+'<br>'+
+  '<strong>Verifiche ripetute:</strong> '+repeat+'<br>'+
+  '<strong>Totale verifiche:</strong> '+(checks+blind+repeat)
+ );
+}
+
+
+/* ==========================================
+   SEZIONE 08 - CHIUSURA GERARCHIA
+   ========================================== */
+
+function calcolaDifferenze(){
+
+ const raw=document.getElementById('diff-values').value;
+
+ const values=raw.split(',')
+  .map(x=>Number(x.trim()));
+
+ if(
+  values.length<2 ||
+  values.some(x=>!Number.isFinite(x))
+ ){
+  show('diff-output',
+   'Inserire almeno due valori numerici validi.'
+  );
+  return;
+ }
+
+ let current=values;
+
+ let output='<strong>Ordine 0:</strong><br>'+
+  current.map(fmt).join(' · ');
+
+ let order=1;
+
+ while(current.length>1){
+
+  const next=[];
+
+  for(let i=0;i<current.length-1;i++){
+   next.push(current[i+1]-current[i]);
+  }
+
+  current=next;
+
+  output+='<br><br><strong>Ordine '+order+
+   ':</strong><br>'+current.map(fmt).join(' · ');
+
+  order++;
+ }
+
+ show('diff-output',output);
+}
+
+</script>
+
+
+<section id="calcolo">
+<div class="section-number">07 · LABORATORIO INTERATTIVO</div>
+<h2>Calcolatori AUF2026/FDM</h2>
+
+<p>
+Questa sezione permette di verificare le relazioni differenziali, calcolare gli operatori FDM e ricostruire le componenti locali ORCF utilizzando dati inseriti dall'utente.
+</p>
+
+<div class="card">
+<h3>7.1 Calcolo della curvatura neutronica</h3>
+<p>Inserire le tre masse consecutive.</p>
+
+<div class="grid">
+<div>
+<label>M(Z,N−1) — keV</label>
+<input id="massMinus" type="number" step="any" value="-50000">
+</div>
+<div>
+<label>M(Z,N) — keV</label>
+<input id="massCenter" type="number" step="any" value="-52000">
+</div>
+<div>
+<label>M(Z,N+1) — keV</label>
+<input id="massPlus" type="number" step="any" value="-51500">
+</div>
+</div>
+
+<button onclick="calculateCurvature()">Calcola Cn</button>
+<div id="curvatureResult" class="status">In attesa dei dati.</div>
+</div>
+
+<div class="card">
+<h3>7.2 Calcolo degli operatori K e P</h3>
+
+<p>Inserire tre curvature protoniche consecutive.</p>
+
+<div class="grid">
+<div>
+<label>C(Z−1)</label>
+<input id="cMinus" type="number" step="any" value="3111.066">
+</div>
+<div>
+<label>C(Z)</label>
+<input id="cCenter" type="number" step="any" value="4080.325">
+</div>
+<div>
+<label>C(Z+1)</label>
+<input id="cPlus" type="number" step="any" value="4009.406">
+</div>
+</div>
+
+<button onclick="calculateKP()">Calcola K e P</button>
+<div id="kpResult" class="status">In attesa dei dati.</div>
+</div>
+
+<div class="card">
+<h3>7.3 Inversione differenziale</h3>
+
+<p>
+Calcolo della seconda differenza di una sequenza K e identificazione della componente superiore.
+</p>
+
+<div class="grid">
+<div>
+<label>K₀</label>
+<input id="k0" type="number" step="any" value="-969.259">
+</div>
+<div>
+<label>K₁</label>
+<input id="k1" type="number" step="any" value="70.919">
+</div>
+<div>
+<label>K₂ osservato</label>
+<input id="k2" type="number" step="any" value="-2385.970">
+</div>
+</div>
+
+<button onclick="calculateInversion()">Esegui inversione</button>
+<div id="inversionResult" class="status">In attesa dei dati.</div>
+</div>
+
+<div class="card">
+<h3>7.4 Ricostruzione della massa centrale</h3>
+
+<p>
+Dalla definizione della curvatura:
+</p>
+
+<div class="formula">
+M(Z,N) = [M(Z,N−1) + M(Z,N+1) − Cn] / 2
+</div>
+
+<div class="grid">
+<div>
+<label>Massa inferiore</label>
+<input id="recMinus" type="number" step="any" value="-38629.733">
+</div>
+<div>
+<label>Massa superiore</label>
+<input id="recPlus" type="number" step="any" value="-51667.851">
+</div>
+<div>
+<label>Curvatura</label>
+<input id="recCurvature" type="number" step="any" value="4320.444">
+</div>
+</div>
+
+<button onclick="calculateMass()">Ricostruisci massa</button>
+<div id="massResult" class="status">In attesa dei dati.</div>
+</div>
+
+</section>
+
+<section id="orcf">
+<div class="section-number">08 · OPERATORE COMPLEMENTARE</div>
+<h2>Laboratorio ORCF</h2>
+
+<p>
+La decomposizione locale utilizza tre masse consecutive, associate a j = −1, 0, +1.
+</p>
+
+<div class="formula">
+M(Z,j) = a(Z) + b(Z)j + c(Z)j²
+</div>
+
+<p>I coefficienti sono determinati da:</p>
+
+<div class="formula">
+a = M(Z,0)
+<br>
+b = [M(Z,+1) − M(Z,−1)] / 2
+<br>
+c = [M(Z,+1) − 2M(Z,0) + M(Z,−1)] / 2
+</div>
+
+<h3>8.1 Calcolatore ORCF</h3>
+
+<div class="grid">
+<div>
+<label>M(Z,−1) — keV</label>
+<input id="orcfMinus" type="number" step="any" value="-65414.139">
+</div>
+<div>
+<label>M(Z,0) — keV</label>
+<input id="orcfCenter" type="number" step="any" value="-61900">
+</div>
+<div>
+<label>M(Z,+1) — keV</label>
+<input id="orcfPlus" type="number" step="any" value="-60099.389">
+</div>
+</div>
+
+<button onclick="calculateORCF()">Calcola decomposizione</button>
+<div id="orcfResult" class="status">Inserire i dati per iniziare.</div>
+
+<h3>8.2 Verifica della ricostruzione</h3>
+
+<p>
+Il calcolatore verifica la ricostruzione dei tre punti attraverso i coefficienti a, b e c.
+</p>
+
+<div id="orcfCheck" class="status">
+La verifica comparirà dopo il calcolo.
+</div>
+
+<h3>8.3 Ricostruzione protonica complementare</h3>
+
+<p>
+Per due elementi consecutivi si calcolano le differenze dei coefficienti:
+</p>
+
+<div class="formula">
+AF = ΔZ a
+<br>
+BF = ΔZ b
+<br>
+CF = ΔZ c
+<br>
+K = −CF
+</div>
+
+<div class="grid">
+<div>
+<label>a(Z)</label>
+<input id="a1" type="number" step="any" value="-65414.139">
+</div>
+<div>
+<label>a(Z+1)</label>
+<input id="a2" type="number" step="any" value="-69669.350">
+</div>
+<div>
+<label>b(Z)</label>
+<input id="b1" type="number" step="any" value="2657.627">
+</div>
+<div>
+<label>b(Z+1)</label>
+<input id="b2" type="number" step="any" value="2126.523">
+</div>
+<div>
+<label>c(Z)</label>
+<input id="c1" type="number" step="any" value="3560.105">
+</div>
+<div>
+<label>c(Z+1)</label>
+<input id="c2" type="number" step="any" value="3378.572">
+</div>
+</div>
+
+<button onclick="calculateComplementary()">Calcola AF, BF, CF e K</button>
+<div id="complementaryResult" class="status">In attesa dei dati.</div>
+
+</section>
+
+<section id="residui">
+<div class="section-number">09 · ANALISI DIFFERENZIALE</div>
+<h2>Analisi dei residui strutturali</h2>
+
+<p>
+Il residuo è definito come differenza tra osservazione sperimentale e valore del modello:
+</p>
+
+<div class="formula center">
+R(Z,N) = Mexp(Z,N) − Mmodello(Z,N)
+</div>
+
+<p>
+Il framework applica ai residui la medesima famiglia di operatori differenziali utilizzata sulle superfici sperimentali.
+</p>
+
+<div class="formula">
+CR = ΔN²R
+<br>
+KR = −ΔZCR
+<br>
+PR = ΔZ²CR
+</div>
+
+<h3>9.1 Calcolatore del residuo</h3>
+
+<div class="grid">
+<div>
+<label>Valore sperimentale</label>
+<input id="expValue" type="number" step="any" value="-42298.871">
+</div>
+<div>
+<label>Valore del modello</label>
+<input id="modelValue" type="number" step="any" value="-30108.819">
+</div>
+</div>
+
+<button onclick="calculateResidual()">Calcola residuo</button>
+<div id="residualResult" class="status">In attesa dei dati.</div>
+
+<h3>9.2 Riduzione dell'errore</h3>
+
+<p>
+La riduzione relativa dell'errore quadratico è definita da:
+</p>
+
+<div class="formula">
+η = 1 − E<sub>dopo</sub> / E<sub>prima</sub>
+</div>
+
+<div class="grid">
+<div>
+<label>Errore iniziale</label>
+<input id="errorBefore" type="number" step="any" value="100">
+</div>
+<div>
+<label>Errore dopo la ricostruzione</label>
+<input id="errorAfter" type="number" step="any" value="54.7">
+</div>
+</div>
+
+<button onclick="calculateReduction()">Calcola riduzione</button>
+<div id="reductionResult" class="status">In attesa dei dati.</div>
+
+<h3>9.3 Confronto tra residui</h3>
+
+<p>
+Inserire una sequenza di residui separati da virgola. Il calcolatore restituisce la media, la somma dei quadrati e la radice dell'errore quadratico medio.
+</p>
+
+<label>Residui iniziali</label>
+<textarea id="initialResiduals" rows="3">10,-5,8,-3,6</textarea>
+
+<label>Residui successivi</label>
+<textarea id="finalResiduals" rows="3">5,-2,4,-1,3</textarea>
+
+<button onclick="compareResiduals()">Confronta le sequenze</button>
+
+<div id="comparisonResult" class="status">In attesa delle sequenze.</div>
+
+</section>
+
+
+<section id="inversione">
+<div class="section-number">04 · RELAZIONE 962.2</div>
+<h2>Principio Faure di inversione differenziale</h2>
+
+<p class="lead">
+La discrepanza fra valore osservato e valore ricostruito non viene eliminata: viene sottoposta alla stessa struttura differenziale dell'osservabile originario.
+</p>
+
+<h3>4.1 Sequenza Mn–Ni a N=28</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Elemento</th><th>Curvatura C<sub>N</sub> (keV)</th></tr>
+</thead>
+<tbody>
+<tr><td>Mn</td><td>+3111,066</td></tr>
+<tr><td>Fe</td><td>+4080,325</td></tr>
+<tr><td>Co</td><td>+4009,406</td></tr>
+<tr><td>Ni</td><td>+6395,376</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Le differenze protoniche documentate sono:</p>
+
+<div class="formula">
+K₀ = C<sub>Mn</sub> − C<sub>Fe</sub> = −969,259
+<br>
+K₁ = C<sub>Fe</sub> − C<sub>Co</sub> = +70,919
+<br>
+K₂ = C<sub>Co</sub> − C<sub>Ni</sub> = −2385,970
+</div>
+
+<h3>4.2 Estrazione della discrepanza</h3>
+
+<p>L'estrapolazione lineare precedente produceva:</p>
+
+<div class="formula">
+K̂₂ = 2K₁ − K₀ = +1111,097 keV
+</div>
+
+<p>Il valore osservato è:</p>
+
+<div class="formula">
+K₂ = −2385,970 keV
+</div>
+
+<p>La discrepanza è:</p>
+
+<div class="formula">
+D<sub>K</sub> = K₂ − K̂₂
+<br>
+D<sub>K</sub> = −3497,067 keV
+</div>
+
+<p>La relazione differenziale corrispondente è:</p>
+
+<div class="formula">
+Δ<sub>Z</sub><sup>2</sup>K =
+K₂ − 2K₁ + K₀
+</div>
+
+<p>Poiché K = −Δ<sub>Z</sub>C<sub>N</sub>, si ricava:</p>
+
+<div class="formula center">
+<strong>J = Δ<sub>Z</sub><sup>3</sup>C<sub>N</sub>
+= +3497,067 keV</strong>
+</div>
+
+<h3>4.3 Relazione con il residuo di massa</h3>
+
+<p>La ricostruzione della massa centrale utilizza:</p>
+
+<div class="formula">
+M(Z,N) =
+M(Z,N−1) + M(Z,N+1) − C<sub>N</sub>/2
+</div>
+
+<p>Il residuo documentato è:</p>
+
+<div class="formula">
+r<sub>M</sub> = 3497,067/2
+<br>
+<strong>r<sub>M</sub> = 1748,5335 keV</strong>
+</div>
+
+<div class="callout">
+La corrispondenza fra discrepanza differenziale e residuo di massa costituisce il passaggio operativo centrale della Relazione 962.2.
+</div>
+
+<h3>4.4 Estensione alla sequenza del rame</h3>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Isotopo</th><th>Eccesso di massa (keV)</th><th>Incertezza (keV)</th></tr></thead>
+<tbody>
+<tr><td>Cu-56</td><td>−38629,733</td><td>±6,395</td></tr>
+<tr><td>Cu-57</td><td>−47309,014</td><td>±0,501</td></tr>
+<tr><td>Cu-58</td><td>−51667,851</td><td>±0,564</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Curvatura sperimentale riportata:</p>
+
+<div class="formula">
+C<sub>Cu</sub> = 4320,444 keV
+</div>
+
+<p>Curvatura estrapolata:</p>
+
+<div class="formula">
+Ĉ<sub>Cu</sub> = 14735,302 keV
+</div>
+
+<p>Discrepanza:</p>
+
+<div class="formula">
+D = −10414,858 keV
+</div>
+
+<p>Operatore superiore estratto:</p>
+
+<div class="formula center">
+<strong>L = Δ<sub>Z</sub><sup>4</sup>C<sub>N</sub>
+= −10414,858 keV</strong>
+</div>
+
+<h3>4.5 Estensione alla sequenza dello zinco</h3>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Isotopo</th><th>Eccesso di massa (keV)</th><th>Incertezza (keV)</th></tr></thead>
+<tbody>
+<tr><td>Zn-57</td><td>−32550</td><td>±200</td></tr>
+<tr><td>Zn-58</td><td>−42298,871</td><td>±50,001</td></tr>
+<tr><td>Zn-59</td><td>−47215,678</td><td>±0,759</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Curvatura osservata:</p>
+
+<div class="formula">
+C<sub>Zn</sub> = 4832,064 keV
+</div>
+
+<p>Seconda differenza protonica documentata:</p>
+
+<div class="formula">
+J₂ = C<sub>Zn</sub> − 3C<sub>Cu</sub>
++ 3C<sub>Ni</sub> − C<sub>Co</sub>
+<br>
+<strong>J₂ = +7047,454 keV</strong>
+</div>
+
+<h3>4.6 Evoluzione della gerarchia</h3>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Intervallo</th><th>J (keV)</th></tr></thead>
+<tbody>
+<tr><td>Mn–Ni</td><td>+3497,067</td></tr>
+<tr><td>Fe–Cu</td><td>−6917,791</td></tr>
+<tr><td>Co–Zn</td><td>+7047,454</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>La variazione successiva riportata è:</p>
+
+<div class="formula">
+L₁ = J₂ − J₁ = +13965,245 keV
+<br>
+L₀ = −10414,858 keV
+</div>
+
+<p>
+La sequenza presenta inversioni di segno e variazioni di ampiezza. Queste componenti vengono conservate come informazioni della gerarchia differenziale.
+</p>
+
+<h3>4.7 Inversione predittiva su Zn-58</h3>
+
+<div class="formula">
+Ĉ<sub>Zn</sub> =
+5C<sub>Cu</sub> − 10C<sub>Ni</sub>
++ 10C<sub>Co</sub> − 5C<sub>Fe</sub>
++ C<sub>Mn</sub>
+</div>
+
+<p>Valore riportato:</p>
+
+<div class="formula">
+Ĉ<sub>Zn</sub> = −19548,039 keV
+</div>
+
+<p>Massa ricostruita:</p>
+
+<div class="formula">
+M̂(⁵⁸Zn) = −30108,819 keV
+</div>
+
+<p>Massa osservata:</p>
+
+<div class="formula">
+M<sub>exp</sub>(⁵⁸Zn) = −42298,871 keV
+</div>
+
+<p>Residuo:</p>
+
+<div class="formula">
+r<sub>Zn58</sub> = +12190,052 keV
+</div>
+
+<p>Operatore superiore riportato:</p>
+
+<div class="formula center">
+<strong>Q = Δ<sub>Z</sub><sup>5</sup>C<sub>N</sub>
+= +24380,103 keV</strong>
+</div>
+
+<h3>4.8 Gerarchia J–L–Q</h3>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Ordine</th><th>Operatore</th><th>Valore (keV)</th></tr></thead>
+<tbody>
+<tr><td>3</td><td>J</td><td>+3497,067</td></tr>
+<tr><td>4</td><td>L</td><td>−10414,858</td></tr>
+<tr><td>5</td><td>Q</td><td>+24380,103</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout">
+<strong>Principio Faure:</strong> il residuo non viene cancellato mediante coefficienti correttivi scelti preventivamente. Viene utilizzato per identificare la componente differenziale non rappresentata dagli operatori precedenti.
+</div>
+</section>
+
+<section id="orcf">
+<div class="section-number">05 · RELAZIONE 963.3</div>
+<h2>Operatore di Ricostruzione Complementare Faure</h2>
+
+<p class="lead">
+L'ORCF rappresenta esattamente una terna locale di masse neutroniche mediante tre componenti indipendenti: livello, pendenza e curvatura.
+</p>
+
+<h3>5.1 Rappresentazione della terna neutronica</h3>
+
+<p>
+Consideriamo tre isotopi consecutivi, con coordinata neutronica locale:
+</p>
+
+<div class="formula center">
+j = −1, 0, +1
+</div>
+
+<p>
+La massa può essere rappresentata mediante:
+</p>
+
+<div class="formula center">
+M(Z,j) = a(Z) + b(Z)j + c(Z)j²
+</div>
+
+<p>
+I tre coefficienti sono determinati esattamente dai tre valori osservati:
+</p>
+
+<div class="formula">
+a(Z) = M(Z,0)
+<br>
+b(Z) = [M(Z,+1) − M(Z,−1)]/2
+<br>
+c(Z) = Δ<sub>N</sub>²M(Z,0)/2
+</div>
+
+<p>
+La rappresentazione non introduce un'approssimazione sui tre punti: è un'identità algebrica locale.
+</p>
+
+<h3>5.2 Derivazione dei canali complementari</h3>
+
+<p>
+Applicando la differenza protonica alla rappresentazione:
+</p>
+
+<div class="formula">
+Δ<sub>Z</sub>M(Z,j) =
+Δ<sub>Z</sub>a + Δ<sub>Z</sub>b · j
++ Δ<sub>Z</sub>c · j²
+</div>
+
+<p>Definiamo:</p>
+
+<div class="formula">
+A<sub>F</sub> = Δ<sub>Z</sub>a
+<br>
+B<sub>F</sub> = Δ<sub>Z</sub>b
+<br>
+C<sub>F</sub> = Δ<sub>Z</sub>c
+</div>
+
+<p>Si ottiene la relazione ORCF:</p>
+
+<div class="formula center">
+<strong>
+Δ<sub>Z</sub>M(Z,j) =
+A<sub>F</sub> + B<sub>F</sub>j + C<sub>F</sub>j²
+</strong>
+</div>
+
+<p>I tre canali rappresentano:</p>
+
+<div class="grid">
+<div class="card">
+<strong>A<sub>F</sub> — Livello</strong>
+<p>Variazione protonica del livello centrale della terna.</p>
+</div>
+<div class="card">
+<strong>B<sub>F</sub> — Pendenza</strong>
+<p>Variazione protonica della pendenza neutronica.</p>
+</div>
+<div class="card">
+<strong>C<sub>F</sub> — Curvatura</strong>
+<p>Variazione protonica della curvatura neutronica.</p>
+</div>
+</div>
+
+<p>Dato che K = −Δ<sub>Z</sub>C<sub>N</sub>, segue:</p>
+
+<div class="formula center">
+<strong>K = −C<sub>F</sub></strong>
+</div>
+
+<p>La rappresentazione vettoriale è:</p>
+
+<div class="formula center">
+F<sub>Faure</sub> =
+(A<sub>F</sub>, B<sub>F</sub>, C<sub>F</sub>)
+</div>
+
+<h3>5.3 Chiusura locale</h3>
+
+<p>
+Le tre componenti consentono di ricostruire tutte le variazioni protoniche dei tre livelli neutronici locali.
+</p>
+
+<div class="formula">
+Δ<sub>Z</sub>M(Z,−1) = A<sub>F</sub> − B<sub>F</sub> + C<sub>F</sub>
+<br>
+Δ<sub>Z</sub>M(Z,0) = A<sub>F</sub>
+<br>
+Δ<sub>Z</sub>M(Z,+1) = A<sub>F</sub> + B<sub>F</sub> + C<sub>F</sub>
+</div>
+
+<div class="callout">
+La chiusura è esatta per i tre punti locali considerati. Non implica automaticamente che l'intera superficie nucleare globale sia descritta da un polinomio quadratico.
+</div>
+
+<h3>5.4 Applicazione N=50</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Elemento</th><th>a (keV)</th><th>b (keV)</th><th>c (keV)</th></tr>
+</thead>
+<tbody>
+<tr><td>Ge</td><td>−65414,139</td><td>+2657,627</td><td>+3560,105</td></tr>
+<tr><td>As</td><td>−69669,350</td><td>+2126,523</td><td>+3378,572</td></tr>
+<tr><td>Se</td><td>−75948,445</td><td>+1462,699</td><td>+4141,229</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Operatori ORCF riportati:</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Intervallo</th><th>A<sub>F</sub></th><th>B<sub>F</sub></th><th>K</th></tr></thead>
+<tbody>
+<tr><td>Ge–As</td><td>−4255,211</td><td>−531,104</td><td>+181,533</td></tr>
+<tr><td>As–Se</td><td>−6279,095</td><td>−663,825</td><td>−762,657</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>5.5 Applicazione N=82</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Elemento</th><th>a (keV)</th><th>b (keV)</th><th>c (keV)</th></tr>
+</thead>
+<tbody>
+<tr><td>In</td><td>−62399,913</td><td>+5173,128</td><td>−902,659</td></tr>
+<tr><td>Sn</td><td>−70873,891</td><td>+5056,391</td><td>−1232,518</td></tr>
+<tr><td>Sb</td><td>−74019,005</td><td>+4615,280</td><td>−573,215</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Operatori ORCF riportati:</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Intervallo</th><th>A<sub>F</sub></th><th>B<sub>F</sub></th><th>K</th></tr></thead>
+<tbody>
+<tr><td>In–Sn</td><td>−8473,978</td><td>−116,737</td><td>+329,859</td></tr>
+<tr><td>Sn–Sb</td><td>−3145,114</td><td>−441,111</td><td>−659,303</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>5.6 Applicazione N=126</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Elemento</th><th>a (keV)</th><th>b (keV)</th><th>c (keV)</th></tr>
+</thead>
+<tbody>
+<tr><td>Hg</td><td>−20934,118</td><td>+2921,163</td><td>+3133,450</td></tr>
+<tr><td>Tl</td><td>−21031,463</td><td>+2749,161</td><td>+3053,513</td></tr>
+<tr><td>Pb</td><td>−21749,925</td><td>+2422,613</td><td>+3438,330</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Operatori ORCF riportati:</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Intervallo</th><th>A<sub>F</sub></th><th>B<sub>F</sub></th><th>K</th></tr></thead>
+<tbody>
+<tr><td>Hg–Tl</td><td>−97,345</td><td>−172,003</td><td>+79,937</td></tr>
+<tr><td>Tl–Pb</td><td>−718,462</td><td>−326,548</td><td>−384,817</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>5.7 Regolarità complementari</h3>
+
+<p>
+Nei sei intervalli delle tre regioni, i valori riportati soddisfano:
+</p>
+
+<div class="formula center">
+A<sub>F</sub> &lt; 0
+<br>
+B<sub>F</sub> &lt; 0
+</div>
+
+<p>La variazione di B<sub>F</sub> fra il primo e il secondo intervallo è:</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Regione</th><th>Δ<sub>Z</sub>B<sub>F</sub> (keV)</th></tr></thead>
+<tbody>
+<tr><td>N=50</td><td>−132,721</td></tr>
+<tr><td>N=82</td><td>−324,374</td></tr>
+<tr><td>N=126</td><td>−154,545</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>
+Il canale di curvatura conserva invece la firma di segno:
+</p>
+
+<div class="formula center">
+C<sub>F</sub> : (−,+)
+<br>
+K : (+,−)
+</div>
+
+<p>
+La decomposizione ORCF completa la rappresentazione delle variazioni protoniche locali, distinguendo le componenti di livello, pendenza e curvatura.
+</p>
+
+<h3>5.8 Verificatore ORCF interattivo</h3>
+
+<p class="muted">
+Inserisci i tre coefficienti della terna iniziale e quelli della terna finale. Il calcolatore determina i tre canali e ricostruisce le variazioni ai livelli j = −1, 0, +1.
+</p>
+
+<div class="card">
+<div class="grid">
+<div>
+<label>a iniziale</label>
+<input id="orcf-a0" type="number" step="any" value="-65414.139">
+</div>
+<div>
+<label>b iniziale</label>
+<input id="orcf-b0" type="number" step="any" value="2657.627">
+</div>
+<div>
+<label>c iniziale</label>
+<input id="orcf-c0" type="number" step="any" value="3560.105">
+</div>
+<div>
+<label>a finale</label>
+<input id="orcf-a1" type="number" step="any" value="-69669.350">
+</div>
+<div>
+<label>b finale</label>
+<input id="orcf-b1" type="number" step="any" value="2126.523">
+</div>
+<div>
+<label>c finale</label>
+<input id="orcf-c1" type="number" step="any" value="3378.572">
+</div>
+</div>
+
+<button onclick="calcolaORCF()">Calcola ORCF</button>
+<div id="orcf-output" class="status" aria-live="polite">
+Premi Calcola ORCF per eseguire la verifica.
+</div>
+</div>
+
+</section>
+
+<section id="residui">
+<div class="section-number">06 · ANALISI DIFFERENZIALE DEI RESIDUI</div>
+<h2>Residui strutturali e operatori stabilizzatori</h2>
+
+<p class="lead">
+Il residuo viene trattato come una componente informativa da analizzare mediante gli stessi operatori applicati alle osservazioni originarie.
+</p>
+
+<h3>6.1 Definizione del residuo</h3>
+
+<div class="formula center">
+R(Z,N) = M<sub>AME</sub>(Z,N) − M<sub>modello</sub>(Z,N)
+</div>
+
+<p>
+Il programma considera separatamente i residui rispetto ai modelli FRDM2012 e HFB-24.
+</p>
+
+<p>
+La struttura differenziale viene analizzata mediante:
+</p>
+
+<div class="formula center">
+F<sub>R</sub> =
+(Δ<sub>Z</sub>R,
+ Δ<sub>Z</sub>Δ<sub>N</sub>R,
+ Δ<sub>Z</sub>Δ<sub>N</sub><sup>2</sup>R)
+</div>
+
+<h3>6.2 Componenti considerate</h3>
+
+<div class="grid">
+<div class="card">
+<strong>Livello</strong>
+<p>Componente di base del residuo.</p>
+</div>
+<div class="card">
+<strong>Pendenza</strong>
+<p>Variazione del residuo lungo la direzione protonica e neutronica.</p>
+</div>
+<div class="card">
+<strong>Curvatura</strong>
+<p>Componente differenziale di secondo ordine.</p>
+</div>
+<div class="card">
+<strong>Ordini superiori</strong>
+<p>Strutture successive non rappresentate dagli operatori inferiori.</p>
+</div>
+</div>
+
+<h3>6.3 Ricostruzione e residuo conservato</h3>
+
+<div class="formula">
+E<sub>prima</sub> = Σ<sub>i</sub> R<sub>i</sub><sup>2</sup>
+<br>
+E<sub>dopo</sub> = Σ<sub>i</sub> (R<sub>i</sub> − R̂<sub>i</sub>)<sup>2</sup>
+</div>
+
+<p>La riduzione relativa è:</p>
+
+<div class="formula center">
+η<sub>rid</sub> =
+1 − E<sub>dopo</sub>/E<sub>prima</sub>
+</div>
+
+<p>La componente non ricostruita viene mantenuta:</p>
+
+<div class="formula center">
+R<sub>res</sub> = R − R̂
+</div>
+
+<div class="callout">
+Il residuo risultante non viene considerato automaticamente rumore o errore casuale. Può contenere una struttura differenziale ulteriore, da sottoporre a verifica.
+</div>
+
+<h3>6.4 Calcolatore della riduzione del residuo</h3>
+
+<p class="muted">
+Inserisci le sequenze di residui iniziali e ricostruiti, separate da virgole. Il calcolatore determina l'errore quadratico prima e dopo la ricostruzione.
+</p>
+
+<div class="card">
+<label>Residui iniziali (keV)</label>
+<textarea id="res-before" rows="3">100,-80,50,-30</textarea>
+
+<label>Componente ricostruita (keV)</label>
+<textarea id="res-model" rows="3">70,-60,40,-20</textarea>
+
+<button onclick="calcolaResidui()">Calcola riduzione</button>
+
+<div id="res-output" class="status" aria-live="polite">
+In attesa dei dati.
+</div>
+</div>
+
+</section>
+
+<section id="validazione">
+<div class="section-number">07 · PREVISIONE E VALIDAZIONE</div>
+<h2>Previsioni quantitative e verifiche ripetute</h2>
+
+<p class="lead">
+La capacità predittiva è distinta dalla ricostruzione retrospettiva dei dati utilizzati per derivare gli operatori.
+</p>
+
+<h3>7.1 Risultato Ni-56</h3>
+
+<div class="grid">
+<div class="card">
+<div class="metric">1,749 MeV</div>
+<div class="metric-label">Errore riportato per Ni-56</div>
+</div>
+<div class="card">
+<div class="metric">45,3%</div>
+<div class="metric-label">Riduzione dell'errore rispetto alla baseline</div>
+</div>
+</div>
+
+<p>
+Il risultato Ni-56 viene conservato come previsione quantitativa indipendente documentata nel programma AUF2026/FDM.
+</p>
+
+<div class="callout">
+La riduzione del 45,3% è il valore registrato nel dossier. Per una verifica indipendente occorre associare al risultato la previsione originaria, il valore osservato, la baseline e le rispettive incertezze.
+</div>
+
+<h3>7.2 Protocollo di validazione</h3>
+
+<p>Il programma comprende:</p>
+
+<ul>
+<li>Previsioni quantitative su nuclei non utilizzati come punti centrali della ricostruzione.</li>
+<li>Verifiche cieche fuori campione.</li>
+<li>Confronti con baseline indipendenti.</li>
+<li>Inversione differenziale dei residui.</li>
+<li>Verifiche ripetute delle definizioni operative.</li>
+<li>Applicazione delle stesse regole in regioni differenti.</li>
+</ul>
+
+<h3>7.3 Registro delle verifiche</h3>
+
+<p>
+Il dossier registra oltre mille passaggi di controllo e applicazione. Il numero viene conservato come dato del programma, distinto dal numero di prove indipendenti e dai campioni effettivamente utilizzati.
+</p>
+
+<div class="card">
+<label>Numero di controlli registrati</label>
+<input id="check-count" type="number" value="1000" min="0">
+<label>Numero di verifiche cieche documentate</label>
+<input id="blind-count" type="number" value="0" min="0">
+<label>Numero di verifiche ripetute</label>
+<input id="repeat-count" type="number" value="0" min="0">
+<button onclick="aggiornaRegistro()">Aggiorna registro</button>
+<div id="registry-output" class="status">
+Registro iniziale: oltre mille passaggi riportati nel dossier.
+</div>
+</div>
+
+<h3>7.4 Residuo come informazione evolutiva</h3>
+
+<div class="formula">
+R₀ = X<sub>osservato</sub> − X<sub>ricostruito,0</sub>
+<br>
+R₁ = R₀ − R̂₀
+<br>
+R₂ = R₁ − R̂₁
+</div>
+
+<p>
+La successione consente di studiare l'evoluzione della componente non ricostruita.
+</p>
+
+<p>Gli aspetti osservabili comprendono:</p>
+
+<ul>
+<li>Comparsa di nuove componenti.</li>
+<li>Variazione delle componenti già presenti.</li>
+<li>Inversione dei segni.</li>
+<li>Trasformazione dell'ampiezza.</li>
+<li>Dipendenza dalla regione analizzata.</li>
+<li>Condizioni di chiusura della gerarchia.</li>
+</ul>
+
+</section>
+
+<section id="chiusura">
+<div class="section-number">08 · CHIUSURA DELLA GERARCHIA</div>
+<h2>Condizione di chiusura differenziale</h2>
+
+<p>
+Sia definita la successione:
+</p>
+
+<div class="formula center">
+C<sub>m</sub> = Δ<sub>Z</sub><sup>m</sup>C<sub>N</sub>
+</div>
+
+<p>
+Una gerarchia differenziale si chiude quando le differenze successive non introducono informazione indipendente rispetto alle precedenti, secondo una relazione determinante stabile sul dominio considerato.
+</p>
+
+<h3>8.1 Caso particolare</h3>
+
+<div class="formula center">
+Δ<sub>Z</sub><sup>m+1</sup>C<sub>N</sub> = 0
+</div>
+
+<p>
+In questo caso la curvatura è rappresentabile mediante un polinomio discreto di grado non superiore a m.
+</p>
+
+<h3>8.2 Condizione generale</h3>
+
+<p>
+La chiusura non richiede necessariamente che una differenza superiore sia nulla. È sufficiente che le componenti superiori siano determinate dalle precedenti attraverso una relazione funzionale stabile e verificabile.
+</p>
+
+<div class="callout">
+Il criterio informativo è la dipendenza funzionale delle nuove componenti, non il loro semplice valore numerico.
+</div>
+
+<h3>8.3 Verificatore delle differenze finite</h3>
+
+<p class="muted">
+Inserisci una successione numerica. Il calcolatore genera le differenze finite successive, permettendo di osservare la struttura della gerarchia.
+</p>
+
+<div class="card">
+<label>Valori della successione (separati da virgola)</label>
+<textarea id="diff-values" rows="3">2,5,10,17,26,37</textarea>
+<button onclick="calcolaDifferenze()">Calcola differenze</button>
+<div id="diff-output" class="status" aria-live="polite">
+Inserisci almeno due valori.
+</div>
+</div>
+
+</section>
+
+<section id="multidominio">
+<div class="section-number">09 · ESTENSIONE MULTIDOMINIO</div>
+<h2>Trasferimento dell'architettura matematica</h2>
+
+<p class="lead">
+AUF2026/FDM viene sviluppato come architettura generale di identificazione, inversione e ricostruzione, applicabile a differenti classi di sistemi osservazionali.
+</p>
+
+<div class="grid">
+<div class="card">
+<strong>Fisica nucleare</strong>
+<p>Superfici energetiche, masse nucleari, curvature e differenze finite.</p>
+</div>
+<div class="card">
+<strong>Dinamica meccanica</strong>
+<p>Rotolamento delle monete e trasformazioni delle variabili cinematiche.</p>
+</div>
+<div class="card">
+<strong>Sistemi complessi</strong>
+<p>Bolle e strutture dinamiche osservabili.</p>
+</div>
+<div class="card">
+<strong>Fluidodinamica</strong>
+<p>Vortici e variazioni strutturali delle configurazioni fluide.</p>
+</div>
+<div class="card">
+<strong>Elettromagnetismo</strong>
+<p>Campi e loro rappresentazioni differenziali.</p>
+</div>
+</div>
+
+<h3>9.1 Procedimento comune</h3>
+
+<div class="formula center">
+Osservazione
+<br>↓<br>
+Firma
+<br>↓<br>
+Decomposizione
+<br>↓<br>
+Discrepanza
+<br>↓<br>
+Inversione
+<br>↓<br>
+Nuovo operatore
+<br>↓<br>
+Ricostruzione
+</div>
+
+<p>
+Il trasferimento riguarda il metodo matematico e la struttura delle relazioni. Gli operatori numerici vengono definiti in funzione delle variabili osservabili di ciascun dominio.
+</p>
+
+<p>
+Non è necessario che una differenza nucleare abbia lo stesso valore numerico di una differenza fluidodinamica. La comparabilità riguarda l'architettura del procedimento.
+</p>
+
+</section>
+
+
+</main>
+
+<footer>
+AUF2026/FDM · Programma Faure
+<br>
+Dossier scientifico integrato
+</footer>
+
+</body>
+</html>
