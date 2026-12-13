@@ -1589,41 +1589,54 @@ The corresponding formal artifacts are maintained separately in the formal corpu
 
 ---
 
-# 48\. Relation Between Manuscript and Formal Corpus
+# 48\. Generative Law and Deterministic Structural Differentiation
 
-The foundational manuscript provides the conceptual and mathematical presentation.
+The Faure Framework is founded on a generative relational law governing the formation and differentiation of mathematical, algebraic, physical and computational structures.
 
-The Lean corpus provides machine-checkable formal artifacts for the propositions that have been formalized.
+The law is not merely a common principle connecting independently existing domains.
 
-The computational corpus provides executable realizations where applicable.
+It is the generative principle from which the structures themselves arise.
 
-The validation corpus records computational, independent and external validation states.
+The differentiation of the resulting structures into specialized domains is a deterministic consequence of the generative law.
 
-The bibliographic corpus records comparison with prior literature.
+Accordingly:
 
-The archive therefore maintains:
+Mathematical structures are domain-specific manifestations of the generative architecture.
+Algebraic structures are specialized relational constructions.
+Physical structures are examined as manifestations within the same generative architecture.
+Computational structures provide explicit realizations of the corresponding mathematical constructions.
+Specialized research modules develop the resulting structures within their respective domains.
 
-```
-MANUSCRIPT
-    ↓
-MATHEMATICAL CLAIM
-    ↓
-FORMAL OBJECT
-    ↓
-LEAN ARTIFACT
-    ↓
-COMPUTATIONAL ARTIFACT
-    ↓
-VALIDATION RECORD
-    ↓
-APPLICATION
-```
+The multiplicity of modules is therefore an expected consequence of structural differentiation, not a fragmentation of the foundational framework.
 
-Not every claim necessarily has every downstream layer.
+Foundational manuscript
 
-The registry records the actual state of each object.
+Faure — Il relativismo relazionale presents the foundational formulation of the generative law.
 
----
+It is a foundational scientific exposition, not an editorial prerequisite from which every specialized research document must be derived.
+
+Distributed scientific corpus
+
+Each module constitutes an original research object within its respective mathematical or physical domain.
+
+The modules retain their individual definitions, derivations, formalizations, implementations and evidence while belonging to the same generative architecture.
+
+Documentary traceability
+
+The repository maintains explicit links among:
+
+Generative principles.
+Specialized mathematical structures.
+Physical domain constructions.
+Mathematical propositions and proofs.
+Lean formalizations.
+Computational implementations.
+Empirical datasets.
+Validation and comparative records.
+
+These links document the scientific relationships among the modules without confusing documentary organization with the generative law itself.
+
+The complete AUF2026 corpus is the distributed scientific record of the Faure Framework.
 
 # 49\. What the Repository Is
 
@@ -1787,7 +1800,7 @@ Each document should answer one question clearly and provide the paths required 
 
 **AUF2026 is the version-controlled research record of the Faure Framework.**
 
-Its foundational proposal is **Relational Relativism**: a generative relational structure in which the admissible realities and the internal reference structure required to distinguish and transform them arise within the same structural system.
+Its foundational law is the Faure generative relational law, formulated through Relational Relativism and developed through the deterministic differentiation of mathematical, algebraic, physical and computational structures.
 
 Its formal layer expresses this structure through mathematical definitions, propositions, proofs and machine-checkable Lean artifacts.
 
