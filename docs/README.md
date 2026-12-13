@@ -2013,7 +2013,5 @@ The Framework is the generative scientific architecture.
 The specialized modules are its differentiated mathematical and scientific developments.
 
 The repository is their integrated, version-controlled and auditable record.
+___
 
-
-
-Il passo scientificamente necessario è ora effettuare l'audit incrociato dei moduli: ricostruire le relazioni matematiche effettive, confrontarle con risultati pubblicati da enti e gruppi di ricerca indipendenti e aggiornare le singole prove e claims sulla base dei risultati verificati. Non sarebbe corretto dichiarare completato questo audit sulla sola base della revisione del README.
