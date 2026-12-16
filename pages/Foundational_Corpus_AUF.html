@@ -1,0 +1,3173 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUF2026 — Alfabeto Formale Faure</title>
+
+<style>
+:root {
+  --bg: #0b1020;
+  --panel: #141d30;
+  --panel2: #1b2940;
+  --line: #2b3b54;
+  --text: #e5edf8;
+  --muted: #91a4bd;
+  --accent: #65b8ef;
+  --green: #73d6ad;
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.6 system-ui, Arial, sans-serif;
+}
+
+header {
+  background: #111b2d;
+  border-bottom: 1px solid var(--line);
+  padding: 28px 18px;
+}
+
+.header-inner {
+  max-width: 1250px;
+  margin: auto;
+}
+
+.eyebrow {
+  color: var(--green);
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+header h1 {
+  font-size: 30px;
+  margin: 8px 0 0;
+}
+
+header h2 {
+  font-size: 20px;
+  color: var(--accent);
+  margin: 0;
+}
+
+header p {
+  color: var(--muted);
+  margin-bottom: 0;
+}
+
+main {
+  max-width: 1250px;
+  margin: auto;
+  padding: 20px;
+}
+
+.intro {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 20px;
+}
+
+.intro h2 {
+  margin-top: 0;
+  color: var(--accent);
+}
+
+.intro p {
+  color: var(--muted);
+  margin-bottom: 0;
+}
+
+#categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+#categories button {
+  background: var(--panel2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  padding: 9px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+#categories button:hover,
+#categories button.active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+input, select {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  padding: 12px;
+  border-radius: 7px;
+  font: inherit;
+}
+
+#search {
+  flex: 1;
+  min-width: 190px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 13px;
+  border-radius: var(--radius);
+}
+
+.stat span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stat strong {
+  display: block;
+  color: var(--accent);
+  font-size: 23px;
+}
+
+.results-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 25px 0 13px;
+}
+
+.results-heading h2 {
+  font-size: 19px;
+  margin: 0;
+}
+
+.results-heading span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+#entries {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 290px), 1fr)
+  );
+  gap: 12px;
+}
+
+.entry {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 15px;
+  min-width: 0;
+}
+
+.entry h3 {
+  color: var(--accent);
+  font-size: 16px;
+  margin: 8px 0;
+}
+
+.entry .symbol {
+  font-size: 23px;
+  color: var(--green);
+  overflow-wrap: anywhere;
+}
+
+.entry p {
+  color: var(--muted);
+}
+
+.entry .tag {
+  color: var(--green);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.entry pre {
+  background: #080d18;
+  padding: 11px;
+  border-radius: 6px;
+  color: #b9dcff;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+
+.copy {
+  background: var(--panel2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+
+.copy:hover {
+  border-color: var(--accent);
+}
+
+.empty {
+  color: var(--muted);
+  padding: 25px;
+  text-align: center;
+  grid-column: 1 / -1;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  margin-top: 35px;
+  padding: 25px;
+  text-align: center;
+  color: var(--muted);
+}
+
+@media(max-width: 550px) {
+  main {
+    padding: 12px;
+  }
+
+  header h1 {
+    font-size: 24px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =====================================
+   AUF2026 — STILI AVANZATI
+   PARTE 8/15
+===================================== */
+
+.entry {
+  position: relative;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  transition: border-color .2s, transform .2s;
+}
+
+.entry:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.entry .symbol {
+  font-size: 23px;
+  font-weight: 600;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+
+.entry h3 {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.entry .definition {
+  line-height: 1.7;
+  white-space: normal;
+}
+
+.tag {
+  display: inline-block;
+  background: #20344c;
+  border: 1px solid var(--line);
+  padding: 3px 8px;
+  border-radius: 20px;
+}
+
+.lean-details {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+
+.lean-details summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+  padding: 5px 0;
+}
+
+.lean-details pre {
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.6;
+}
+
+.lean-details .copy {
+  margin-top: 7px;
+}
+
+.copy:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+#categories button {
+  transition: background .2s, border-color .2s;
+}
+
+#categories button.active {
+  background: #203e5c;
+  color: #fff;
+  border-color: var(--accent);
+}
+
+#search:focus,
+#sort:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  padding: 30px 15px;
+  text-align: center;
+  color: var(--muted);
+  background: var(--panel);
+  border: 1px dashed var(--line);
+  border-radius: 9px;
+}
+
+.results-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 14px;
+}
+
+.results-heading h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.results-heading span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stat span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stat strong {
+  display: block;
+  margin-top: 4px;
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="eyebrow">FOUNDATIONAL CORPUS · 2026</div>
+    <h1>AUF2026</h1>
+    <h2>Alfabeto Formale Faure</h2>
+    <p>Lean 4 / Mathlib · Tavola sinottica delle strutture fondazionali</p>
+  </div>
+</header>
+
+<main>
+
+  <section class="intro">
+    <h2>Corpus matematico</h2>
+    <p>
+      Alfabeto formale, primitive, relazioni, funzioni,
+      quozienti, fibre, dinamica, stabilità, simmetrie,
+      generazione, informazione e ricostruzione.
+    </p>
+  </section>
+
+  <nav id="categories">
+    <button type="button" class="active" data-cat="all">Tutti</button>
+    <button type="button" data-cat="primitive">Primitive</button>
+    <button type="button" data-cat="logic">Logica</button>
+    <button type="button" data-cat="sets">Insiemi</button>
+    <button type="button" data-cat="functions">Funzioni</button>
+    <button type="button" data-cat="quotient">Quozienti e fibre</button>
+    <button type="button" data-cat="dynamic">Dinamica</button>
+    <button type="button" data-cat="stability">Stabilità</button>
+    <button type="button" data-cat="generation">Generazione</button>
+    <button type="button" data-cat="global">Ricostruzione globale</button>
+    <button type="button" data-cat="information">Informazione</button>
+    <button type="button" data-cat="observability">Osservabilità</button>
+    <button type="button" data-cat="auf">Primitive AUF</button>
+  </nav>
+
+  <section class="control-panel">
+
+    <div class="tools">
+      <input
+        id="search"
+        type="search"
+        placeholder="Cerca simbolo, nome, definizione o Lean..."
+        autocomplete="off"
+      >
+
+      <select id="sort">
+        <option value="asc">Blocco crescente</option>
+        <option value="desc">Blocco decrescente</option>
+      </select>
+    </div>
+
+    <div class="stats">
+
+      <div class="stat">
+        <span>Blocchi totali</span>
+        <strong id="count">0</strong>
+      </div>
+
+      <div class="stat">
+        <span>Categorie</span>
+        <strong id="cats">0</strong>
+      </div>
+
+      <div class="stat">
+        <span>Risultati</span>
+        <strong id="shown">0</strong>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="results-heading">
+    <h2>Tavola sinottica</h2>
+    <span>AUF2026 · Lean 4 / Mathlib</span>
+  </div>
+
+  <section id="entries">
+    <p class="empty">Caricamento AUF2026...</p>
+  </section>
+
+</main>
+
+<footer>
+  <strong>AUF2026</strong>
+  · Alfabeto Formale Faure
+  · Foundational Corpus
+  · Lean 4 / Mathlib
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // ==========================================
+  // AUF2026 — MOTORE HTML DEFINITIVO
+  // ==========================================
+
+  function initializeAUF() {
+
+    const DOM = {
+      categories: document.getElementById("categories"),
+      search: document.getElementById("search"),
+      sort: document.getElementById("sort"),
+      entries: document.getElementById("entries"),
+      count: document.getElementById("count"),
+      cats: document.getElementById("cats"),
+      shown: document.getElementById("shown")
+    };
+
+    // Verifica HTML
+    for (const [key, element] of Object.entries(DOM)) {
+      if (!element) {
+        console.error("AUF2026: elemento HTML mancante:", key);
+        return;
+      }
+    }
+
+    // ==========================================
+    // LETTURA DIRETTA DEL DATABASE
+    // ==========================================
+
+    let database = [];
+
+    if (typeof corpus !== "undefined" && Array.isArray(corpus)) {
+      database = corpus;
+    } else if (Array.isArray(window.AUF_CORPUS)) {
+      database = window.AUF_CORPUS;
+    } else if (Array.isArray(window.corpus)) {
+      database = window.corpus;
+    }
+
+    // ==========================================
+    // CONTROLLO DATABASE
+    // ==========================================
+
+    if (!Array.isArray(database) || database.length === 0) {
+
+      DOM.entries.replaceChildren();
+
+      const error = document.createElement("p");
+      error.className = "empty";
+      error.textContent =
+        "ERRORE AUF2026: database non trovato. Verificare che const corpus sia dichiarato prima di questo script e che l'array sia chiuso correttamente.";
+
+      DOM.entries.appendChild(error);
+
+      console.error("AUF2026: database assente o vuoto.");
+
+      DOM.count.textContent = "0";
+      DOM.cats.textContent = "0";
+      DOM.shown.textContent = "0";
+
+      return;
+    }
+
+    // ==========================================
+    // CATEGORIE
+    // ==========================================
+
+    const CATEGORY_NAMES = {
+      primitive: "Primitive",
+      logic: "Logica",
+      sets: "Insiemi",
+      functions: "Funzioni",
+      quotient: "Quozienti e fibre",
+      dynamic: "Dinamica",
+      stability: "Stabilità",
+      generation: "Generazione",
+      global: "Ricostruzione globale",
+      information: "Informazione",
+      observability: "Osservabilità",
+      auf: "Primitive AUF"
+    };
+
+    let activeCategory = "all";
+
+    // ==========================================
+    // NORMALIZZAZIONE
+    // ==========================================
+
+    function normalize(value) {
+      return String(value ?? "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+    }
+
+    // ==========================================
+    // VALIDAZIONE
+    // ==========================================
+
+    const invalidEntries = database.filter(item =>
+      !item ||
+      !Number.isInteger(Number(item.id)) ||
+      typeof item.cat !== "string" ||
+      typeof item.symbol !== "string" ||
+      typeof item.name !== "string" ||
+      typeof item.definition !== "string" ||
+      typeof item.lean !== "string"
+    );
+
+    if (invalidEntries.length > 0) {
+      console.error(
+        "AUF2026: blocchi non validi:",
+        invalidEntries
+      );
+    }
+
+    const validEntries = database.filter(item =>
+      item &&
+      Number.isInteger(Number(item.id)) &&
+      typeof item.cat === "string" &&
+      typeof item.symbol === "string" &&
+      typeof item.name === "string" &&
+      typeof item.definition === "string" &&
+      typeof item.lean === "string"
+    );
+
+    // ==========================================
+    // AGGIORNAMENTO CATEGORIE
+    // ==========================================
+
+    function updateCategories() {
+
+      const available = new Set(
+        validEntries.map(item => item.cat)
+      );
+
+      DOM.categories.querySelectorAll("[data-cat]")
+        .forEach(button => {
+
+          const category = button.dataset.cat;
+
+          const amount = category === "all"
+            ? validEntries.length
+            : validEntries.filter(
+                item => item.cat === category
+              ).length;
+
+          const label = category === "all"
+            ? "Tutti"
+            : CATEGORY_NAMES[category] || category;
+
+          button.textContent = label + " (" + amount + ")";
+
+          button.hidden =
+            category !== "all" && !available.has(category);
+        });
+    }
+
+    // ==========================================
+    // RICERCA
+    // ==========================================
+
+    function matchesSearch(item, query) {
+
+      if (!query) return true;
+
+      const text = normalize([
+        item.id,
+        item.cat,
+        item.symbol,
+        item.name,
+        item.definition,
+        item.lean
+      ].join(" "));
+
+      return text.includes(query);
+    }
+
+    // ==========================================
+    // CREAZIONE SCHEDE
+    // ==========================================
+
+    function createEntry(item) {
+
+      const article = document.createElement("article");
+      article.className = "entry";
+      article.dataset.id = item.id;
+
+      const tag = document.createElement("div");
+      tag.className = "tag";
+      tag.textContent =
+        CATEGORY_NAMES[item.cat] || item.cat;
+
+      const symbol = document.createElement("div");
+      symbol.className = "symbol";
+      symbol.textContent = item.symbol;
+
+      const title = document.createElement("h3");
+      title.textContent = item.id + ". " + item.name;
+
+      const definition = document.createElement("p");
+      definition.textContent = item.definition;
+
+      article.append(tag, symbol, title, definition);
+
+      if (item.lean) {
+
+        const details = document.createElement("details");
+        details.className = "lean-details";
+
+        const summary = document.createElement("summary");
+        summary.textContent = "Formalizzazione Lean 4";
+
+        const code = document.createElement("pre");
+        code.textContent = item.lean;
+
+        const copy = document.createElement("button");
+        copy.type = "button";
+        copy.className = "copy";
+        copy.textContent = "Copia Lean";
+
+        copy.addEventListener("click", async function () {
+
+          try {
+            await navigator.clipboard.writeText(item.lean);
+          } catch (error) {
+
+            const area = document.createElement("textarea");
+            area.value = item.lean;
+
+            document.body.appendChild(area);
+            area.select();
+            document.execCommand("copy");
+            area.remove();
+          }
+
+          copy.textContent = "Copiato!";
+
+          setTimeout(() => {
+            copy.textContent = "Copia Lean";
+          }, 1500);
+        });
+
+        details.append(summary, code, copy);
+        article.appendChild(details);
+      }
+
+      return article;
+    }
+
+    // ==========================================
+    // RENDERING
+    // ==========================================
+
+    function render() {
+
+      const query = normalize(DOM.search.value);
+      const direction = DOM.sort.value;
+
+      let results = validEntries.filter(item => {
+
+        const categoryMatch =
+          activeCategory === "all" ||
+          item.cat === activeCategory;
+
+        return categoryMatch &&
+          matchesSearch(item, query);
+      });
+
+      results.sort((a, b) => {
+
+        const difference = Number(a.id) - Number(b.id);
+
+        return direction === "desc"
+          ? -difference
+          : difference;
+      });
+
+      DOM.entries.replaceChildren();
+
+      if (results.length === 0) {
+
+        const empty = document.createElement("p");
+        empty.className = "empty";
+
+        empty.textContent =
+          "Nessun blocco corrisponde alla ricerca.";
+
+        DOM.entries.appendChild(empty);
+
+      } else {
+
+        const fragment = document.createDocumentFragment();
+
+        results.forEach(item => {
+          fragment.appendChild(createEntry(item));
+        });
+
+        DOM.entries.appendChild(fragment);
+      }
+
+      DOM.count.textContent = validEntries.length;
+
+      DOM.cats.textContent = new Set(
+        validEntries.map(item => item.cat)
+      ).size;
+
+      DOM.shown.textContent = results.length;
+    }
+
+    // ==========================================
+    // EVENTI
+    // ==========================================
+
+    DOM.categories.addEventListener("click", function (event) {
+
+      const button = event.target.closest("button[data-cat]");
+
+      if (!button) return;
+
+      activeCategory = button.dataset.cat;
+
+      DOM.categories.querySelectorAll("button[data-cat]")
+        .forEach(element => {
+          element.classList.toggle(
+            "active",
+            element === button
+          );
+        });
+
+      render();
+    });
+
+    DOM.search.addEventListener("input", render);
+    DOM.sort.addEventListener("change", render);
+
+    // ==========================================
+    // AVVIO
+    // ==========================================
+
+    window.AUF_CORPUS = validEntries;
+    window.AUF_RENDER = render;
+
+    updateCategories();
+    render();
+
+    console.info(
+      "AUF2026 AVVIATO:",
+      validEntries.length,
+      "blocchi validi su",
+      database.length
+    );
+
+  }
+
+  // Avvio compatibile con caricamento DOM
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      initializeAUF,
+      { once: true }
+    );
+  } else {
+    initializeAUF();
+  }
+
+})();
+</script>
+
+
+<script>
+
+// ==========================================
+// AUF2026 — DATABASE MATEMATICO
+// PARTE 1/15
+// APERTURA E STRUTTURA GENERALE
+// ==========================================
+
+"use strict";
+
+// ==========================================
+// NOMI DELLE CATEGORIE
+// ==========================================
+
+const CATEGORY_NAMES = {
+  primitive: "Primitive fondamentali",
+  logic: "Logica",
+  sets: "Insiemi e relazioni",
+  functions: "Funzioni e operatori",
+  quotient: "Quozienti e fibre",
+  dynamic: "Dinamica",
+  stability: "Stabilità",
+  generation: "Generazione",
+  global: "Ricostruzione globale",
+  information: "Informazione",
+  observability: "Osservabilità",
+  auf: "Primitive AUF"
+};
+
+// ==========================================
+// DATABASE CENTRALE
+// ATTENZIONE: NON CHIUDERE ANCORA L'ARRAY
+// ==========================================
+
+const corpus = [
+
+
+// ==========================================
+// AUF2026 — PARTE 2/15
+// PRIMITIVE FONDAMENTALI
+// BLOCCHI 1–25
+// ==========================================
+
+{
+  id:1,cat:"primitive",symbol:"X",
+  name:"Spazio fondamentale",
+  definition:"Insieme degli stati o delle configurazioni ammissibili del sistema.",
+  lean:"variable X : Type"
+},
+{
+  id:2,cat:"primitive",symbol:"x ∈ X",
+  name:"Elemento fondamentale",
+  definition:"Un elemento x appartenente allo spazio fondamentale X.",
+  lean:"variable (x : X)"
+},
+{
+  id:3,cat:"primitive",symbol:"P : X → Y",
+  name:"Applicazione strutturale",
+  definition:"Applicazione che associa a ogni elemento di X un elemento di Y.",
+  lean:"variable (P : X → Y)"
+},
+{
+  id:4,cat:"primitive",symbol:"Y",
+  name:"Spazio osservativo",
+  definition:"Spazio nel quale vengono rappresentate le osservazioni del sistema.",
+  lean:"variable Y : Type"
+},
+{
+  id:5,cat:"primitive",symbol:"R : X → Y",
+  name:"Operatore di rappresentazione",
+  definition:"Operatore che associa a ogni stato una rappresentazione osservativa.",
+  lean:"variable (R : X → Y)"
+},
+{
+  id:6,cat:"primitive",symbol:"R(x)",
+  name:"Rappresentazione dello stato",
+  definition:"Immagine osservativa dello stato x attraverso l'operatore R.",
+  lean:"R x"
+},
+{
+  id:7,cat:"primitive",symbol:"Im(R)",
+  name:"Immagine osservativa",
+  definition:"Insieme degli elementi di Y effettivamente prodotti dall'operatore R.",
+  lean:"Set.range R"
+},
+{
+  id:8,cat:"primitive",symbol:"ker(R)",
+  name:"Nucleo osservativo",
+  definition:"Relazione di indistinguibilità che identifica gli stati aventi la stessa rappresentazione.",
+  lean:"fun x z => R x = R z"
+},
+{
+  id:9,cat:"primitive",symbol:"x ~R y",
+  name:"Equivalenza osservativa",
+  definition:"Due stati sono equivalenti quando producono la stessa osservazione.",
+  lean:"R x = R y"
+},
+{
+  id:10,cat:"primitive",symbol:"[x]",
+  name:"Classe di equivalenza",
+  definition:"Classe degli stati osservativamente equivalenti a x.",
+  lean:"Quotient.mk _ x"
+},
+{
+  id:11,cat:"primitive",symbol:"X/~R",
+  name:"Spazio quoziente",
+  definition:"Spazio delle classi di equivalenza indotte dall'operatore osservativo.",
+  lean:"Quotient (fun x y => R x = R y)"
+},
+{
+  id:12,cat:"primitive",symbol:"π : X → X/~R",
+  name:"Proiezione canonica",
+  definition:"Applicazione che associa a ogni stato la propria classe di equivalenza.",
+  lean:"Quotient.mk _"
+},
+{
+  id:13,cat:"primitive",symbol:"F(y)",
+  name:"Fibra osservativa",
+  definition:"Insieme degli stati che producono una determinata osservazione y.",
+  lean:"{x | R x = y}"
+},
+{
+  id:14,cat:"primitive",symbol:"R⁻¹({y})",
+  name:"Controimmagine",
+  definition:"Insieme degli elementi del dominio la cui immagine appartiene all'insieme considerato.",
+  lean:"R ⁻¹' {y}"
+},
+{
+  id:15,cat:"primitive",symbol:"id_X",
+  name:"Identità",
+  definition:"Applicazione che lascia invariato ogni elemento dello spazio X.",
+  lean:"Function.id"
+},
+{
+  id:16,cat:"primitive",symbol:"f ∘ g",
+  name:"Composizione",
+  definition:"Operazione che combina due applicazioni compatibili.",
+  lean:"Function.comp f g"
+},
+{
+  id:17,cat:"primitive",symbol:"f = g",
+  name:"Uguaglianza funzionale",
+  definition:"Due funzioni sono uguali quando assumono lo stesso valore su ogni elemento del dominio.",
+  lean:"∀ x, f x = g x"
+},
+{
+  id:18,cat:"primitive",symbol:"f(x)=y",
+  name:"Relazione immagine",
+  definition:"La funzione f associa all'elemento x il valore y.",
+  lean:"f x = y"
+},
+{
+  id:19,cat:"primitive",symbol:"∀ x ∈ X",
+  name:"Quantificazione universale",
+  definition:"Proprietà verificata per tutti gli elementi appartenenti allo spazio considerato.",
+  lean:"∀ x : X, P x"
+},
+{
+  id:20,cat:"primitive",symbol:"∃ x ∈ X",
+  name:"Quantificazione esistenziale",
+  definition:"Esistenza di almeno un elemento dello spazio che soddisfa una proprietà.",
+  lean:"∃ x : X, P x"
+},
+{
+  id:21,cat:"primitive",symbol:"∅",
+  name:"Insieme vuoto",
+  definition:"Insieme privo di elementi.",
+  lean:"∅"
+},
+{
+  id:22,cat:"primitive",symbol:"A ⊆ B",
+  name:"Inclusione",
+  definition:"Ogni elemento di A appartiene anche a B.",
+  lean:"A ⊆ B"
+},
+{
+  id:23,cat:"primitive",symbol:"A ∪ B",
+  name:"Unione",
+  definition:"Insieme degli elementi appartenenti ad almeno uno dei due insiemi.",
+  lean:"A ∪ B"
+},
+{
+  id:24,cat:"primitive",symbol:"A ∩ B",
+  name:"Intersezione",
+  definition:"Insieme degli elementi appartenenti contemporaneamente ad A e B.",
+  lean:"A ∩ B"
+},
+{
+  id:25,cat:"primitive",symbol:"A \\ B",
+  name:"Differenza insiemistica",
+  definition:"Insieme degli elementi appartenenti ad A ma non a B.",
+  lean:"A \\ B"
+},
+
+// FINE PARTE 2/15
+// IL CORPUS RESTA APERTO
+
+// ==========================================
+// AUF2026 — PARTE 3/15
+// LOGICA, INSIEMI E FUNZIONI
+// BLOCCHI 26–50
+// ==========================================
+
+{
+  id:26,cat:"logic",symbol:"¬P",
+  name:"Negazione",
+  definition:"La negazione di una proposizione P è vera quando P è falsa.",
+  lean:"¬ P"
+},
+{
+  id:27,cat:"logic",symbol:"P ∧ Q",
+  name:"Congiunzione",
+  definition:"Due proposizioni sono vere contemporaneamente.",
+  lean:"P ∧ Q"
+},
+{
+  id:28,cat:"logic",symbol:"P ∨ Q",
+  name:"Disgiunzione",
+  definition:"Almeno una delle due proposizioni è vera.",
+  lean:"P ∨ Q"
+},
+{
+  id:29,cat:"logic",symbol:"P → Q",
+  name:"Implicazione",
+  definition:"Se P è vera, allora Q è vera.",
+  lean:"P → Q"
+},
+{
+  id:30,cat:"logic",symbol:"P ↔ Q",
+  name:"Equivalenza logica",
+  definition:"Due proposizioni sono logicamente equivalenti quando si implicano reciprocamente.",
+  lean:"P ↔ Q"
+},
+{
+  id:31,cat:"logic",symbol:"∀ x, P(x)",
+  name:"Universalità",
+  definition:"La proprietà P vale per ogni elemento del dominio.",
+  lean:"∀ x, P x"
+},
+{
+  id:32,cat:"logic",symbol:"∃ x, P(x)",
+  name:"Esistenza",
+  definition:"Esiste almeno un elemento che soddisfa la proprietà P.",
+  lean:"∃ x, P x"
+},
+{
+  id:33,cat:"logic",symbol:"∃! x, P(x)",
+  name:"Esistenza e unicità",
+  definition:"Esiste esattamente un elemento che soddisfa P.",
+  lean:"∃! x, P x"
+},
+{
+  id:34,cat:"logic",symbol:"P ⊢ Q",
+  name:"Conseguenza logica",
+  definition:"Q è derivabile dalle premesse P.",
+  lean:"P → Q"
+},
+{
+  id:35,cat:"logic",symbol:"⊤",
+  name:"Verità",
+  definition:"Proposizione sempre vera.",
+  lean:"True"
+},
+{
+  id:36,cat:"logic",symbol:"⊥",
+  name:"Contraddizione",
+  definition:"Proposizione logicamente falsa.",
+  lean:"False"
+},
+{
+  id:37,cat:"sets",symbol:"A × B",
+  name:"Prodotto cartesiano",
+  definition:"Insieme delle coppie ordinate con primo elemento in A e secondo in B.",
+  lean:"A × B"
+},
+{
+  id:38,cat:"sets",symbol:"A ∩ B",
+  name:"Intersezione",
+  definition:"Insieme degli elementi comuni ad A e B.",
+  lean:"A ∩ B"
+},
+{
+  id:39,cat:"sets",symbol:"A ∪ B",
+  name:"Unione",
+  definition:"Insieme degli elementi appartenenti ad A oppure a B.",
+  lean:"A ∪ B"
+},
+{
+  id:40,cat:"sets",symbol:"Aᶜ",
+  name:"Complementare",
+  definition:"Insieme degli elementi dell'universo che non appartengono ad A.",
+  lean:"Aᶜ"
+},
+{
+  id:41,cat:"sets",symbol:"A \\ B",
+  name:"Differenza",
+  definition:"Elementi di A che non appartengono a B.",
+  lean:"A \\ B"
+},
+{
+  id:42,cat:"sets",symbol:"A ⊂ B",
+  name:"Inclusione stretta",
+  definition:"A è contenuto propriamente in B.",
+  lean:"A ⊆ B ∧ A ≠ B"
+},
+{
+  id:43,cat:"sets",symbol:"A = B",
+  name:"Estensionalità",
+  definition:"Due insiemi sono uguali quando possiedono gli stessi elementi.",
+  lean:"Set.ext"
+},
+{
+  id:44,cat:"sets",symbol:"R ⊆ X × X",
+  name:"Relazione binaria",
+  definition:"Una relazione binaria su X è un insieme di coppie di elementi di X.",
+  lean:"X → X → Prop"
+},
+{
+  id:45,cat:"sets",symbol:"x R y",
+  name:"Appartenenza a una relazione",
+  definition:"x è in relazione R con y.",
+  lean:"R x y"
+},
+{
+  id:46,cat:"sets",symbol:"R(x,y) ↔ R(y,x)",
+  name:"Simmetria",
+  definition:"Una relazione è simmetrica quando ogni coppia può essere invertita.",
+  lean:"∀ x y, R x y → R y x"
+},
+{
+  id:47,cat:"sets",symbol:"R(x,x)",
+  name:"Riflessività",
+  definition:"Ogni elemento è in relazione con se stesso.",
+  lean:"∀ x, R x x"
+},
+{
+  id:48,cat:"sets",symbol:"R(x,y) ∧ R(y,z) → R(x,z)",
+  name:"Transitività",
+  definition:"La relazione si conserva attraverso catene di due relazioni.",
+  lean:"∀ x y z, R x y → R y z → R x z"
+},
+{
+  id:49,cat:"sets",symbol:"x R y → x = y",
+  name:"Antisimmetria",
+  definition:"Se due elementi sono reciprocamente in relazione, allora coincidono.",
+  lean:"∀ x y, R x y → R y x → x = y"
+},
+{
+  id:50,cat:"functions",symbol:"f : X → Y",
+  name:"Funzione",
+  definition:"Applicazione che associa a ogni elemento di X un unico elemento di Y.",
+  lean:"X → Y"
+},
+
+// FINE PARTE 3/15
+// IL CORPUS RESTA APERTO
+
+// ==========================================
+// AUF2026 — PARTE 4/15
+// FUNZIONI, OPERATORI E QUOZIENTI
+// BLOCCHI 51–75
+// ==========================================
+
+{
+  id:51,cat:"functions",symbol:"f(x)",
+  name:"Valutazione funzionale",
+  definition:"Valore assunto dalla funzione f in corrispondenza dell'elemento x.",
+  lean:"f x"
+},
+{
+  id:52,cat:"functions",symbol:"Im(f)",
+  name:"Immagine di una funzione",
+  definition:"Insieme dei valori effettivamente raggiunti dalla funzione.",
+  lean:"Set.range f"
+},
+{
+  id:53,cat:"functions",symbol:"f⁻¹",
+  name:"Funzione inversa",
+  definition:"Funzione che inverte l'associazione originaria quando f è biiettiva.",
+  lean:"Function.invFun f"
+},
+{
+  id:54,cat:"functions",symbol:"f ∘ g",
+  name:"Composizione funzionale",
+  definition:"Funzione ottenuta applicando prima g e successivamente f.",
+  lean:"Function.comp f g"
+},
+{
+  id:55,cat:"functions",symbol:"ker(f)",
+  name:"Nucleo funzionale",
+  definition:"Relazione che identifica gli elementi del dominio aventi la stessa immagine.",
+  lean:"fun x y => f x = f y"
+},
+{
+  id:56,cat:"functions",symbol:"inj(f)",
+  name:"Iniettività",
+  definition:"Una funzione è iniettiva quando elementi distinti hanno immagini distinte.",
+  lean:"Function.Injective f"
+},
+{
+  id:57,cat:"functions",symbol:"surj(f)",
+  name:"Suriettività",
+  definition:"Una funzione è suriettiva quando ogni elemento del codominio è immagine di almeno un elemento del dominio.",
+  lean:"Function.Surjective f"
+},
+{
+  id:58,cat:"functions",symbol:"bij(f)",
+  name:"Biettività",
+  definition:"Una funzione è biiettiva quando è contemporaneamente iniettiva e suriettiva.",
+  lean:"Function.Bijective f"
+},
+{
+  id:59,cat:"functions",symbol:"f(x)=f(y)",
+  name:"Indistinguibilità funzionale",
+  definition:"Due elementi del dominio producono la stessa immagine attraverso f.",
+  lean:"f x = f y"
+},
+{
+  id:60,cat:"functions",symbol:"f(x) ≠ f(y)",
+  name:"Distinguibilità funzionale",
+  definition:"Due elementi del dominio producono immagini differenti.",
+  lean:"f x ≠ f y"
+},
+{
+  id:61,cat:"functions",symbol:"f : X → X",
+  name:"Endomorfismo",
+  definition:"Applicazione che associa elementi di uno spazio allo stesso spazio.",
+  lean:"X → X"
+},
+{
+  id:62,cat:"functions",symbol:"f ∘ f",
+  name:"Iterazione funzionale",
+  definition:"Composizione di una funzione con se stessa.",
+  lean:"Function.comp f f"
+},
+{
+  id:63,cat:"functions",symbol:"fⁿ",
+  name:"Iterazione di ordine n",
+  definition:"Applicazione ottenuta componendo ripetutamente una funzione.",
+  lean:"Function.iterate f n"
+},
+{
+  id:64,cat:"functions",symbol:"Fix(f)",
+  name:"Punto fisso",
+  definition:"Elemento che rimane invariato sotto l'applicazione della funzione.",
+  lean:"{x | f x = x}"
+},
+{
+  id:65,cat:"functions",symbol:"f(x)=x",
+  name:"Equazione del punto fisso",
+  definition:"Condizione che identifica gli elementi invarianti rispetto a f.",
+  lean:"f x = x"
+},
+{
+  id:66,cat:"quotient",symbol:"x ~ y",
+  name:"Relazione di equivalenza",
+  definition:"Relazione riflessiva, simmetrica e transitiva.",
+  lean:"Equivalence R"
+},
+{
+  id:67,cat:"quotient",symbol:"[x]~",
+  name:"Classe di equivalenza",
+  definition:"Insieme degli elementi equivalenti a un elemento x.",
+  lean:"{y | R x y}"
+},
+{
+  id:68,cat:"quotient",symbol:"X/~",
+  name:"Spazio quoziente",
+  definition:"Insieme delle classi di equivalenza generate da una relazione.",
+  lean:"Quotient R"
+},
+{
+  id:69,cat:"quotient",symbol:"π : X → X/~",
+  name:"Proiezione quoziente",
+  definition:"Applicazione canonica che associa ogni elemento alla propria classe.",
+  lean:"Quotient.mk R"
+},
+{
+  id:70,cat:"quotient",symbol:"π(x)=π(y)",
+  name:"Identificazione quoziente",
+  definition:"Due elementi hanno la stessa immagine nella proiezione quoziente esattamente quando sono equivalenti.",
+  lean:"Quotient.mk R x = Quotient.mk R y"
+},
+{
+  id:71,cat:"quotient",symbol:"F(y)",
+  name:"Fibra",
+  definition:"Insieme degli elementi del dominio che vengono trasformati in uno stesso elemento del codominio.",
+  lean:"{x | f x = y}"
+},
+{
+  id:72,cat:"quotient",symbol:"f⁻¹({y})",
+  name:"Controimmagine di un punto",
+  definition:"Insieme degli elementi che la funzione associa al punto y.",
+  lean:"f ⁻¹' {y}"
+},
+{
+  id:73,cat:"quotient",symbol:"F(y) ≠ ∅",
+  name:"Fibra non vuota",
+  definition:"Esiste almeno un elemento del dominio che produce l'osservazione y.",
+  lean:"∃ x, f x = y"
+},
+{
+  id:74,cat:"quotient",symbol:"F(y) = F(z)",
+  name:"Uguaglianza delle fibre",
+  definition:"Due osservazioni possiedono esattamente lo stesso insieme di controimmagini.",
+  lean:"f ⁻¹' {y} = f ⁻¹' {z}"
+},
+{
+  id:75,cat:"quotient",symbol:"X = ⋃ F(y)",
+  name:"Decomposizione in fibre",
+  definition:"Il dominio può essere rappresentato come unione delle fibre delle osservazioni raggiungibili.",
+  lean:"Set.univ = ⋃ y ∈ Set.range f, f ⁻¹' {y}"
+},
+
+// FINE PARTE 4/15
+// IL CORPUS RESTA APERTO
+
+// ==========================================
+// AUF2026 — PARTE 5/15
+// DINAMICA E TRASFORMAZIONI
+// BLOCCHI 76–100
+// ==========================================
+
+{
+  id:76,cat:"dynamic",symbol:"xₙ₊₁ = f(xₙ)",
+  name:"Sistema dinamico discreto",
+  definition:"Sistema nel quale lo stato evolve attraverso applicazioni successive di una funzione di transizione.",
+  lean:"x_next = f x"
+},
+{
+  id:77,cat:"dynamic",symbol:"xₙ = fⁿ(x₀)",
+  name:"Traiettoria discreta",
+  definition:"Sequenza degli stati ottenuti applicando ripetutamente la funzione di transizione allo stato iniziale.",
+  lean:"Function.iterate f n x₀"
+},
+{
+  id:78,cat:"dynamic",symbol:"x₀",
+  name:"Stato iniziale",
+  definition:"Configurazione dalla quale prende avvio l'evoluzione del sistema.",
+  lean:"variable (x₀ : X)"
+},
+{
+  id:79,cat:"dynamic",symbol:"T : X → X",
+  name:"Operatore di transizione",
+  definition:"Applicazione che determina lo stato successivo a partire dallo stato corrente.",
+  lean:"variable (T : X → X)"
+},
+{
+  id:80,cat:"dynamic",symbol:"Tⁿ(x)",
+  name:"Evoluzione iterata",
+  definition:"Stato raggiunto dopo n applicazioni successive dell'operatore di transizione.",
+  lean:"Function.iterate T n x"
+},
+{
+  id:81,cat:"dynamic",symbol:"Orb(x)",
+  name:"Orbita",
+  definition:"Insieme degli stati raggiungibili mediante l'evoluzione iterata a partire da x.",
+  lean:"{y | ∃ n, Function.iterate T n x = y}"
+},
+{
+  id:82,cat:"dynamic",symbol:"T(x)=x",
+  name:"Equilibrio dinamico",
+  definition:"Stato che rimane invariato sotto l'operatore di transizione.",
+  lean:"T x = x"
+},
+{
+  id:83,cat:"dynamic",symbol:"T(A) ⊆ A",
+  name:"Invarianza positiva",
+  definition:"Un insieme è positivamente invariante quando ogni sua immagine rimane nell'insieme.",
+  lean:"∀ x ∈ A, T x ∈ A"
+},
+{
+  id:84,cat:"dynamic",symbol:"T(A)=A",
+  name:"Invarianza esatta",
+  definition:"Un insieme è invariante quando la sua immagine coincide con l'insieme stesso.",
+  lean:"Set.image T A = A"
+},
+{
+  id:85,cat:"dynamic",symbol:"Tⁿ(x) → x*",
+  name:"Convergenza dinamica",
+  definition:"La traiettoria del sistema converge verso uno stato limite.",
+  lean:"Tendsto (fun n => Function.iterate T n x) atTop (nhds x*)"
+},
+{
+  id:86,cat:"dynamic",symbol:"xₙ₊₁=T(xₙ,uₙ)",
+  name:"Sistema dinamico controllato",
+  definition:"Sistema nel quale l'evoluzione dipende dallo stato corrente e da un ingresso di controllo.",
+  lean:"variable (T : X → U → X)"
+},
+{
+  id:87,cat:"dynamic",symbol:"uₙ",
+  name:"Ingresso di controllo",
+  definition:"Variabile esterna che influenza la transizione del sistema.",
+  lean:"variable (u : ℕ → U)"
+},
+{
+  id:88,cat:"dynamic",symbol:"x(t)",
+  name:"Traiettoria continua",
+  definition:"Funzione che descrive lo stato del sistema in funzione del tempo continuo.",
+  lean:"variable (x : ℝ → X)"
+},
+{
+  id:89,cat:"dynamic",symbol:"ẋ = F(x)",
+  name:"Equazione differenziale autonoma",
+  definition:"Equazione che descrive l'evoluzione temporale di uno stato attraverso un campo vettoriale.",
+  lean:"variable (F : X → X)"
+},
+{
+  id:90,cat:"dynamic",symbol:"Φₜ(x)",
+  name:"Flusso dinamico",
+  definition:"Applicazione che associa allo stato iniziale lo stato raggiunto dopo un intervallo temporale t.",
+  lean:"variable (Φ : ℝ → X → X)"
+},
+{
+  id:91,cat:"dynamic",symbol:"Φ₀(x)=x",
+  name:"Identità iniziale del flusso",
+  definition:"Il flusso a tempo zero lascia invariato ogni stato iniziale.",
+  lean:"∀ x, Φ 0 x = x"
+},
+{
+  id:92,cat:"dynamic",symbol:"Φₜ₊ₛ = Φₜ ∘ Φₛ",
+  name:"Proprietà di semigruppo",
+  definition:"L'evoluzione per un intervallo complessivo equivale alla composizione delle evoluzioni nei singoli intervalli.",
+  lean:"∀ t s x, Φ (t + s) x = Φ t (Φ s x)"
+},
+{
+  id:93,cat:"dynamic",symbol:"Reach(x)",
+  name:"Insieme raggiungibile",
+  definition:"Insieme degli stati che possono essere raggiunti a partire da una configurazione iniziale.",
+  lean:"{y | ∃ n, Function.iterate T n x = y}"
+},
+{
+  id:94,cat:"dynamic",symbol:"Reach(A)",
+  name:"Raggiungibilità di un insieme",
+  definition:"Insieme degli stati raggiungibili partendo da almeno un elemento di A.",
+  lean:"{y | ∃ x ∈ A, ∃ n, Function.iterate T n x = y}"
+},
+{
+  id:95,cat:"dynamic",symbol:"Pre(A)",
+  name:"Insieme dei predecessori",
+  definition:"Insieme degli stati la cui transizione appartiene all'insieme A.",
+  lean:"{x | T x ∈ A}"
+},
+{
+  id:96,cat:"dynamic",symbol:"T⁻¹(A)",
+  name:"Controimmagine dinamica",
+  definition:"Insieme degli stati che vengono trasformati nell'insieme A.",
+  lean:"T ⁻¹' A"
+},
+{
+  id:97,cat:"dynamic",symbol:"x → x*",
+  name:"Attrazione",
+  definition:"Comportamento nel quale le traiettorie convergono verso uno stato o un insieme limite.",
+  lean:"Tendsto (fun n => Function.iterate T n x) atTop (nhds x*)"
+},
+{
+  id:98,cat:"dynamic",symbol:"Per(x)",
+  name:"Periodicità",
+  definition:"Uno stato è periodico quando ritorna alla configurazione iniziale dopo un numero finito di iterazioni.",
+  lean:"∃ n > 0, Function.iterate T n x = x"
+},
+{
+  id:99,cat:"dynamic",symbol:"Tⁿ(x)=x",
+  name:"Punto periodico",
+  definition:"Stato che viene riprodotto esattamente dopo n iterazioni.",
+  lean:"Function.iterate T n x = x"
+},
+{
+  id:100,cat:"dynamic",symbol:"ω(x)",
+  name:"Insieme limite omega",
+  definition:"Insieme dei punti di accumulazione delle traiettorie future di uno stato.",
+  lean:"{y | ∀ U, IsOpen U → y ∈ U → ∀ N, ∃ n ≥ N, Function.iterate T n x ∈ U}"
+},
+
+// FINE PARTE 5/15
+// IL CORPUS RESTA APERTO
+
+// ==========================================
+// AUF2026 — PARTE 6/15
+// STABILITÀ E CONVERGENZA
+// BLOCCHI 101–125
+// ==========================================
+
+{
+  id:101,cat:"stability",symbol:"d(x,x*)",
+  name:"Distanza dallo stato di equilibrio",
+  definition:"Misura della separazione tra uno stato del sistema e uno stato di equilibrio.",
+  lean:"dist x x*"
+},
+{
+  id:102,cat:"stability",symbol:"d(x,y) ≥ 0",
+  name:"Non negatività della distanza",
+  definition:"La distanza tra due elementi è sempre non negativa.",
+  lean:"dist_nonneg x y"
+},
+{
+  id:103,cat:"stability",symbol:"d(x,y)=0 ↔ x=y",
+  name:"Separazione metrica",
+  definition:"La distanza è nulla esattamente quando i due elementi coincidono.",
+  lean:"dist_eq_zero"
+},
+{
+  id:104,cat:"stability",symbol:"d(x,y)=d(y,x)",
+  name:"Simmetria metrica",
+  definition:"La distanza tra due elementi non dipende dal loro ordine.",
+  lean:"dist_comm x y"
+},
+{
+  id:105,cat:"stability",symbol:"d(x,z)≤d(x,y)+d(y,z)",
+  name:"Disuguaglianza triangolare",
+  definition:"La distanza diretta non supera la somma delle distanze attraverso un punto intermedio.",
+  lean:"dist_triangle x y z"
+},
+{
+  id:106,cat:"stability",symbol:"Bε(x)",
+  name:"Palla metrica",
+  definition:"Insieme dei punti la cui distanza da x è strettamente minore di ε.",
+  lean:"Metric.ball x ε"
+},
+{
+  id:107,cat:"stability",symbol:"xₙ → x*",
+  name:"Convergenza metrica",
+  definition:"Una successione converge a x* quando la distanza dagli elementi della successione al limite tende a zero.",
+  lean:"Tendsto u atTop (nhds x*)"
+},
+{
+  id:108,cat:"stability",symbol:"∀ ε>0 ∃ N",
+  name:"Definizione epsilon-N",
+  definition:"Per ogni precisione positiva esiste un indice oltre il quale tutti gli elementi sono sufficientemente vicini al limite.",
+  lean:"∀ ε > 0, ∃ N, ∀ n ≥ N, dist (u n) x* < ε"
+},
+{
+  id:109,cat:"stability",symbol:"Cauchy(xₙ)",
+  name:"Successione di Cauchy",
+  definition:"Successione nella quale gli elementi diventano arbitrariamente vicini tra loro.",
+  lean:"CauchySeq u"
+},
+{
+  id:110,cat:"stability",symbol:"Complete(X)",
+  name:"Completezza metrica",
+  definition:"Uno spazio metrico è completo quando ogni successione di Cauchy converge a un elemento dello spazio.",
+  lean:"MetricSpace.CompleteSpace X"
+},
+{
+  id:111,cat:"stability",symbol:"d(Tx,Ty)≤d(x,y)",
+  name:"Non espansività",
+  definition:"Una trasformazione non aumenta la distanza tra due elementi.",
+  lean:"∀ x y, dist (T x) (T y) ≤ dist x y"
+},
+{
+  id:112,cat:"stability",symbol:"d(Tx,Ty)≤q d(x,y)",
+  name:"Contrazione",
+  definition:"Una trasformazione riduce le distanze mediante un fattore costante q strettamente minore di uno.",
+  lean:"∃ q, 0 ≤ q ∧ q < 1 ∧ ∀ x y, dist (T x) (T y) ≤ q * dist x y"
+},
+{
+  id:113,cat:"stability",symbol:"q<1",
+  name:"Fattore di contrazione",
+  definition:"Costante che determina il tasso massimo di riduzione delle distanze.",
+  lean:"q < 1"
+},
+{
+  id:114,cat:"stability",symbol:"T(x*)=x*",
+  name:"Equilibrio",
+  definition:"Punto fisso dell'operatore dinamico.",
+  lean:"T x* = x*"
+},
+{
+  id:115,cat:"stability",symbol:"xₙ→x*",
+  name:"Stabilità asintotica",
+  definition:"Un equilibrio è asintoticamente stabile quando è stabile e le traiettorie sufficientemente vicine convergono verso di esso.",
+  lean:"Tendsto (fun n => T^[n] x) atTop (nhds x*)"
+},
+{
+  id:116,cat:"stability",symbol:"δ(ε)",
+  name:"Stabilità di Lyapunov",
+  definition:"Per ogni precisione ε esiste una distanza iniziale δ che garantisce il mantenimento della traiettoria entro ε dall'equilibrio.",
+  lean:"∀ ε > 0, ∃ δ > 0, ∀ x, dist x x* < δ → ∀ n, dist (T^[n] x) x* < ε"
+},
+{
+  id:117,cat:"stability",symbol:"V(x)≥0",
+  name:"Funzione di Lyapunov",
+  definition:"Funzione scalare non negativa utilizzata per analizzare la stabilità di un sistema dinamico.",
+  lean:"∀ x, 0 ≤ V x"
+},
+{
+  id:118,cat:"stability",symbol:"V(x*)=0",
+  name:"Minimo della funzione di Lyapunov",
+  definition:"La funzione di Lyapunov assume valore minimo nullo nell'equilibrio.",
+  lean:"V x* = 0"
+},
+{
+  id:119,cat:"stability",symbol:"V(Tx)≤V(x)",
+  name:"Decrescenza di Lyapunov",
+  definition:"La funzione di Lyapunov non aumenta durante l'evoluzione del sistema.",
+  lean:"∀ x, V (T x) ≤ V x"
+},
+{
+  id:120,cat:"stability",symbol:"V(Tx)<V(x)",
+  name:"Decrescenza stretta",
+  definition:"La funzione di Lyapunov diminuisce strettamente fuori dall'equilibrio.",
+  lean:"∀ x, x ≠ x* → V (T x) < V x"
+},
+{
+  id:121,cat:"stability",symbol:"supₙ d(xₙ,x*)<∞",
+  name:"Limitatezza della traiettoria",
+  definition:"La traiettoria rimane contenuta in una regione limitata dello spazio.",
+  lean:"∃ M, ∀ n, dist (T^[n] x) x* ≤ M"
+},
+{
+  id:122,cat:"stability",symbol:"lim sup",
+  name:"Limite superiore",
+  definition:"Descrive il comportamento superiore asintotico di una successione.",
+  lean:"limsup u"
+},
+{
+  id:123,cat:"stability",symbol:"lim inf",
+  name:"Limite inferiore",
+  definition:"Descrive il comportamento inferiore asintotico di una successione.",
+  lean:"liminf u"
+},
+{
+  id:124,cat:"stability",symbol:"ρ(T)",
+  name:"Raggio spettrale",
+  definition:"Massimo modulo degli elementi dello spettro di un operatore lineare.",
+  lean:"sSup {r | ∃ λ ∈ spectrum ℂ T, r = ‖λ‖}"
+},
+{
+  id:125,cat:"stability",symbol:"ρ(T)<1",
+  name:"Condizione spettrale di stabilità",
+  definition:"Per un operatore lineare limitato, un raggio spettrale strettamente minore di uno garantisce il decadimento delle potenze dell'operatore.",
+  lean:"spectralRadius ℂ T < 1"
+},
+
+// FINE PARTE 6/15
+// IL CORPUS RESTA APERTO
+
+// ==========================================
+// AUF2026 — PARTE 7/15
+// GENERAZIONE, COSTRUZIONE E RICORSIONE
+// BLOCCHI 126–150
+// ==========================================
+
+{
+  id:126,cat:"generation",symbol:"G : X → X",
+  name:"Operatore generativo",
+  definition:"Applicazione che genera nuove configurazioni a partire da elementi dello spazio fondamentale.",
+  lean:"variable (G : X → X)"
+},
+{
+  id:127,cat:"generation",symbol:"xₙ₊₁=G(xₙ)",
+  name:"Regola generativa",
+  definition:"Regola che determina un nuovo elemento a partire dall'elemento precedente.",
+  lean:"x_next = G x"
+},
+{
+  id:128,cat:"generation",symbol:"Gⁿ(x)",
+  name:"Generazione iterata",
+  definition:"Elemento ottenuto applicando ripetutamente l'operatore generativo.",
+  lean:"Function.iterate G n x"
+},
+{
+  id:129,cat:"generation",symbol:"G(X)",
+  name:"Immagine generativa",
+  definition:"Insieme degli elementi prodotti dall'operatore generativo.",
+  lean:"Set.range G"
+},
+{
+  id:130,cat:"generation",symbol:"Gen(A)",
+  name:"Chiusura generativa",
+  definition:"Insieme degli elementi ottenibili attraverso applicazioni finite dell'operatore a partire da A.",
+  lean:"{y | ∃ x ∈ A, ∃ n, Function.iterate G n x = y}"
+},
+{
+  id:131,cat:"generation",symbol:"A ⊆ G(A)",
+  name:"Inclusione generativa",
+  definition:"Ogni elemento originario di A è contenuto nell'insieme prodotto dall'operatore.",
+  lean:"A ⊆ G '' A"
+},
+{
+  id:132,cat:"generation",symbol:"G(A)=A",
+  name:"Insieme generativamente chiuso",
+  definition:"Un insieme è chiuso rispetto all'operatore quando la sua applicazione non produce elementi esterni.",
+  lean:"G '' A = A"
+},
+{
+  id:133,cat:"generation",symbol:"G(x*)=x*",
+  name:"Punto fisso generativo",
+  definition:"Configurazione che viene riprodotta invariata dall'operatore generativo.",
+  lean:"G x* = x*"
+},
+{
+  id:134,cat:"generation",symbol:"x₀,G(x₀),G²(x₀)",
+  name:"Sequenza generativa",
+  definition:"Successione degli elementi ottenuti mediante iterazioni successive della regola generativa.",
+  lean:"fun n => Function.iterate G n x₀"
+},
+{
+  id:135,cat:"generation",symbol:"G₁∘G₂",
+  name:"Composizione generativa",
+  definition:"Operazione che combina due operatori generativi in una trasformazione composta.",
+  lean:"Function.comp G₁ G₂"
+},
+{
+  id:136,cat:"generation",symbol:"G₁∘G₂=G₂∘G₁",
+  name:"Commutatività generativa",
+  definition:"Due operatori generativi commutano quando il loro ordine di applicazione non modifica il risultato.",
+  lean:"Function.comp G₁ G₂ = Function.comp G₂ G₁"
+},
+{
+  id:137,cat:"generation",symbol:"G(A∪B)",
+  name:"Generazione di unione",
+  definition:"Applicazione dell'operatore generativo all'unione di due insiemi.",
+  lean:"G '' (A ∪ B)"
+},
+{
+  id:138,cat:"generation",symbol:"G(A)∪G(B)",
+  name:"Unione delle immagini",
+  definition:"Unione degli insiemi generati separatamente a partire da A e B.",
+  lean:"(G '' A) ∪ (G '' B)"
+},
+{
+  id:139,cat:"generation",symbol:"G(A∪B)=G(A)∪G(B)",
+  name:"Preservazione delle unioni",
+  definition:"Proprietà secondo cui l'immagine dell'unione coincide con l'unione delle immagini.",
+  lean:"Set.image G (A ∪ B) = (G '' A) ∪ (G '' B)"
+},
+{
+  id:140,cat:"generation",symbol:"A₀⊆A₁⊆A₂",
+  name:"Catena generativa crescente",
+  definition:"Sequenza ordinata di insiemi nella quale ogni elemento contiene il precedente.",
+  lean:"∀ n, A n ⊆ A (n + 1)"
+},
+{
+  id:141,cat:"generation",symbol:"⋃ₙ Aₙ",
+  name:"Unione generativa",
+  definition:"Insieme contenente tutti gli elementi appartenenti ad almeno uno degli insiemi della successione.",
+  lean:"⋃ n, A n"
+},
+{
+  id:142,cat:"generation",symbol:"Aₙ₊₁=G(Aₙ)",
+  name:"Ricorsione insiemistica",
+  definition:"Definizione di una successione di insiemi mediante applicazione ripetuta di un operatore.",
+  lean:"A (n + 1) = G (A n)"
+},
+{
+  id:143,cat:"generation",symbol:"A∞=⋃ₙAₙ",
+  name:"Limite generativo",
+  definition:"Insieme risultante dall'unione di tutte le fasi di una costruzione iterativa.",
+  lean:"A∞ = ⋃ n, A n"
+},
+{
+  id:144,cat:"generation",symbol:"G(A∞)=A∞",
+  name:"Stabilità del limite generativo",
+  definition:"Condizione che esprime l'invarianza dell'insieme limite rispetto all'operatore generativo.",
+  lean:"G '' A∞ = A∞"
+},
+{
+  id:145,cat:"generation",symbol:"μG",
+  name:"Punto fisso minimo",
+  definition:"Minimo insieme che soddisfa una condizione di chiusura rispetto all'operatore G.",
+  lean:"sInf {A | G '' A ⊆ A}"
+},
+{
+  id:146,cat:"generation",symbol:"νG",
+  name:"Punto fisso massimo",
+  definition:"Massimo insieme che soddisfa una condizione di invarianza rispetto all'operatore G.",
+  lean:"sSup {A | A ⊆ G '' A}"
+},
+{
+  id:147,cat:"generation",symbol:"G(A)⊆G(B)",
+  name:"Monotonia generativa",
+  definition:"Un operatore è monotono quando preserva l'inclusione tra insiemi.",
+  lean:"A ⊆ B → G '' A ⊆ G '' B"
+},
+{
+  id:148,cat:"generation",symbol:"G(G(A))=G(A)",
+  name:"Idempotenza generativa",
+  definition:"L'applicazione ripetuta dell'operatore produce lo stesso risultato della prima applicazione.",
+  lean:"G '' (G '' A) = G '' A"
+},
+{
+  id:149,cat:"generation",symbol:"G(∅)",
+  name:"Generazione dall'insieme vuoto",
+  definition:"Insieme degli elementi generati in assenza di elementi iniziali.",
+  lean:"G '' (∅ : Set X)"
+},
+{
+  id:150,cat:"generation",symbol:"G(X)=X",
+  name:"Chiusura dello spazio fondamentale",
+  definition:"L'intero spazio fondamentale è stabile rispetto all'operatore generativo.",
+  lean:"G '' Set.univ = Set.univ"
+},
+
+// FINE PARTE 7/15
+// IL CORPUS RESTA APERTO
+
+// ==========================================
+// AUF2026 — PARTE 8/15
+// RICOSTRUZIONE GLOBALE E CONSISTENZA
+// BLOCCHI 151–175
+// ==========================================
+
+{
+  id:151,cat:"global",symbol:"R : X → Y",
+  name:"Mappa osservativa globale",
+  definition:"Applicazione che associa a ogni configurazione del sistema la relativa osservazione.",
+  lean:"variable (R : X → Y)"
+},
+{
+  id:152,cat:"global",symbol:"R(x)=y",
+  name:"Corrispondenza osservativa",
+  definition:"Relazione tra una configurazione originaria e la sua rappresentazione osservativa.",
+  lean:"R x = y"
+},
+{
+  id:153,cat:"global",symbol:"R⁻¹(y)",
+  name:"Ricostruzione controimmagine",
+  definition:"Insieme delle configurazioni compatibili con una determinata osservazione.",
+  lean:"{x | R x = y}"
+},
+{
+  id:154,cat:"global",symbol:"S : Y → X",
+  name:"Operatore di ricostruzione",
+  definition:"Applicazione che associa a un'osservazione una configurazione ricostruita.",
+  lean:"variable (S : Y → X)"
+},
+{
+  id:155,cat:"global",symbol:"S(R(x))=x",
+  name:"Ricostruzione esatta",
+  definition:"La composizione tra osservazione e ricostruzione restituisce esattamente lo stato originario.",
+  lean:"∀ x, S (R x) = x"
+},
+{
+  id:156,cat:"global",symbol:"R(S(y))=y",
+  name:"Consistenza osservativa",
+  definition:"L'osservazione della configurazione ricostruita coincide con il dato osservato.",
+  lean:"∀ y, R (S y) = y"
+},
+{
+  id:157,cat:"global",symbol:"S∘R=id_X",
+  name:"Iniettività indotta",
+  definition:"La presenza di un inverso sinistro garantisce l'iniettività dell'applicazione osservativa.",
+  lean:"Function.LeftInverse S R"
+},
+{
+  id:158,cat:"global",symbol:"R∘S=id_Y",
+  name:"Suriettività indotta",
+  definition:"La presenza di un inverso destro garantisce la suriettività dell'applicazione osservativa.",
+  lean:"Function.RightInverse S R"
+},
+{
+  id:159,cat:"global",symbol:"S∘R=id_X ∧ R∘S=id_Y",
+  name:"Invertibilità globale",
+  definition:"Un operatore è invertibile quando ammette un'inversa che ricostruisce esattamente entrambi gli spazi.",
+  lean:"Function.LeftInverse S R ∧ Function.RightInverse S R"
+},
+{
+  id:160,cat:"global",symbol:"R(x)=R(y)→x=y",
+  name:"Unicità della ricostruzione",
+  definition:"Ogni osservazione identifica al massimo una configurazione originaria.",
+  lean:"Function.Injective R"
+},
+{
+  id:161,cat:"global",symbol:"R(X)=Y",
+  name:"Copertura osservativa",
+  definition:"Ogni elemento dello spazio osservativo viene prodotto da almeno una configurazione.",
+  lean:"Function.Surjective R"
+},
+{
+  id:162,cat:"global",symbol:"S(R(x))≈x",
+  name:"Ricostruzione approssimata",
+  definition:"La configurazione ricostruita è vicina, secondo una relazione di errore, alla configurazione originaria.",
+  lean:"∀ x, dist (S (R x)) x ≤ ε"
+},
+{
+  id:163,cat:"global",symbol:"e(x)=d(S(R(x)),x)",
+  name:"Errore di ricostruzione",
+  definition:"Distanza tra la configurazione originale e quella ottenuta mediante ricostruzione.",
+  lean:"fun x => dist (S (R x)) x"
+},
+{
+  id:164,cat:"global",symbol:"supₓ e(x)",
+  name:"Errore massimo",
+  definition:"Estremo superiore degli errori di ricostruzione sull'intero dominio.",
+  lean:"sSup (Set.range fun x => dist (S (R x)) x)"
+},
+{
+  id:165,cat:"global",symbol:"e(x)≤ε",
+  name:"Limite uniforme dell'errore",
+  definition:"Condizione che garantisce che l'errore di ricostruzione non superi una soglia prefissata.",
+  lean:"∀ x, dist (S (R x)) x ≤ ε"
+},
+{
+  id:166,cat:"global",symbol:"R∘S∘R=R",
+  name:"Coerenza della ricostruzione",
+  definition:"La ricostruzione interposta tra due applicazioni osservative non modifica il risultato osservativo.",
+  lean:"R ∘ S ∘ R = R"
+},
+{
+  id:167,cat:"global",symbol:"S∘R∘S=S",
+  name:"Coerenza dell'operatore ricostruttivo",
+  definition:"L'applicazione osservativa interposta tra due ricostruzioni non modifica il risultato ricostruttivo.",
+  lean:"S ∘ R ∘ S = S"
+},
+{
+  id:168,cat:"global",symbol:"R(S(R(x)))=R(x)",
+  name:"Idempotenza osservativa",
+  definition:"Una ricostruzione seguita da una nuova osservazione conserva il dato iniziale.",
+  lean:"∀ x, R (S (R x)) = R x"
+},
+{
+  id:169,cat:"global",symbol:"S(R(S(y)))=S(y)",
+  name:"Idempotenza ricostruttiva",
+  definition:"Una nuova osservazione e ricostruzione non modificano una configurazione già ricostruita.",
+  lean:"∀ y, S (R (S y)) = S y"
+},
+{
+  id:170,cat:"global",symbol:"R₁(x)=R₂(x)",
+  name:"Equivalenza osservativa tra operatori",
+  definition:"Due operatori osservativi sono equivalenti quando producono lo stesso risultato su ogni configurazione.",
+  lean:"∀ x, R₁ x = R₂ x"
+},
+{
+  id:171,cat:"global",symbol:"R∘T=T'∘R",
+  name:"Compatibilità dinamica",
+  definition:"L'osservazione di uno stato evoluto coincide con l'evoluzione dell'osservazione iniziale.",
+  lean:"∀ x, R (T x) = T' (R x)"
+},
+{
+  id:172,cat:"global",symbol:"S∘T'=T∘S",
+  name:"Compatibilità ricostruttiva",
+  definition:"La ricostruzione di uno stato evoluto coincide con l'evoluzione dello stato ricostruito.",
+  lean:"∀ y, S (T' y) = T (S y)"
+},
+{
+  id:173,cat:"global",symbol:"R(Tⁿ(x))=T'ⁿ(R(x))",
+  name:"Compatibilità delle iterazioni",
+  definition:"La corrispondenza tra evoluzione e osservazione si conserva a ogni iterazione.",
+  lean:"∀ n x, R (T^[n] x) = T'^[n] (R x)"
+},
+{
+  id:174,cat:"global",symbol:"S(R(x))=x",
+  name:"Fedeltà ricostruttiva",
+  definition:"Ogni configurazione originaria viene recuperata senza perdita mediante l'operatore di ricostruzione.",
+  lean:"Function.LeftInverse S R"
+},
+{
+  id:175,cat:"global",symbol:"R∘S=id",
+  name:"Sezione osservativa",
+  definition:"L'operatore di ricostruzione costituisce una sezione destra della mappa osservativa quando la composizione restituisce l'identità sul codominio.",
+  lean:"Function.RightInverse R S"
+},
+
+// FINE PARTE 8/15
+// IL CORPUS RESTA APERTO
+
+// ==========================================
+// AUF2026 — PARTE 9/15
+// INFORMAZIONE E PERDITA INFORMATIVA
+// BLOCCHI 176–200
+// ==========================================
+
+{
+  id:176,cat:"information",symbol:"I(X)",
+  name:"Informazione sullo stato",
+  definition:"Quantità informativa associata alla conoscenza dello stato di un sistema.",
+  lean:"variable (I : X → ℝ)"
+},
+{
+  id:177,cat:"information",symbol:"H(X)",
+  name:"Entropia",
+  definition:"Misura dell'incertezza associata a una variabile aleatoria discreta.",
+  lean:"-∑' x, p x * Real.log (p x)"
+},
+{
+  id:178,cat:"information",symbol:"H(X|Y)",
+  name:"Entropia condizionata",
+  definition:"Incertezza residua su X quando è disponibile l'informazione relativa a Y.",
+  lean:"variable (Hcond : ℝ)"
+},
+{
+  id:179,cat:"information",symbol:"I(X;Y)",
+  name:"Informazione mutua",
+  definition:"Quantità di informazione condivisa tra due variabili aleatorie.",
+  lean:"H_X - H_X_given_Y"
+},
+{
+  id:180,cat:"information",symbol:"I(X;Y)=0",
+  name:"Indipendenza informativa",
+  definition:"Condizione che esprime l'assenza di informazione mutua tra due variabili aleatorie.",
+  lean:"I_XY = 0"
+},
+{
+  id:181,cat:"information",symbol:"H(X)≥0",
+  name:"Non negatività dell'entropia",
+  definition:"L'entropia di una variabile aleatoria discreta è non negativa.",
+  lean:"0 ≤ H_X"
+},
+{
+  id:182,cat:"information",symbol:"H(X|Y)≤H(X)",
+  name:"Riduzione dell'incertezza",
+  definition:"L'informazione aggiuntiva non aumenta l'entropia media condizionata.",
+  lean:"H_X_given_Y ≤ H_X"
+},
+{
+  id:183,cat:"information",symbol:"I(X;Y)≥0",
+  name:"Non negatività dell'informazione mutua",
+  definition:"L'informazione mutua tra due variabili aleatorie è sempre non negativa.",
+  lean:"0 ≤ I_XY"
+},
+{
+  id:184,cat:"information",symbol:"H(X,Y)",
+  name:"Entropia congiunta",
+  definition:"Entropia associata alla distribuzione congiunta di due variabili aleatorie.",
+  lean:"variable (Hjoint : ℝ)"
+},
+{
+  id:185,cat:"information",symbol:"H(X,Y)=H(X)+H(Y|X)",
+  name:"Regola della catena",
+  definition:"L'entropia congiunta si scompone nell'entropia di una variabile e nell'entropia condizionata dell'altra.",
+  lean:"H_XY = H_X + H_Y_given_X"
+},
+{
+  id:186,cat:"information",symbol:"I(X;Y)=H(X)-H(X|Y)",
+  name:"Informazione mutua come riduzione dell'incertezza",
+  definition:"L'informazione mutua misura la riduzione dell'incertezza su X prodotta dalla conoscenza di Y.",
+  lean:"I_XY = H_X - H_X_given_Y"
+},
+{
+  id:187,cat:"information",symbol:"D(P‖Q)",
+  name:"Divergenza di Kullback-Leibler",
+  definition:"Misura la divergenza informativa tra due distribuzioni di probabilità.",
+  lean:"∑' x, P x * Real.log (P x / Q x)"
+},
+{
+  id:188,cat:"information",symbol:"D(P‖Q)≥0",
+  name:"Non negatività della divergenza",
+  definition:"La divergenza di Kullback-Leibler è non negativa quando è definita.",
+  lean:"0 ≤ klDivergence P Q"
+},
+{
+  id:189,cat:"information",symbol:"D(P‖Q)=0",
+  name:"Identità informativa",
+  definition:"Per distribuzioni appropriate, la divergenza è nulla quando le distribuzioni coincidono.",
+  lean:"P = Q"
+},
+{
+  id:190,cat:"information",symbol:"H(X)=0",
+  name:"Informazione deterministica",
+  definition:"Una variabile aleatoria discreta ha entropia nulla quando assume un unico valore con probabilità uno.",
+  lean:"H_X = 0"
+},
+{
+  id:191,cat:"information",symbol:"H(X)≤log|X|",
+  name:"Limite superiore dell'entropia",
+  definition:"Per una variabile aleatoria su un insieme finito, l'entropia non supera il logaritmo della cardinalità del supporto.",
+  lean:"H_X ≤ Real.log (Fintype.card X)"
+},
+{
+  id:192,cat:"information",symbol:"Y=f(X)",
+  name:"Trasformazione informativa deterministica",
+  definition:"Variabile ottenuta applicando una funzione deterministica a una variabile aleatoria.",
+  lean:"Y = f X"
+},
+{
+  id:193,cat:"information",symbol:"H(Y)≤H(X)",
+  name:"Non aumento dell'entropia deterministica",
+  definition:"Una trasformazione deterministica non può aumentare l'entropia rispetto alla variabile originaria.",
+  lean:"H_Y ≤ H_X"
+},
+{
+  id:194,cat:"information",symbol:"I(X;f(X))",
+  name:"Informazione conservata",
+  definition:"Quantità di informazione dello stato originario accessibile attraverso una sua trasformazione deterministica.",
+  lean:"I_X_fX"
+},
+{
+  id:195,cat:"information",symbol:"H(X|f(X))",
+  name:"Informazione residua",
+  definition:"Incertezza sullo stato originario che permane dopo aver osservato una sua trasformazione.",
+  lean:"H_X_given_fX"
+},
+{
+  id:196,cat:"information",symbol:"H(X|Y)=0",
+  name:"Determinabilità condizionata",
+  definition:"La conoscenza di Y determina completamente X, salvo eventi di probabilità nulla.",
+  lean:"H_X_given_Y = 0"
+},
+{
+  id:197,cat:"information",symbol:"X→Y→Z",
+  name:"Catena di Markov",
+  definition:"Struttura probabilistica nella quale Z è condizionatamente indipendente da X una volta noto Y.",
+  lean:"MarkovChain X Y Z"
+},
+{
+  id:198,cat:"information",symbol:"I(X;Z)≤I(X;Y)",
+  name:"Disuguaglianza di elaborazione dei dati",
+  definition:"Una trasformazione successiva dell'informazione non può aumentare l'informazione mutua rispetto alla sorgente originaria.",
+  lean:"I_XZ ≤ I_XY"
+},
+{
+  id:199,cat:"information",symbol:"I(X;Y)=H(Y)",
+  name:"Determinazione informativa",
+  definition:"L'informazione mutua coincide con l'entropia di Y quando Y è determinata da X.",
+  lean:"I_XY = H_Y"
+},
+{
+  id:200,cat:"information",symbol:"I(X;Y)=H(X)",
+  name:"Identificabilità informativa",
+  definition:"L'informazione mutua coincide con l'entropia di X quando X è determinata da Y.",
+  lean:"I_XY = H_X"
+},
+
+// FINE PARTE 9/15
+// IL CORPUS RESTA APERTO
+
+// ==========================================
+// AUF2026 — PARTE 10/15
+// OSSERVABILITÀ E IDENTIFICABILITÀ
+// BLOCCHI 201–225
+// ==========================================
+
+{
+  id:201,cat:"observability",symbol:"R : X → Y",
+  name:"Operatore osservativo",
+  definition:"Applicazione che associa a ogni stato del sistema il relativo dato osservabile.",
+  lean:"variable (R : X → Y)"
+},
+{
+  id:202,cat:"observability",symbol:"R(x)",
+  name:"Osservazione dello stato",
+  definition:"Dato osservativo prodotto dall'applicazione dell'operatore R allo stato x.",
+  lean:"R x"
+},
+{
+  id:203,cat:"observability",symbol:"R(x)=R(y)",
+  name:"Indistinguibilità osservativa",
+  definition:"Due stati sono indistinguibili quando generano la stessa osservazione.",
+  lean:"R x = R y"
+},
+{
+  id:204,cat:"observability",symbol:"R(x)≠R(y)",
+  name:"Distinguibilità osservativa",
+  definition:"Due stati sono distinguibili quando producono osservazioni differenti.",
+  lean:"R x ≠ R y"
+},
+{
+  id:205,cat:"observability",symbol:"ker(R)",
+  name:"Nucleo dell'osservazione",
+  definition:"Relazione che raggruppa gli stati aventi la stessa rappresentazione osservativa.",
+  lean:"fun x y => R x = R y"
+},
+{
+  id:206,cat:"observability",symbol:"R iniettiva",
+  name:"Osservabilità globale",
+  definition:"L'operatore osservativo distingue ogni coppia di stati differenti.",
+  lean:"Function.Injective R"
+},
+{
+  id:207,cat:"observability",symbol:"∃x≠y:R(x)=R(y)",
+  name:"Non osservabilità globale",
+  definition:"Esistono almeno due stati distinti che producono la stessa osservazione.",
+  lean:"∃ x y, x ≠ y ∧ R x = R y"
+},
+{
+  id:208,cat:"observability",symbol:"O(x)",
+  name:"Firma osservativa",
+  definition:"Insieme o sequenza delle osservazioni associate a uno stato del sistema.",
+  lean:"variable (O : X → Y)"
+},
+{
+  id:209,cat:"observability",symbol:"O(x)=O(y)→x=y",
+  name:"Identificabilità dello stato",
+  definition:"La firma osservativa determina univocamente lo stato originario.",
+  lean:"Function.Injective O"
+},
+{
+  id:210,cat:"observability",symbol:"Oₙ(x)",
+  name:"Osservazione temporale",
+  definition:"Informazione osservativa raccolta durante un numero finito di passaggi temporali.",
+  lean:"variable (O_n : ℕ → X → Y)"
+},
+{
+  id:211,cat:"observability",symbol:"Oₙ(x)=Oₙ(y)",
+  name:"Equivalenza osservativa temporale",
+  definition:"Due stati producono le stesse osservazioni durante l'intervallo temporale considerato.",
+  lean:"∀ n ≤ N, O_n x = O_n y"
+},
+{
+  id:212,cat:"observability",symbol:"Oₙ(x)≠Oₙ(y)",
+  name:"Separazione temporale",
+  definition:"Due stati vengono distinti da almeno una osservazione effettuata durante l'evoluzione.",
+  lean:"∃ n ≤ N, O_n x ≠ O_n y"
+},
+{
+  id:213,cat:"observability",symbol:"O(x)=(h(x),h(Tx),...)",
+  name:"Sequenza osservativa dinamica",
+  definition:"Sequenza dei dati ottenuti osservando ripetutamente gli stati evoluti del sistema.",
+  lean:"fun n => h (T^[n] x)"
+},
+{
+  id:214,cat:"observability",symbol:"O(x)=O(y)→x=y",
+  name:"Separazione dinamica degli stati",
+  definition:"Le sequenze osservative consentono di distinguere univocamente gli stati iniziali.",
+  lean:"Function.Injective O"
+},
+{
+  id:215,cat:"observability",symbol:"ker(O)={ (x,x) }",
+  name:"Nucleo osservativo banale",
+  definition:"L'unica coppia di stati osservativamente equivalenti è costituita da stati coincidenti.",
+  lean:"∀ x y, O x = O y ↔ x = y"
+},
+{
+  id:216,cat:"observability",symbol:"R₁(x)=R₂(x)",
+  name:"Osservazioni multiple",
+  definition:"Confronto tra i risultati di due differenti operatori osservativi sullo stesso stato.",
+  lean:"R₁ x = R₂ x"
+},
+{
+  id:217,cat:"observability",symbol:"R*(x)=(R₁(x),R₂(x))",
+  name:"Operatore osservativo composto",
+  definition:"Operatore che combina più canali osservativi in un'unica rappresentazione.",
+  lean:"fun x => (R₁ x, R₂ x)"
+},
+{
+  id:218,cat:"observability",symbol:"ker(R*)",
+  name:"Nucleo osservativo composto",
+  definition:"Relazione di indistinguibilità indotta dalla combinazione di più osservazioni.",
+  lean:"fun x y => R* x = R* y"
+},
+{
+  id:219,cat:"observability",symbol:"ker(R*)⊆ker(R₁)",
+  name:"Raffinamento osservativo",
+  definition:"L'aggiunta di un canale osservativo può ridurre l'insieme delle coppie indistinguibili.",
+  lean:"∀ x y, R* x = R* y → R₁ x = R₁ y"
+},
+{
+  id:220,cat:"observability",symbol:"R*(x)=R*(y)→x=y",
+  name:"Identificazione mediante osservazioni multiple",
+  definition:"La combinazione dei canali osservativi distingue ogni coppia di stati differenti.",
+  lean:"Function.Injective R*"
+},
+{
+  id:221,cat:"observability",symbol:"rank(O)=dim(X)",
+  name:"Condizione di rango pieno",
+  definition:"Nel caso lineare finito-dimensionale, il rango massimo della mappa osservativa garantisce l'iniettività.",
+  lean:"LinearMap.ker O = ⊥"
+},
+{
+  id:222,cat:"observability",symbol:"rank(O)<dim(X)",
+  name:"Deficit osservativo",
+  definition:"Nel caso lineare finito-dimensionale, un rango insufficiente implica la presenza di direzioni non distinguibili.",
+  lean:"LinearMap.ker O ≠ ⊥"
+},
+{
+  id:223,cat:"observability",symbol:"dim(ker(O))",
+  name:"Dimensione del nucleo osservativo",
+  definition:"Numero di gradi di libertà lineari che rimangono indistinguibili attraverso l'operatore osservativo.",
+  lean:"Module.finrank K (LinearMap.ker O)"
+},
+{
+  id:224,cat:"observability",symbol:"dim(X)=rank(O)+dim(ker(O))",
+  name:"Teorema rango-nucleo",
+  definition:"La dimensione del dominio è uguale alla somma della dimensione dell'immagine e della dimensione del nucleo.",
+  lean:"LinearMap.finrank_range_add_finrank_ker O"
+},
+{
+  id:225,cat:"observability",symbol:"R(x)=y",
+  name:"Compatibilità osservativa",
+  definition:"Uno stato è compatibile con un dato osservativo quando la sua immagine attraverso R coincide con il dato.",
+  lean:"R x = y"
+},
+
+// FINE PARTE 10/15
+// IL CORPUS RESTA APERTO
+
+// ==========================================
+// AUF2026 — PARTE 11/15
+// PRIMITIVE FONDAMENTALI AUF
+// BLOCCHI 226–250
+// ==========================================
+
+{
+  id:226,cat:"auf",symbol:"AUF",
+  name:"Architettura Unificata Fondamentale",
+  definition:"Struttura concettuale destinata a descrivere un sistema attraverso stati, osservazioni, relazioni, trasformazioni e ricostruzioni.",
+  lean:"structure AUF (X Y : Type) where\n  observe : X → Y"
+},
+{
+  id:227,cat:"auf",symbol:"X",
+  name:"Dominio fondamentale AUF",
+  definition:"Spazio degli stati, delle configurazioni o degli oggetti originari considerati nell'architettura.",
+  lean:"variable X : Type"
+},
+{
+  id:228,cat:"auf",symbol:"Y",
+  name:"Dominio rappresentativo AUF",
+  definition:"Spazio nel quale vengono codificate le rappresentazioni degli elementi del dominio fondamentale.",
+  lean:"variable Y : Type"
+},
+{
+  id:229,cat:"auf",symbol:"R : X → Y",
+  name:"Operatore di rappresentazione AUF",
+  definition:"Applicazione che trasferisce gli elementi del dominio fondamentale nello spazio rappresentativo.",
+  lean:"variable (R : X → Y)"
+},
+{
+  id:230,cat:"auf",symbol:"R(x)",
+  name:"Immagine AUF",
+  definition:"Rappresentazione di un elemento fondamentale prodotta dall'operatore R.",
+  lean:"R x"
+},
+{
+  id:231,cat:"auf",symbol:"x ≈R y",
+  name:"Equivalenza fondamentale AUF",
+  definition:"Relazione che identifica elementi indistinguibili attraverso la rappresentazione R.",
+  lean:"R x = R y"
+},
+{
+  id:232,cat:"auf",symbol:"X/≈R",
+  name:"Quoziente fondamentale AUF",
+  definition:"Spazio delle classi di equivalenza generate dall'indistinguibilità rappresentativa.",
+  lean:"Quotient (fun x y => R x = R y)"
+},
+{
+  id:233,cat:"auf",symbol:"π : X → X/≈R",
+  name:"Proiezione AUF",
+  definition:"Applicazione che associa a ogni elemento la propria classe di equivalenza.",
+  lean:"Quotient.mk _"
+},
+{
+  id:234,cat:"auf",symbol:"F(y)",
+  name:"Fibra fondamentale AUF",
+  definition:"Insieme degli elementi originari che producono la stessa rappresentazione y.",
+  lean:"{x | R x = y}"
+},
+{
+  id:235,cat:"auf",symbol:"S : Y → X",
+  name:"Operatore inverso AUF",
+  definition:"Applicazione che tenta di ricostruire un elemento fondamentale a partire dalla sua rappresentazione.",
+  lean:"variable (S : Y → X)"
+},
+{
+  id:236,cat:"auf",symbol:"S(R(x))=x",
+  name:"Ricostruibilità esatta AUF",
+  definition:"Condizione secondo cui ogni elemento originario viene recuperato senza perdita attraverso la composizione di rappresentazione e ricostruzione.",
+  lean:"∀ x, S (R x) = x"
+},
+{
+  id:237,cat:"auf",symbol:"S(R(x))≈x",
+  name:"Ricostruibilità approssimata AUF",
+  definition:"Condizione secondo cui la ricostruzione restituisce un elemento sufficientemente vicino a quello originario rispetto a una relazione di errore.",
+  lean:"∀ x, dist (S (R x)) x ≤ ε"
+},
+{
+  id:238,cat:"auf",symbol:"T : X → X",
+  name:"Operatore dinamico AUF",
+  definition:"Applicazione che descrive l'evoluzione degli elementi del dominio fondamentale.",
+  lean:"variable (T : X → X)"
+},
+{
+  id:239,cat:"auf",symbol:"Tⁿ(x)",
+  name:"Evoluzione iterata AUF",
+  definition:"Stato ottenuto applicando n volte l'operatore dinamico T.",
+  lean:"Function.iterate T n x"
+},
+{
+  id:240,cat:"auf",symbol:"R(T(x))",
+  name:"Rappresentazione dell'evoluzione",
+  definition:"Osservazione dello stato risultante dall'applicazione dell'operatore dinamico.",
+  lean:"R (T x)"
+},
+{
+  id:241,cat:"auf",symbol:"T' : Y → Y",
+  name:"Dinamica rappresentativa AUF",
+  definition:"Operatore che descrive l'evoluzione direttamente nello spazio delle rappresentazioni.",
+  lean:"variable (T' : Y → Y)"
+},
+{
+  id:242,cat:"auf",symbol:"R∘T=T'∘R",
+  name:"Compatibilità strutturale AUF",
+  definition:"Condizione secondo cui rappresentazione ed evoluzione commutano: osservare uno stato evoluto equivale a evolvere la sua rappresentazione.",
+  lean:"∀ x, R (T x) = T' (R x)"
+},
+{
+  id:243,cat:"auf",symbol:"G : X → X",
+  name:"Operatore generativo AUF",
+  definition:"Applicazione che produce nuove configurazioni a partire da configurazioni esistenti.",
+  lean:"variable (G : X → X)"
+},
+{
+  id:244,cat:"auf",symbol:"Gⁿ(x)",
+  name:"Generazione iterata AUF",
+  definition:"Configurazione ottenuta attraverso applicazioni successive dell'operatore generativo.",
+  lean:"Function.iterate G n x"
+},
+{
+  id:245,cat:"auf",symbol:"G(x*)=x*",
+  name:"Invariante generativo AUF",
+  definition:"Configurazione che rimane invariata sotto l'applicazione dell'operatore generativo.",
+  lean:"G x* = x*"
+},
+{
+  id:246,cat:"auf",symbol:"K : X → ℝ",
+  name:"Funzionale strutturale AUF",
+  definition:"Funzione che associa a ogni configurazione un valore scalare utilizzabile per descrivere una proprietà del sistema.",
+  lean:"variable (K : X → ℝ)"
+},
+{
+  id:247,cat:"auf",symbol:"K(T(x))≤K(x)",
+  name:"Monotonia dinamica AUF",
+  definition:"Condizione secondo cui il funzionale strutturale non aumenta durante l'evoluzione del sistema.",
+  lean:"∀ x, K (T x) ≤ K x"
+},
+{
+  id:248,cat:"auf",symbol:"E : X → ℝ",
+  name:"Funzionale di errore AUF",
+  definition:"Funzione che quantifica lo scostamento tra una configurazione originaria e una configurazione ricostruita.",
+  lean:"variable (E : X → ℝ)"
+},
+{
+  id:249,cat:"auf",symbol:"E(x)≥0",
+  name:"Non negatività dell'errore AUF",
+  definition:"Il funzionale di errore assume esclusivamente valori non negativi.",
+  lean:"∀ x, 0 ≤ E x"
+},
+{
+  id:250,cat:"auf",symbol:"E(x)=0",
+  name:"Ricostruzione senza errore AUF",
+  definition:"Condizione nella quale il funzionale di errore assume valore nullo.",
+  lean:"E x = 0"
+},
+
+// FINE PARTE 11/15
+// IL CORPUS RESTA APERTO
+
+// ==========================================
+// AUF2026 — PARTE 12/15
+// STRUTTURA RELAZIONALE, OPERATORI E INVARIANTI
+// BLOCCHI 251–275
+// ==========================================
+
+{
+  id:251,cat:"auf",symbol:"A ⊆ X",
+  name:"Sottoinsieme fondamentale AUF",
+  definition:"Sottoinsieme dello spazio fondamentale contenente una parte delle configurazioni ammissibili.",
+  lean:"A ⊆ Set.univ"
+},
+{
+  id:252,cat:"auf",symbol:"T(A)",
+  name:"Immagine dinamica AUF",
+  definition:"Insieme delle configurazioni ottenute applicando l'operatore dinamico agli elementi di A.",
+  lean:"T '' A"
+},
+{
+  id:253,cat:"auf",symbol:"T(A)⊆A",
+  name:"Invarianza positiva AUF",
+  definition:"Un insieme è positivamente invariante quando l'evoluzione di ogni suo elemento rimane al suo interno.",
+  lean:"T '' A ⊆ A"
+},
+{
+  id:254,cat:"auf",symbol:"T(A)=A",
+  name:"Invarianza esatta AUF",
+  definition:"Un insieme è esattamente invariante quando la sua immagine dinamica coincide con l'insieme stesso.",
+  lean:"T '' A = A"
+},
+{
+  id:255,cat:"auf",symbol:"R(A)",
+  name:"Rappresentazione di un sottoinsieme",
+  definition:"Insieme delle rappresentazioni prodotte dagli elementi appartenenti ad A.",
+  lean:"R '' A"
+},
+{
+  id:256,cat:"auf",symbol:"R(A∪B)",
+  name:"Composizione delle rappresentazioni",
+  definition:"Rappresentazione dell'unione di due sottoinsiemi del dominio fondamentale.",
+  lean:"R '' (A ∪ B)"
+},
+{
+  id:257,cat:"auf",symbol:"R(A∪B)=R(A)∪R(B)",
+  name:"Preservazione delle unioni AUF",
+  definition:"L'immagine di un'unione attraverso una funzione coincide con l'unione delle immagini.",
+  lean:"Set.image R (A ∪ B) = (R '' A) ∪ (R '' B)"
+},
+{
+  id:258,cat:"auf",symbol:"R(A∩B)⊆R(A)∩R(B)",
+  name:"Inclusione delle intersezioni AUF",
+  definition:"L'immagine dell'intersezione di due insiemi è contenuta nell'intersezione delle rispettive immagini.",
+  lean:"R '' (A ∩ B) ⊆ (R '' A) ∩ (R '' B)"
+},
+{
+  id:259,cat:"auf",symbol:"R(A∩B)=R(A)∩R(B)",
+  name:"Preservazione delle intersezioni",
+  definition:"Condizione aggiuntiva che garantisce che l'immagine dell'intersezione coincida con l'intersezione delle immagini.",
+  lean:"R '' (A ∩ B) = (R '' A) ∩ (R '' B)"
+},
+{
+  id:260,cat:"auf",symbol:"R⁻¹(B)",
+  name:"Controimmagine AUF",
+  definition:"Insieme delle configurazioni fondamentali la cui rappresentazione appartiene a B.",
+  lean:"R ⁻¹' B"
+},
+{
+  id:261,cat:"auf",symbol:"R⁻¹(B∪C)",
+  name:"Controimmagine dell'unione",
+  definition:"La controimmagine di un'unione coincide con l'unione delle controimmagini.",
+  lean:"R ⁻¹' (B ∪ C) = (R ⁻¹' B) ∪ (R ⁻¹' C)"
+},
+{
+  id:262,cat:"auf",symbol:"R⁻¹(B∩C)",
+  name:"Controimmagine dell'intersezione",
+  definition:"La controimmagine di un'intersezione coincide con l'intersezione delle controimmagini.",
+  lean:"R ⁻¹' (B ∩ C) = (R ⁻¹' B) ∩ (R ⁻¹' C)"
+},
+{
+  id:263,cat:"auf",symbol:"R⁻¹(Y\\B)",
+  name:"Controimmagine del complementare",
+  definition:"La controimmagine del complementare di B coincide con il complementare della controimmagine di B.",
+  lean:"R ⁻¹' Bᶜ = (R ⁻¹' B)ᶜ"
+},
+{
+  id:264,cat:"auf",symbol:"A⊆R⁻¹(R(A))",
+  name:"Inclusione nella saturazione",
+  definition:"Ogni elemento di A appartiene alla controimmagine della propria immagine.",
+  lean:"A ⊆ R ⁻¹' (R '' A)"
+},
+{
+  id:265,cat:"auf",symbol:"R⁻¹(R(A))=A",
+  name:"Chiusura per saturazione",
+  definition:"Un insieme coincide con la controimmagine della propria immagine quando contiene tutte le configurazioni osservativamente equivalenti ai suoi elementi.",
+  lean:"R ⁻¹' (R '' A) = A"
+},
+{
+  id:266,cat:"auf",symbol:"R⁻¹(R(A))",
+  name:"Saturazione osservativa",
+  definition:"Insieme di tutte le configurazioni indistinguibili da almeno un elemento di A.",
+  lean:"R ⁻¹' (R '' A)"
+},
+{
+  id:267,cat:"auf",symbol:"Sat(A)",
+  name:"Operatore di saturazione AUF",
+  definition:"Operatore che estende un insieme includendo tutte le configurazioni osservativamente equivalenti ai suoi elementi.",
+  lean:"fun A : Set X => R ⁻¹' (R '' A)"
+},
+{
+  id:268,cat:"auf",symbol:"A⊆Sat(A)",
+  name:"Estensività della saturazione",
+  definition:"La saturazione contiene sempre l'insieme originario.",
+  lean:"A ⊆ R ⁻¹' (R '' A)"
+},
+{
+  id:269,cat:"auf",symbol:"Sat(Sat(A))=Sat(A)",
+  name:"Idempotenza della saturazione",
+  definition:"Applicare due volte la saturazione produce lo stesso risultato dell'applicazione singola.",
+  lean:"R ⁻¹' (R '' (R ⁻¹' (R '' A))) = R ⁻¹' (R '' A)"
+},
+{
+  id:270,cat:"auf",symbol:"A⊆B→Sat(A)⊆Sat(B)",
+  name:"Monotonia della saturazione",
+  definition:"L'inclusione tra insiemi viene preservata dall'operatore di saturazione.",
+  lean:"A ⊆ B → R ⁻¹' (R '' A) ⊆ R ⁻¹' (R '' B)"
+},
+{
+  id:271,cat:"auf",symbol:"Sat(A)=A",
+  name:"Insieme saturo AUF",
+  definition:"Un insieme è saturo quando contiene tutte le configurazioni osservativamente equivalenti ai suoi elementi.",
+  lean:"R ⁻¹' (R '' A) = A"
+},
+{
+  id:272,cat:"auf",symbol:"π(A)",
+  name:"Proiezione di un insieme sul quoziente",
+  definition:"Insieme delle classi di equivalenza rappresentate dagli elementi di A.",
+  lean:"Quotient.mk '' A"
+},
+{
+  id:273,cat:"auf",symbol:"π(x)=π(y)",
+  name:"Identità nel quoziente",
+  definition:"Due elementi hanno la stessa proiezione quando appartengono alla medesima classe di equivalenza.",
+  lean:"Quotient.mk _ x = Quotient.mk _ y"
+},
+{
+  id:274,cat:"auf",symbol:"X/~R ≃ Im(R)",
+  name:"Equivalenza quoziente-immagine",
+  definition:"Il quoziente indotto dall'indistinguibilità osservativa è naturalmente equivalente all'immagine dell'operatore rappresentativo.",
+  lean:"Quotient (fun x y => R x = R y) ≃ Set.range R"
+},
+{
+  id:275,cat:"auf",symbol:"R(x)=R(y)↔π(x)=π(y)",
+  name:"Coerenza rappresentativa del quoziente",
+  definition:"L'uguaglianza delle rappresentazioni corrisponde all'uguaglianza delle classi nel quoziente.",
+  lean:"R x = R y ↔ Quotient.mk _ x = Quotient.mk _ y"
+},
+
+// FINE PARTE 12/15
+// IL CORPUS RESTA APERTO
+
+// ==========================================
+// AUF2026 — PARTE 13/15
+// COMPOSIZIONE, DUALITÀ E COMPATIBILITÀ
+// BLOCCHI 276–300
+// ==========================================
+
+{
+  id:276,cat:"auf",symbol:"R₂∘R₁",
+  name:"Composizione rappresentativa",
+  definition:"Operatore ottenuto applicando consecutivamente due trasformazioni rappresentative compatibili.",
+  lean:"Function.comp R₂ R₁"
+},
+{
+  id:277,cat:"auf",symbol:"(R₃∘R₂)∘R₁",
+  name:"Associatività rappresentativa",
+  definition:"La composizione di applicazioni è associativa e non dipende dal raggruppamento delle trasformazioni.",
+  lean:"Function.comp_assoc R₃ R₂ R₁"
+},
+{
+  id:278,cat:"auf",symbol:"id∘R=R",
+  name:"Identità sinistra rappresentativa",
+  definition:"La composizione con l'identità sul codominio lascia invariata l'applicazione.",
+  lean:"Function.id_comp R"
+},
+{
+  id:279,cat:"auf",symbol:"R∘id=R",
+  name:"Identità destra rappresentativa",
+  definition:"La composizione con l'identità sul dominio lascia invariata l'applicazione.",
+  lean:"Function.comp_id R"
+},
+{
+  id:280,cat:"auf",symbol:"R∘S=id",
+  name:"Inversione rappresentativa",
+  definition:"Una ricostruzione costituisce un inverso destro quando la composizione restituisce l'identità sullo spazio rappresentativo.",
+  lean:"Function.RightInverse R S"
+},
+{
+  id:281,cat:"auf",symbol:"S∘R=id",
+  name:"Inversione fondamentale",
+  definition:"Una ricostruzione costituisce un inverso sinistro quando la composizione restituisce l'identità sul dominio fondamentale.",
+  lean:"Function.LeftInverse S R"
+},
+{
+  id:282,cat:"auf",symbol:"R∘S∘R=R",
+  name:"Identità di riflessione",
+  definition:"La ricostruzione interposta tra due applicazioni rappresentative conserva l'applicazione originaria.",
+  lean:"∀ x, R (S (R x)) = R x"
+},
+{
+  id:283,cat:"auf",symbol:"S∘R∘S=S",
+  name:"Identità di ricostruzione",
+  definition:"La rappresentazione interposta tra due ricostruzioni conserva il risultato ricostruttivo.",
+  lean:"∀ y, S (R (S y)) = S y"
+},
+{
+  id:284,cat:"auf",symbol:"P²=P",
+  name:"Operatore proiettivo",
+  definition:"Un operatore è idempotente quando la sua applicazione ripetuta coincide con una singola applicazione.",
+  lean:"Function.comp P P = P"
+},
+{
+  id:285,cat:"auf",symbol:"P(P(x))=P(x)",
+  name:"Idempotenza puntuale",
+  definition:"Ogni elemento trasformato da un operatore idempotente rimane invariato nelle applicazioni successive.",
+  lean:"∀ x, P (P x) = P x"
+},
+{
+  id:286,cat:"auf",symbol:"Im(P)=Fix(P)",
+  name:"Immagine e punti fissi",
+  definition:"Per un operatore idempotente, gli elementi della sua immagine coincidono con i suoi punti fissi.",
+  lean:"Set.range P = {x | P x = x}"
+},
+{
+  id:287,cat:"auf",symbol:"P(x)=x",
+  name:"Configurazione proiettata",
+  definition:"Configurazione che rimane invariata sotto l'applicazione dell'operatore proiettivo.",
+  lean:"P x = x"
+},
+{
+  id:288,cat:"auf",symbol:"P∘Q=Q∘P",
+  name:"Commutatività proiettiva",
+  definition:"Due operatori proiettivi commutano quando l'ordine della loro applicazione non modifica il risultato.",
+  lean:"Function.comp P Q = Function.comp Q P"
+},
+{
+  id:289,cat:"auf",symbol:"P(Q(x))=Q(P(x))",
+  name:"Compatibilità puntuale degli operatori",
+  definition:"Due trasformazioni sono compatibili quando producono lo stesso risultato indipendentemente dall'ordine di applicazione.",
+  lean:"∀ x, P (Q x) = Q (P x)"
+},
+{
+  id:290,cat:"auf",symbol:"Fix(P)∩Fix(Q)",
+  name:"Intersezione degli invarianti",
+  definition:"Insieme delle configurazioni che rimangono invariate sotto entrambi gli operatori.",
+  lean:"{x | P x = x ∧ Q x = x}"
+},
+{
+  id:291,cat:"auf",symbol:"P(x)=Q(x)",
+  name:"Coincidenza operativa",
+  definition:"Due operatori coincidono su una configurazione quando restituiscono lo stesso risultato.",
+  lean:"P x = Q x"
+},
+{
+  id:292,cat:"auf",symbol:"∀x, P(x)=Q(x)",
+  name:"Equivalenza operativa globale",
+  definition:"Due operatori sono equivalenti quando coincidono su tutto il dominio.",
+  lean:"P = Q"
+},
+{
+  id:293,cat:"auf",symbol:"R∘T=T'∘R",
+  name:"Diagramma commutativo AUF",
+  definition:"La trasformazione fondamentale e quella rappresentativa sono compatibili attraverso l'operatore R.",
+  lean:"∀ x, R (T x) = T' (R x)"
+},
+{
+  id:294,cat:"auf",symbol:"S∘T'=T∘S",
+  name:"Commutatività della ricostruzione",
+  definition:"L'evoluzione di una rappresentazione e la sua ricostruzione sono compatibili con l'evoluzione fondamentale.",
+  lean:"∀ y, S (T' y) = T (S y)"
+},
+{
+  id:295,cat:"auf",symbol:"R∘G=G'∘R",
+  name:"Compatibilità generativa AUF",
+  definition:"La generazione fondamentale corrisponde alla generazione effettuata nello spazio rappresentativo.",
+  lean:"∀ x, R (G x) = G' (R x)"
+},
+{
+  id:296,cat:"auf",symbol:"S∘G'=G∘S",
+  name:"Compatibilità inversa generativa",
+  definition:"La ricostruzione di una configurazione generata coincide con la generazione della configurazione ricostruita.",
+  lean:"∀ y, S (G' y) = G (S y)"
+},
+{
+  id:297,cat:"auf",symbol:"R∘Tⁿ=T'ⁿ∘R",
+  name:"Compatibilità iterativa",
+  definition:"La relazione di compatibilità tra dinamica fondamentale e rappresentativa si conserva per ogni numero naturale di iterazioni.",
+  lean:"∀ n x, R (Function.iterate T n x) = Function.iterate T' n (R x)"
+},
+{
+  id:298,cat:"auf",symbol:"R∘Gⁿ=G'ⁿ∘R",
+  name:"Compatibilità generativa iterata",
+  definition:"La rappresentazione di una configurazione generata dopo n passaggi coincide con la generazione rappresentativa dell'elemento iniziale.",
+  lean:"∀ n x, R (Function.iterate G n x) = Function.iterate G' n (R x)"
+},
+{
+  id:299,cat:"auf",symbol:"R(Fix(T))⊆Fix(T')",
+  name:"Trasferimento degli equilibri",
+  definition:"La rappresentazione di un punto fisso della dinamica fondamentale è un punto fisso della dinamica rappresentativa, quando vale la compatibilità.",
+  lean:"∀ x, T x = x → T' (R x) = R x"
+},
+{
+  id:300,cat:"auf",symbol:"S(Fix(T'))⊆Fix(T)",
+  name:"Ricostruzione degli equilibri",
+  definition:"La ricostruzione di un equilibrio rappresentativo è un equilibrio fondamentale quando gli operatori sono compatibili.",
+  lean:"∀ y, T' y = y → T (S y) = S y"
+},
+
+// FINE PARTE 13/15
+// IL CORPUS RESTA APERTO
+
+// ==========================================
+// AUF2026 — PARTE 14/15
+// COMPLETEZZA, CONVERGENZA E RICOSTRUZIONE
+// BLOCCHI 301–325
+// ==========================================
+
+{
+  id:301,cat:"auf",symbol:"xₙ→x",
+  name:"Convergenza fondamentale AUF",
+  definition:"Una successione di configurazioni converge quando i suoi elementi si avvicinano arbitrariamente alla configurazione limite.",
+  lean:"Tendsto u atTop (nhds x)"
+},
+{
+  id:302,cat:"auf",symbol:"R(xₙ)→R(x)",
+  name:"Convergenza rappresentativa",
+  definition:"La rappresentazione degli elementi di una successione converge alla rappresentazione del limite.",
+  lean:"Tendsto (fun n => R (u n)) atTop (nhds (R x))"
+},
+{
+  id:303,cat:"auf",symbol:"Continuous(R)",
+  name:"Continuità rappresentativa",
+  definition:"L'operatore rappresentativo conserva i limiti delle successioni convergenti negli spazi metrici.",
+  lean:"Continuous R"
+},
+{
+  id:304,cat:"auf",symbol:"xₙ→x ⇒ R(xₙ)→R(x)",
+  name:"Preservazione dei limiti",
+  definition:"La continuità garantisce che una successione convergente venga trasformata in una successione convergente verso l'immagine del limite.",
+  lean:"Continuous.tendsto R"
+},
+{
+  id:305,cat:"auf",symbol:"R(xₙ)→y",
+  name:"Convergenza osservativa",
+  definition:"Le rappresentazioni di una successione fondamentale convergono verso un elemento dello spazio osservativo.",
+  lean:"Tendsto (fun n => R (u n)) atTop (nhds y)"
+},
+{
+  id:306,cat:"auf",symbol:"R⁻¹({y})",
+  name:"Fibra del limite osservativo",
+  definition:"Insieme degli elementi fondamentali la cui rappresentazione coincide con il limite osservativo y.",
+  lean:"{x | R x = y}"
+},
+{
+  id:307,cat:"auf",symbol:"S(yₙ)→S(y)",
+  name:"Continuità ricostruttiva",
+  definition:"La ricostruzione conserva la convergenza delle successioni osservazionali quando l'operatore inverso è continuo.",
+  lean:"Continuous S"
+},
+{
+  id:308,cat:"auf",symbol:"R∘S=id_Y",
+  name:"Consistenza della ricostruzione",
+  definition:"La ricostruzione restituisce una configurazione la cui nuova rappresentazione coincide con il dato originario.",
+  lean:"∀ y, R (S y) = y"
+},
+{
+  id:309,cat:"auf",symbol:"S∘R=id_X",
+  name:"Fedeltà della ricostruzione",
+  definition:"Ogni elemento fondamentale viene recuperato esattamente dopo rappresentazione e ricostruzione.",
+  lean:"∀ x, S (R x) = x"
+},
+{
+  id:310,cat:"auf",symbol:"d(S(R(x)),x)→0",
+  name:"Convergenza dell'errore",
+  definition:"Una successione di ricostruzioni è convergente quando il relativo errore rispetto agli elementi originari tende a zero.",
+  lean:"Tendsto (fun n => dist (S (R (u n))) (u n)) atTop (nhds 0)"
+},
+{
+  id:311,cat:"auf",symbol:"supₓ Eₙ(x)→0",
+  name:"Convergenza uniforme ricostruttiva",
+  definition:"L'errore massimo di ricostruzione su tutto il dominio tende a zero.",
+  lean:"Tendsto (fun n => ⨆ x, E n x) atTop (nhds 0)"
+},
+{
+  id:312,cat:"auf",symbol:"Eₙ(x)≤εₙ",
+  name:"Controllo uniforme dell'errore",
+  definition:"L'errore di ricostruzione di ogni configurazione è limitato superiormente da una soglia comune.",
+  lean:"∀ x, E n x ≤ ε n"
+},
+{
+  id:313,cat:"auf",symbol:"εₙ→0",
+  name:"Precisione asintotica",
+  definition:"La soglia massima ammessa per l'errore diminuisce progressivamente fino a zero.",
+  lean:"Tendsto ε atTop (nhds 0)"
+},
+{
+  id:314,cat:"auf",symbol:"Eₙ(x)≤εₙ ∧ εₙ→0",
+  name:"Ricostruzione asintoticamente esatta",
+  definition:"La ricostruzione diventa esatta nel limite quando l'errore è controllato da una soglia convergente a zero.",
+  lean:"(∀ n x, E n x ≤ ε n) ∧ Tendsto ε atTop (nhds 0)"
+},
+{
+  id:315,cat:"auf",symbol:"Cauchy(R(xₙ))",
+  name:"Cauchy rappresentativo",
+  definition:"Le rappresentazioni formano una successione di Cauchy quando diventano arbitrariamente vicine tra loro.",
+  lean:"CauchySeq (fun n => R (u n))"
+},
+{
+  id:316,cat:"auf",symbol:"Complete(Y)",
+  name:"Completezza rappresentativa",
+  definition:"Ogni successione di Cauchy nello spazio rappresentativo ammette un limite appartenente allo stesso spazio.",
+  lean:"CompleteSpace Y"
+},
+{
+  id:317,cat:"auf",symbol:"R(xₙ)→y",
+  name:"Limite rappresentativo",
+  definition:"Elemento dello spazio rappresentativo verso il quale converge una successione di osservazioni.",
+  lean:"Tendsto (fun n => R (u n)) atTop (nhds y)"
+},
+{
+  id:318,cat:"auf",symbol:"S(y)=x",
+  name:"Selezione della ricostruzione",
+  definition:"L'operatore ricostruttivo seleziona un elemento fondamentale associato a una rappresentazione.",
+  lean:"S y = x"
+},
+{
+  id:319,cat:"auf",symbol:"R(S(y))=y",
+  name:"Validazione del dato ricostruito",
+  definition:"Una ricostruzione è coerente quando la sua rappresentazione riproduce il dato osservativo di partenza.",
+  lean:"R (S y) = y"
+},
+{
+  id:320,cat:"auf",symbol:"S(R(x))=x",
+  name:"Validazione dello stato ricostruito",
+  definition:"Una ricostruzione è esatta quando restituisce la configurazione fondamentale originaria.",
+  lean:"S (R x) = x"
+},
+{
+  id:321,cat:"auf",symbol:"R∘T=T'∘R",
+  name:"Conservazione della dinamica",
+  definition:"L'operatore rappresentativo conserva la struttura dell'evoluzione fondamentale.",
+  lean:"∀ x, R (T x) = T' (R x)"
+},
+{
+  id:322,cat:"auf",symbol:"Tⁿ(x)→x*",
+  name:"Convergenza verso l'equilibrio",
+  definition:"Le iterazioni della dinamica fondamentale convergono verso uno stato di equilibrio.",
+  lean:"Tendsto (fun n => Function.iterate T n x) atTop (nhds x*)"
+},
+{
+  id:323,cat:"auf",symbol:"R(Tⁿ(x))→R(x*)",
+  name:"Convergenza osservativa dinamica",
+  definition:"La rappresentazione della traiettoria converge alla rappresentazione dello stato di equilibrio.",
+  lean:"Tendsto (fun n => R (Function.iterate T n x)) atTop (nhds (R x*))"
+},
+{
+  id:324,cat:"auf",symbol:"T'(R(x*))=R(x*)",
+  name:"Equilibrio rappresentativo",
+  definition:"La rappresentazione di un equilibrio fondamentale è un punto fisso della dinamica rappresentativa quando sussiste la compatibilità strutturale.",
+  lean:"T' (R x*) = R x*"
+},
+{
+  id:325,cat:"auf",symbol:"Fix(T)→Fix(T')",
+  name:"Trasferimento strutturale degli invarianti",
+  definition:"La compatibilità tra dinamica fondamentale e rappresentativa permette di trasferire i punti fissi nello spazio delle rappresentazioni.",
+  lean:"∀ x, T x = x → T' (R x) = R x"
+},
+
+// FINE PARTE 14/15
+// IL CORPUS RESTA APERTO
+
+// ==========================================
+// AUF2026 — PARTE 15/15
+// SINTESI, COMPLETEZZA E CHIUSURA
+// BLOCCHI 326–350
+// ==========================================
+
+{
+  id:326,cat:"auf",symbol:"AUF(X,Y,R,T,S)",
+  name:"Struttura fondamentale AUF",
+  definition:"Configurazione astratta costituita da uno spazio fondamentale, uno spazio rappresentativo, un operatore di rappresentazione, una dinamica e un operatore ricostruttivo.",
+  lean:"structure AUF (X Y : Type) where\n  represent : X → Y\n  evolve : X → X\n  reconstruct : Y → X"
+},
+{
+  id:327,cat:"auf",symbol:"S∘R=id_X",
+  name:"Fedeltà fondamentale",
+  definition:"La composizione tra rappresentazione e ricostruzione restituisce ogni elemento fondamentale.",
+  lean:"∀ x, S (R x) = x"
+},
+{
+  id:328,cat:"auf",symbol:"R∘S=id_Y",
+  name:"Completezza rappresentativa",
+  definition:"Ogni elemento rappresentativo viene riprodotto esattamente dopo ricostruzione e nuova rappresentazione.",
+  lean:"∀ y, R (S y) = y"
+},
+{
+  id:329,cat:"auf",symbol:"R∘T=T'∘R",
+  name:"Commutatività dinamica fondamentale",
+  definition:"La rappresentazione è compatibile con l'evoluzione dei due spazi.",
+  lean:"∀ x, R (T x) = T' (R x)"
+},
+{
+  id:330,cat:"auf",symbol:"S∘T'=T∘S",
+  name:"Commutatività ricostruttiva fondamentale",
+  definition:"La ricostruzione è compatibile con l'evoluzione nello spazio fondamentale.",
+  lean:"∀ y, S (T' y) = T (S y)"
+},
+{
+  id:331,cat:"auf",symbol:"R∘G=G'∘R",
+  name:"Compatibilità generativa globale",
+  definition:"La generazione delle configurazioni fondamentali è rappresentabile mediante una generazione corrispondente nello spazio osservativo.",
+  lean:"∀ x, R (G x) = G' (R x)"
+},
+{
+  id:332,cat:"auf",symbol:"S∘G'=G∘S",
+  name:"Compatibilità ricostruttiva globale",
+  definition:"La generazione nello spazio rappresentativo e la ricostruzione sono compatibili con la generazione fondamentale.",
+  lean:"∀ y, S (G' y) = G (S y)"
+},
+{
+  id:333,cat:"auf",symbol:"R(Tⁿ(x))=T'ⁿ(R(x))",
+  name:"Equivalenza delle traiettorie",
+  definition:"Le traiettorie fondamentali e rappresentative corrispondono a ogni iterazione quando vale la compatibilità dinamica.",
+  lean:"∀ n x, R (Function.iterate T n x) = Function.iterate T' n (R x)"
+},
+{
+  id:334,cat:"auf",symbol:"S(T'ⁿ(y))=Tⁿ(S(y))",
+  name:"Equivalenza delle ricostruzioni dinamiche",
+  definition:"La ricostruzione delle traiettorie rappresentative coincide con l'evoluzione delle configurazioni ricostruite.",
+  lean:"∀ n y, S (Function.iterate T' n y) = Function.iterate T n (S y)"
+},
+{
+  id:335,cat:"auf",symbol:"Fix(T)",
+  name:"Insieme degli equilibri fondamentali",
+  definition:"Insieme di tutte le configurazioni che rimangono invariate sotto l'operatore dinamico.",
+  lean:"{x | T x = x}"
+},
+{
+  id:336,cat:"auf",symbol:"Fix(T')",
+  name:"Insieme degli equilibri rappresentativi",
+  definition:"Insieme delle rappresentazioni che rimangono invariate sotto la dinamica rappresentativa.",
+  lean:"{y | T' y = y}"
+},
+{
+  id:337,cat:"auf",symbol:"R(Fix(T))⊆Fix(T')",
+  name:"Conservazione degli equilibri",
+  definition:"La rappresentazione di ogni equilibrio fondamentale costituisce un equilibrio rappresentativo.",
+  lean:"∀ x, T x = x → T' (R x) = R x"
+},
+{
+  id:338,cat:"auf",symbol:"S(Fix(T'))⊆Fix(T)",
+  name:"Ricostruzione degli equilibri",
+  definition:"La ricostruzione di ogni equilibrio rappresentativo restituisce un equilibrio fondamentale.",
+  lean:"∀ y, T' y = y → T (S y) = S y"
+},
+{
+  id:339,cat:"auf",symbol:"R⁻¹(R(A))=A",
+  name:"Identificabilità degli insiemi",
+  definition:"Un insieme è completamente identificabile attraverso la rappresentazione quando coincide con la controimmagine della propria immagine.",
+  lean:"R ⁻¹' (R '' A) = A"
+},
+{
+  id:340,cat:"auf",symbol:"ker(R)={ (x,x) }",
+  name:"Identificabilità globale AUF",
+  definition:"L'operatore rappresentativo distingue ogni coppia di configurazioni differenti.",
+  lean:"Function.Injective R"
+},
+{
+  id:341,cat:"auf",symbol:"E(x)=d(S(R(x)),x)",
+  name:"Funzionale globale di errore",
+  definition:"Quantificazione della distanza tra una configurazione fondamentale e la sua ricostruzione.",
+  lean:"fun x => dist (S (R x)) x"
+},
+{
+  id:342,cat:"auf",symbol:"∀x,E(x)=0",
+  name:"Esattezza ricostruttiva globale",
+  definition:"Tutte le configurazioni fondamentali vengono ricostruite senza errore.",
+  lean:"∀ x, dist (S (R x)) x = 0"
+},
+{
+  id:343,cat:"auf",symbol:"supₓ E(x)≤ε",
+  name:"Limite globale dell'errore",
+  definition:"L'errore di ricostruzione è uniformemente limitato su tutto il dominio fondamentale.",
+  lean:"∀ x, dist (S (R x)) x ≤ ε"
+},
+{
+  id:344,cat:"auf",symbol:"Eₙ→0",
+  name:"Convergenza ricostruttiva globale",
+  definition:"L'errore di ricostruzione tende a zero al crescere delle iterazioni o del livello di approssimazione.",
+  lean:"Tendsto E atTop (nhds 0)"
+},
+{
+  id:345,cat:"auf",symbol:"R∘S∘R=R",
+  name:"Coerenza rappresentativa globale",
+  definition:"La rappresentazione resta invariata quando viene sottoposta a ricostruzione e nuovamente rappresentata.",
+  lean:"∀ x, R (S (R x)) = R x"
+},
+{
+  id:346,cat:"auf",symbol:"S∘R∘S=S",
+  name:"Coerenza ricostruttiva globale",
+  definition:"La ricostruzione resta invariata quando viene rappresentata e successivamente ricostruita.",
+  lean:"∀ y, S (R (S y)) = S y"
+},
+{
+  id:347,cat:"auf",symbol:"AUF=R+T+G+S",
+  name:"Sintesi degli operatori AUF",
+  definition:"Sintesi concettuale dell'architettura attraverso rappresentazione, dinamica, generazione e ricostruzione.",
+  lean:"structure AUFCore (X Y : Type) where\n  R : X → Y\n  T : X → X\n  G : X → X\n  S : Y → X"
+},
+{
+  id:348,cat:"auf",symbol:"∀x, P(x)",
+  name:"Verifica di consistenza globale",
+  definition:"Condizione universale che permette di esprimere e verificare una proprietà strutturale sull'intero dominio.",
+  lean:"∀ x, P x"
+},
+{
+  id:349,cat:"auf",symbol:"Valid(AUF)",
+  name:"Validazione strutturale AUF",
+  definition:"Verifica della presenza e della coerenza delle proprietà fondamentali definite nell'architettura.",
+  lean:"True"
+},
+{
+  id:350,cat:"auf",symbol:"AUF2026",
+  name:"Corpus fondamentale AUF2026",
+  definition:"Raccolta strutturata di 350 primitive, definizioni, relazioni e proprietà relative a rappresentazione, quozienti, fibre, dinamica, stabilità, generazione, ricostruzione, informazione e osservabilità.",
+  lean:"def AUF2026 : ℕ := 350"
+}
+
+// ==========================================
+// FINE CORPUS AUF2026
+// TOTALE PREVISTO: 350 BLOCCHI
+// ==========================================
+
+];
+
+// SUCCESSIVE SARANNO INSERITI QUI.
+
+// NON INSERIRE FUNZIONI QUI.
+// NON INSERIRE ALTRE DICHIARAZIONI CONST QUI.
+// NON INSERIRE UN'ALTRA APERTURA DI ARRAY.
+
+</script>
+
+
+</body>
+</html>
