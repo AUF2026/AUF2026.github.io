@@ -1980,6 +1980,40 @@ function calcolaDifferenze(){
  show('diff-output',output);
 }
 
+function getVal8(id) {
+  return parseFloat(String(document.getElementById(id).value).trim().replace(',', '.'));
+}
+
+function calcolaCn81() {
+  const m1 = getVal8('m81_prev');
+  const m2 = getVal8('m81_curr');
+  const m3 = getVal8('m81_next');
+  const out = document.getElementById('out81_cn');
+  if (!Number.isFinite(m1) || !Number.isFinite(m2) || !Number.isFinite(m3)) {
+    out.textContent = 'Inserire tre valori numerici validi.';
+    return;
+  }
+  const cn = m3 - 2 * m2 + m1;
+  out.innerHTML = `<strong>Curvatura neutronica C<sub>N</sub>:</strong> ${cn.toFixed(3)} keV`;
+}
+
+function calcolaKP82() {
+  const c1 = getVal8('c82_prev');
+  const c2 = getVal8('c82_curr');
+  const c3 = getVal8('c82_next');
+  const out = document.getElementById('out82_kp');
+  if (!Number.isFinite(c1) || !Number.isFinite(c2) || !Number.isFinite(c3)) {
+    out.textContent = 'Inserire tre curvature valide.';
+    return;
+  }
+  const k1 = c1 - c2;
+  const k2 = c2 - c3;
+  const p = c3 - 2 * c2 + c1;
+  out.innerHTML =
+    `<strong>K₁ = C(Z−1) − C(Z):</strong> ${k1.toFixed(3)} keV<br>` +
+    `<strong>K₂ = C(Z) − C(Z+1):</strong> ${k2.toFixed(3)} keV<br>` +
+    `<strong>Seconda differenza protonica P:</strong> ${p.toFixed(3)} keV`;
+}
 </script>
 
 
@@ -1994,49 +2028,41 @@ Questa sezione permette di verificare le relazioni differenziali, calcolare gli 
 <div class="card">
 <h3>8.1 Calcolo della curvatura neutronica</h3>
 <p>Inserire le tre masse consecutive.</p>
-
 <div class="grid">
-<div>
-<label>M(Z,N−1) — keV</label>
-<input id="massMinus" type="number" step="any" value="-50000">
+  <div>
+    <label for="m81_prev">M(Z,N−1) — keV</label>
+    <input id="m81_prev" type="text" value="-50000">
+  </div>
+  <div>
+    <label for="m81_curr">M(Z,N) — keV</label>
+    <input id="m81_curr" type="text" value="-52000">
+  </div>
+  <div>
+    <label for="m81_next">M(Z,N+1) — keV</label>
+    <input id="m81_next" type="text" value="-51500">
+  </div>
 </div>
-<div>
-<label>M(Z,N) — keV</label>
-<input id="massCenter" type="number" step="any" value="-52000">
-</div>
-<div>
-<label>M(Z,N+1) — keV</label>
-<input id="massPlus" type="number" step="any" value="-51500">
-</div>
-</div>
+<button type="button" onclick="calcolaCn81()">Calcola Cn</button>
+<div id="out81_cn" class="formula">In attesa dei dati.</div>
 
-<button onclick="calculateCurvature()">Calcola Cn</button>
-<div id="curvatureResult" class="status">In attesa dei dati.</div>
-</div>
-
-<div class="card">
 <h3>8.2 Calcolo degli operatori K e P</h3>
-
 <p>Inserire tre curvature protoniche consecutive.</p>
-
 <div class="grid">
-<div>
-<label>C(Z−1)</label>
-<input id="cMinus" type="number" step="any" value="3111.066">
+  <div>
+    <label for="c82_prev">C(Z−1)</label>
+    <input id="c82_prev" type="text" value="3111.066">
+  </div>
+  <div>
+    <label for="c82_curr">C(Z)</label>
+    <input id="c82_curr" type="text" value="4080.325">
+  </div>
+  <div>
+    <label for="c82_next">C(Z+1)</label>
+    <input id="c82_next" type="text" value="4009.406">
+  </div>
 </div>
-<div>
-<label>C(Z)</label>
-<input id="cCenter" type="number" step="any" value="4080.325">
-</div>
-<div>
-<label>C(Z+1)</label>
-<input id="cPlus" type="number" step="any" value="4009.406">
-</div>
-</div>
-
-<button onclick="calculateKP()">Calcola K e P</button>
-<div id="kpResult" class="status">In attesa dei dati.</div>
-</div>
+<button type="button" onclick="calcolaKP82()">Calcola K e P</button>
+<div id="out82_kp" class="formula">In attesa dei dati.</div>
 
 <div class="card">
 <h3>8.3 Inversione differenziale</h3>
