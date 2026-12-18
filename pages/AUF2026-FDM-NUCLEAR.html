@@ -1759,25 +1759,29 @@ function calcolaORCF(){
 /* ==========================================
    SEZIONE 09 - ANALISI RESIDUI
    ========================================== */
-  // 9.1 - Calcolo del residuo
-
+// 9.1 - Calcolo del residuo
 function calculateResidual(){
+ const expEl = document.getElementById('expValue');
+ const modEl = document.getElementById('modelValue');
+ const outEls = document.querySelectorAll('#residualResult');
 
- const exp=getNumber('expValue');
- const model=getNumber('modelValue');
+ if(!expEl || !modEl || !outEls.length) return;
+
+ const exp = parseFloat(String(expEl.value).replace(',', '.'));
+ const model = parseFloat(String(modEl.value).replace(',', '.'));
 
  if(!Number.isFinite(exp) || !Number.isFinite(model)){
-  show('residualResult','Inserire valori numerici validi.');
+  outEls.forEach(el => el.innerHTML = 'Inserire valori numerici validi.');
   return;
  }
 
- const res=exp-model;
+ const res = exp - model;
+ const html =
+  '<strong>Valore sperimentale:</strong> ' + exp.toFixed(3) + '<br>' +
+  '<strong>Valore del modello:</strong> ' + model.toFixed(3) + '<br>' +
+  '<strong>Residuo R:</strong> ' + res.toFixed(3) + ' (|R| = ' + Math.abs(res).toFixed(3) + ')';
 
- show('residualResult',
-  '<strong>Valore sperimentale:</strong> '+fmt(exp)+'<br>'+
-  '<strong>Valore del modello:</strong> '+fmt(model)+'<br>'+
-  '<strong>Residuo R:</strong> '+fmt(res)+' (|R| = '+fmt(Math.abs(res))+')'
- );
+ outEls.forEach(el => el.innerHTML = html);
 }
 
 
