@@ -1726,6 +1726,35 @@ function calculateComplementary(){
  );
 }
 
+function calcolaORCF91() {
+  const getV = id => parseFloat(String(document.getElementById(id).value).trim().replace(',', '.'));
+  const mPrev = getV('m91_prev');
+  const mZero = getV('m91_zero');
+  const mNext = getV('m91_next');
+  const out = document.getElementById('out91_orcf');
+
+  if (!Number.isFinite(mPrev) || !Number.isFinite(mZero) || !Number.isFinite(mNext)) {
+    out.textContent = 'Inserire tre masse valide.';
+    return;
+  }
+
+  const a = mZero;
+  const b = (mNext - mPrev) / 2;
+  const c = (mNext - 2 * mZero + mPrev) / 2;
+
+  out.innerHTML =
+    `<strong>a (Livello):</strong> ${a.toFixed(3)} keV<br>` +
+    `<strong>b (Pendenza):</strong> ${b.toFixed(3)} keV<br>` +
+    `<strong>c (Curvatura):</strong> ${c.toFixed(3)} keV`;
+
+  const verify = document.getElementById('orcfVerify');
+  if (verify) {
+    verify.innerHTML =
+      `M(−1) = ${(a - b + c).toFixed(3)} keV · ` +
+      `M(0) = ${a.toFixed(3)} keV · ` +
+      `M(+1) = ${(a + b + c).toFixed(3)} keV`;
+  }
+}
 
 // 5.8 - Verificatore ORCF
 
