@@ -1759,6 +1759,27 @@ function calcolaORCF(){
 /* ==========================================
    SEZIONE 09 - ANALISI RESIDUI
    ========================================== */
+  // 9.1 - Calcolo del residuo
+
+function calculateResidual(){
+
+ const exp=getNumber('expValue');
+ const model=getNumber('modelValue');
+
+ if(!Number.isFinite(exp) || !Number.isFinite(model)){
+  show('residualResult','Inserire valori numerici validi.');
+  return;
+ }
+
+ const res=exp-model;
+
+ show('residualResult',
+  '<strong>Valore sperimentale:</strong> '+fmt(exp)+'<br>'+
+  '<strong>Valore del modello:</strong> '+fmt(model)+'<br>'+
+  '<strong>Residuo R:</strong> '+fmt(res)+' (|R| = '+fmt(Math.abs(res))+')'
+ );
+}
+
 
 // 9.2 - Riduzione dell'errore
 
