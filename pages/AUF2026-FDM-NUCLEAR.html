@@ -2176,22 +2176,46 @@ c = [M(Z,+1) − 2M(Z,0) + M(Z,−1)] / 2
 <h3>9.1 Calcolatore ORCF</h3>
 
 <div class="grid">
-<div>
-<label>M(Z,−1) — keV</label>
-<input id="orcfMinus" type="number" step="any" value="-65414.139">
-</div>
-<div>
-<label>M(Z,0) — keV</label>
-<input id="orcfCenter" type="number" step="any" value="-61900">
-</div>
-<div>
-<label>M(Z,+1) — keV</label>
-<input id="orcfPlus" type="number" step="any" value="-60099.389">
-</div>
+  <div>
+    <label>M(Z,−1) — keV</label>
+    <input id="orcf91_mPrev" type="text" value="-65414.139">
+  </div>
+  <div>
+    <label>M(Z,0) — keV</label>
+    <input id="orcf91_mZero" type="text" value="-61900">
+  </div>
+  <div>
+    <label>M(Z,+1) — keV</label>
+    <input id="orcf91_mNext" type="text" value="-60099.389">
+  </div>
 </div>
 
-<button onclick="calculateORCF()">Calcola decomposizione</button>
-<div id="orcfResult" class="status">Inserire i dati per iniziare.</div>
+<button type="button" onclick="
+  const p = v => parseFloat(String(document.getElementById(v).value).trim().replace(',', '.'));
+  const m1 = p('orcf91_mPrev'), m0 = p('orcf91_mZero'), m2 = p('orcf91_mNext');
+  const out = document.getElementById('orcf91_out');
+  if (!Number.isFinite(m1) || !Number.isFinite(m0) || !Number.isFinite(m2)) {
+    out.textContent = 'Inserire tre masse valide.';
+  } else {
+    const a = m0;
+    const b = (m2 - m1) / 2;
+    const c = (m2 - 2 * m0 + m1) / 2;
+    out.innerHTML =
+      '<strong>a (Livello):</strong> ' + a.toFixed(3) + ' keV<br>' +
+      '<strong>b (Pendenza):</strong> ' + b.toFixed(3) + ' keV<br>' +
+      '<strong>c (Curvatura):</strong> ' + c.toFixed(3) + ' keV';
+    const vBox = document.getElementById('orcfVerify');
+    if (vBox) {
+      vBox.innerHTML =
+        'M(−1) = ' + (a - b + c).toFixed(3) + ' keV · ' +
+        'M(0) = ' + a.toFixed(3) + ' keV · ' +
+        'M(+1) = ' + (a + b + c).toFixed(3) + ' keV';
+    }
+  }
+">Calcola decomposizione</button>
+
+<div id="orcf91_out" class="formula">Inserire i dati per iniziare.</div>
+
 
 <h3>9.2 Verifica della ricostruzione</h3>
 
