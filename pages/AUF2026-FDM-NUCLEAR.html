@@ -377,7 +377,7 @@ Ricostruzione e previsione strutturale
 <a href="#calcolo">Calcolatori</a>
 <a href="#residui">Residui</a>
 <a href="#validazione">Validazione</a>
-<a href="#conclusioni">Conclusioni</a>
+<a href="#multidominio">Conclusioni</a>
 </nav>
 
 <main>
@@ -1984,7 +1984,7 @@ function calcolaDifferenze(){
 
 
 <section id="calcolo">
-<div class="section-number">07 · LABORATORIO INTERATTIVO</div>
+<div class="section-number">08 · LABORATORIO INTERATTIVO</div>
 <h2>Calcolatori AUF2026/FDM</h2>
 
 <p>
@@ -1992,7 +1992,7 @@ Questa sezione permette di verificare le relazioni differenziali, calcolare gli 
 </p>
 
 <div class="card">
-<h3>7.1 Calcolo della curvatura neutronica</h3>
+<h3>8.1 Calcolo della curvatura neutronica</h3>
 <p>Inserire le tre masse consecutive.</p>
 
 <div class="grid">
@@ -2015,7 +2015,7 @@ Questa sezione permette di verificare le relazioni differenziali, calcolare gli 
 </div>
 
 <div class="card">
-<h3>7.2 Calcolo degli operatori K e P</h3>
+<h3>8.2 Calcolo degli operatori K e P</h3>
 
 <p>Inserire tre curvature protoniche consecutive.</p>
 
@@ -2039,7 +2039,7 @@ Questa sezione permette di verificare le relazioni differenziali, calcolare gli 
 </div>
 
 <div class="card">
-<h3>7.3 Inversione differenziale</h3>
+<h3>8.3 Inversione differenziale</h3>
 
 <p>
 Calcolo della seconda differenza di una sequenza K e identificazione della componente superiore.
@@ -2065,7 +2065,7 @@ Calcolo della seconda differenza di una sequenza K e identificazione della compo
 </div>
 
 <div class="card">
-<h3>7.4 Ricostruzione della massa centrale</h3>
+<h3>8.4 Ricostruzione della massa centrale</h3>
 
 <p>
 Dalla definizione della curvatura:
@@ -2097,7 +2097,7 @@ M(Z,N) = [M(Z,N−1) + M(Z,N+1) − Cn] / 2
 </section>
 
 <section id="orcf">
-<div class="section-number">08 · OPERATORE COMPLEMENTARE</div>
+<div class="section-number">09 · OPERATORE COMPLEMENTARE</div>
 <h2>Laboratorio ORCF</h2>
 
 <p>
@@ -2118,7 +2118,7 @@ b = [M(Z,+1) − M(Z,−1)] / 2
 c = [M(Z,+1) − 2M(Z,0) + M(Z,−1)] / 2
 </div>
 
-<h3>8.1 Calcolatore ORCF</h3>
+<h3>9.1 Calcolatore ORCF</h3>
 
 <div class="grid">
 <div>
@@ -2138,7 +2138,7 @@ c = [M(Z,+1) − 2M(Z,0) + M(Z,−1)] / 2
 <button onclick="calculateORCF()">Calcola decomposizione</button>
 <div id="orcfResult" class="status">Inserire i dati per iniziare.</div>
 
-<h3>8.2 Verifica della ricostruzione</h3>
+<h3>9.2 Verifica della ricostruzione</h3>
 
 <p>
 Il calcolatore verifica la ricostruzione dei tre punti attraverso i coefficienti a, b e c.
@@ -2148,7 +2148,7 @@ Il calcolatore verifica la ricostruzione dei tre punti attraverso i coefficienti
 La verifica comparirà dopo il calcolo.
 </div>
 
-<h3>8.3 Ricostruzione protonica complementare</h3>
+<h3>9.3 Ricostruzione protonica complementare</h3>
 
 <p>
 Per due elementi consecutivi si calcolano le differenze dei coefficienti:
@@ -2197,7 +2197,7 @@ K = −CF
 </section>
 
 <section id="residui">
-<div class="section-number">09 · ANALISI DIFFERENZIALE</div>
+<div class="section-number">10 · ANALISI DIFFERENZIALE</div>
 <h2>Analisi dei residui strutturali</h2>
 
 <p>
@@ -2220,7 +2220,7 @@ KR = −ΔZCR
 PR = ΔZ²CR
 </div>
 
-<h3>9.1 Calcolatore del residuo</h3>
+<h3>10.1 Calcolatore del residuo</h3>
 
 <div class="grid">
 <div>
@@ -2236,7 +2236,7 @@ PR = ΔZ²CR
 <button onclick="calculateResidual()">Calcola residuo</button>
 <div id="residualResult" class="status">In attesa dei dati.</div>
 
-<h3>9.2 Riduzione dell'errore</h3>
+<h3>10.2 Riduzione dell'errore</h3>
 
 <p>
 La riduzione relativa dell'errore quadratico è definita da:
@@ -2260,7 +2260,7 @@ La riduzione relativa dell'errore quadratico è definita da:
 <button onclick="calculateReduction()">Calcola riduzione</button>
 <div id="reductionResult" class="status">In attesa dei dati.</div>
 
-<h3>9.3 Confronto tra residui</h3>
+<h3>10.3 Confronto tra residui</h3>
 
 <p>
 Inserire una sequenza di residui separati da virgola. Il calcolatore restituisce la media, la somma dei quadrati e la radice dell'errore quadratico medio.
@@ -2280,14 +2280,14 @@ Inserire una sequenza di residui separati da virgola. Il calcolatore restituisce
 
 
 <section id="inversione">
-<div class="section-number">04 · RELAZIONE 962.2</div>
+<div class="section-number">11 · RELAZIONE 962.2</div>
 <h2>Principio Faure di inversione differenziale</h2>
 
 <p class="lead">
 La discrepanza fra valore osservato e valore ricostruito non viene eliminata: viene sottoposta alla stessa struttura differenziale dell'osservabile originario.
 </p>
 
-<h3>4.1 Sequenza Mn–Ni a N=28</h3>
+<h3>11.1 Sequenza Mn–Ni a N=28</h3>
 
 <div class="table-wrap">
 <table>
@@ -2313,7 +2313,7 @@ K₁ = C<sub>Fe</sub> − C<sub>Co</sub> = +70,919
 K₂ = C<sub>Co</sub> − C<sub>Ni</sub> = −2385,970
 </div>
 
-<h3>4.2 Estrazione della discrepanza</h3>
+<h3>11.2 Estrazione della discrepanza</h3>
 
 <p>L'estrapolazione lineare precedente produceva:</p>
 
@@ -2349,7 +2349,7 @@ K₂ − 2K₁ + K₀
 = +3497,067 keV</strong>
 </div>
 
-<h3>4.3 Relazione con il residuo di massa</h3>
+<h3>11.3 Relazione con il residuo di massa</h3>
 
 <p>La ricostruzione della massa centrale utilizza:</p>
 
@@ -2370,7 +2370,7 @@ r<sub>M</sub> = 3497,067/2
 La corrispondenza fra discrepanza differenziale e residuo di massa costituisce il passaggio operativo centrale della Relazione 962.2.
 </div>
 
-<h3>4.4 Estensione alla sequenza del rame</h3>
+<h3>11.4 Estensione alla sequenza del rame</h3>
 
 <div class="table-wrap">
 <table>
@@ -2408,7 +2408,7 @@ D = −10414,858 keV
 = −10414,858 keV</strong>
 </div>
 
-<h3>4.5 Estensione alla sequenza dello zinco</h3>
+<h3>11.5 Estensione alla sequenza dello zinco</h3>
 
 <div class="table-wrap">
 <table>
@@ -2436,7 +2436,7 @@ J₂ = C<sub>Zn</sub> − 3C<sub>Cu</sub>
 <strong>J₂ = +7047,454 keV</strong>
 </div>
 
-<h3>4.6 Evoluzione della gerarchia</h3>
+<h3>11.6 Evoluzione della gerarchia</h3>
 
 <div class="table-wrap">
 <table>
@@ -2461,7 +2461,7 @@ L₀ = −10414,858 keV
 La sequenza presenta inversioni di segno e variazioni di ampiezza. Queste componenti vengono conservate come informazioni della gerarchia differenziale.
 </p>
 
-<h3>4.7 Inversione predittiva su Zn-58</h3>
+<h3>11.7 Inversione predittiva su Zn-58</h3>
 
 <div class="formula">
 Ĉ<sub>Zn</sub> =
@@ -2501,7 +2501,7 @@ r<sub>Zn58</sub> = +12190,052 keV
 = +24380,103 keV</strong>
 </div>
 
-<h3>4.8 Gerarchia J–L–Q</h3>
+<h3>11.8 Gerarchia J–L–Q</h3>
 
 <div class="table-wrap">
 <table>
@@ -2520,14 +2520,14 @@ r<sub>Zn58</sub> = +12190,052 keV
 </section>
 
 <section id="orcf">
-<div class="section-number">05 · RELAZIONE 963.3</div>
+<div class="section-number">12 · RELAZIONE 963.3</div>
 <h2>Operatore di Ricostruzione Complementare Faure</h2>
 
 <p class="lead">
 L'ORCF rappresenta esattamente una terna locale di masse neutroniche mediante tre componenti indipendenti: livello, pendenza e curvatura.
 </p>
 
-<h3>5.1 Rappresentazione della terna neutronica</h3>
+<h3>12.1 Rappresentazione della terna neutronica</h3>
 
 <p>
 Consideriamo tre isotopi consecutivi, con coordinata neutronica locale:
@@ -2561,7 +2561,7 @@ c(Z) = Δ<sub>N</sub>²M(Z,0)/2
 La rappresentazione non introduce un'approssimazione sui tre punti: è un'identità algebrica locale.
 </p>
 
-<h3>5.2 Derivazione dei canali complementari</h3>
+<h3>12.2 Derivazione dei canali complementari</h3>
 
 <p>
 Applicando la differenza protonica alla rappresentazione:
@@ -2622,7 +2622,7 @@ F<sub>Faure</sub> =
 (A<sub>F</sub>, B<sub>F</sub>, C<sub>F</sub>)
 </div>
 
-<h3>5.3 Chiusura locale</h3>
+<h3>12.3 Chiusura locale</h3>
 
 <p>
 Le tre componenti consentono di ricostruire tutte le variazioni protoniche dei tre livelli neutronici locali.
@@ -2640,7 +2640,7 @@ Le tre componenti consentono di ricostruire tutte le variazioni protoniche dei t
 La chiusura è esatta per i tre punti locali considerati. Non implica automaticamente che l'intera superficie nucleare globale sia descritta da un polinomio quadratico.
 </div>
 
-<h3>5.4 Applicazione N=50</h3>
+<h3>12.4 Applicazione N=50</h3>
 
 <div class="table-wrap">
 <table>
@@ -2667,7 +2667,7 @@ La chiusura è esatta per i tre punti locali considerati. Non implica automatica
 </table>
 </div>
 
-<h3>5.5 Applicazione N=82</h3>
+<h3>12.5 Applicazione N=82</h3>
 
 <div class="table-wrap">
 <table>
@@ -2694,7 +2694,7 @@ La chiusura è esatta per i tre punti locali considerati. Non implica automatica
 </table>
 </div>
 
-<h3>5.6 Applicazione N=126</h3>
+<h3>12.6 Applicazione N=126</h3>
 
 <div class="table-wrap">
 <table>
@@ -2721,7 +2721,7 @@ La chiusura è esatta per i tre punti locali considerati. Non implica automatica
 </table>
 </div>
 
-<h3>5.7 Regolarità complementari</h3>
+<h3>12.7 Regolarità complementari</h3>
 
 <p>
 Nei sei intervalli delle tre regioni, i valori riportati soddisfano:
@@ -2760,7 +2760,7 @@ K : (+,−)
 La decomposizione ORCF completa la rappresentazione delle variazioni protoniche locali, distinguendo le componenti di livello, pendenza e curvatura.
 </p>
 
-<h3>5.8 Verificatore ORCF interattivo</h3>
+<h3>12.8 Verificatore ORCF interattivo</h3>
 
 <p class="muted">
 Inserisci i tre coefficienti della terna iniziale e quelli della terna finale. Il calcolatore determina i tre canali e ricostruisce le variazioni ai livelli j = −1, 0, +1.
@@ -2803,14 +2803,14 @@ Premi Calcola ORCF per eseguire la verifica.
 </section>
 
 <section id="residui">
-<div class="section-number">06 · ANALISI DIFFERENZIALE DEI RESIDUI</div>
+<div class="section-number">13 · ANALISI DIFFERENZIALE DEI RESIDUI</div>
 <h2>Residui strutturali e operatori stabilizzatori</h2>
 
 <p class="lead">
 Il residuo viene trattato come una componente informativa da analizzare mediante gli stessi operatori applicati alle osservazioni originarie.
 </p>
 
-<h3>6.1 Definizione del residuo</h3>
+<h3>13.1 Definizione del residuo</h3>
 
 <div class="formula center">
 R(Z,N) = M<sub>AME</sub>(Z,N) − M<sub>modello</sub>(Z,N)
@@ -2831,7 +2831,7 @@ F<sub>R</sub> =
  Δ<sub>Z</sub>Δ<sub>N</sub><sup>2</sup>R)
 </div>
 
-<h3>6.2 Componenti considerate</h3>
+<h3>13.2 Componenti considerate</h3>
 
 <div class="grid">
 <div class="card">
@@ -2852,7 +2852,7 @@ F<sub>R</sub> =
 </div>
 </div>
 
-<h3>6.3 Ricostruzione e residuo conservato</h3>
+<h3>13.3 Ricostruzione e residuo conservato</h3>
 
 <div class="formula">
 E<sub>prima</sub> = Σ<sub>i</sub> R<sub>i</sub><sup>2</sup>
@@ -2877,7 +2877,7 @@ R<sub>res</sub> = R − R̂
 Il residuo risultante non viene considerato automaticamente rumore o errore casuale. Può contenere una struttura differenziale ulteriore, da sottoporre a verifica.
 </div>
 
-<h3>6.4 Calcolatore della riduzione del residuo</h3>
+<h3>13.4 Calcolatore della riduzione del residuo</h3>
 
 <p class="muted">
 Inserisci le sequenze di residui iniziali e ricostruiti, separate da virgole. Il calcolatore determina l'errore quadratico prima e dopo la ricostruzione.
@@ -2900,14 +2900,14 @@ In attesa dei dati.
 </section>
 
 <section id="validazione">
-<div class="section-number">07 · PREVISIONE E VALIDAZIONE</div>
+<div class="section-number">14 · PREVISIONE E VALIDAZIONE</div>
 <h2>Previsioni quantitative e verifiche ripetute</h2>
 
 <p class="lead">
 La capacità predittiva è distinta dalla ricostruzione retrospettiva dei dati utilizzati per derivare gli operatori.
 </p>
 
-<h3>7.1 Risultato Ni-56</h3>
+<h3>14.1 Risultato Ni-56</h3>
 
 <div class="grid">
 <div class="card">
@@ -2928,7 +2928,7 @@ Il risultato Ni-56 viene conservato come previsione quantitativa indipendente do
 La riduzione del 45,3% è il valore registrato nel dossier. Per una verifica indipendente occorre associare al risultato la previsione originaria, il valore osservato, la baseline e le rispettive incertezze.
 </div>
 
-<h3>7.2 Protocollo di validazione</h3>
+<h3>14.2 Protocollo di validazione</h3>
 
 <p>Il programma comprende:</p>
 
@@ -2941,7 +2941,7 @@ La riduzione del 45,3% è il valore registrato nel dossier. Per una verifica ind
 <li>Applicazione delle stesse regole in regioni differenti.</li>
 </ul>
 
-<h3>7.3 Registro delle verifiche</h3>
+<h3>14.3 Registro delle verifiche</h3>
 
 <p>
 Il dossier registra oltre mille passaggi di controllo e applicazione. Il numero viene conservato come dato del programma, distinto dal numero di prove indipendenti e dai campioni effettivamente utilizzati.
@@ -2960,7 +2960,7 @@ Registro iniziale: oltre mille passaggi riportati nel dossier.
 </div>
 </div>
 
-<h3>7.4 Residuo come informazione evolutiva</h3>
+<h3>14.4 Residuo come informazione evolutiva</h3>
 
 <div class="formula">
 R₀ = X<sub>osservato</sub> − X<sub>ricostruito,0</sub>
@@ -2988,7 +2988,7 @@ La successione consente di studiare l'evoluzione della componente non ricostruit
 </section>
 
 <section id="chiusura">
-<div class="section-number">08 · CHIUSURA DELLA GERARCHIA</div>
+<div class="section-number">15 · CHIUSURA DELLA GERARCHIA</div>
 <h2>Condizione di chiusura differenziale</h2>
 
 <p>
@@ -3003,7 +3003,7 @@ C<sub>m</sub> = Δ<sub>Z</sub><sup>m</sup>C<sub>N</sub>
 Una gerarchia differenziale si chiude quando le differenze successive non introducono informazione indipendente rispetto alle precedenti, secondo una relazione determinante stabile sul dominio considerato.
 </p>
 
-<h3>8.1 Caso particolare</h3>
+<h3>15.1 Caso particolare</h3>
 
 <div class="formula center">
 Δ<sub>Z</sub><sup>m+1</sup>C<sub>N</sub> = 0
@@ -3013,7 +3013,7 @@ Una gerarchia differenziale si chiude quando le differenze successive non introd
 In questo caso la curvatura è rappresentabile mediante un polinomio discreto di grado non superiore a m.
 </p>
 
-<h3>8.2 Condizione generale</h3>
+<h3>15.2 Condizione generale</h3>
 
 <p>
 La chiusura non richiede necessariamente che una differenza superiore sia nulla. È sufficiente che le componenti superiori siano determinate dalle precedenti attraverso una relazione funzionale stabile e verificabile.
@@ -3023,7 +3023,7 @@ La chiusura non richiede necessariamente che una differenza superiore sia nulla.
 Il criterio informativo è la dipendenza funzionale delle nuove componenti, non il loro semplice valore numerico.
 </div>
 
-<h3>8.3 Verificatore delle differenze finite</h3>
+<h3>15.3 Verificatore delle differenze finite</h3>
 
 <p class="muted">
 Inserisci una successione numerica. Il calcolatore genera le differenze finite successive, permettendo di osservare la struttura della gerarchia.
@@ -3041,7 +3041,7 @@ Inserisci almeno due valori.
 </section>
 
 <section id="multidominio">
-<div class="section-number">09 · ESTENSIONE MULTIDOMINIO</div>
+<div class="section-number">16 · ESTENSIONE MULTIDOMINIO</div>
 <h2>Trasferimento dell'architettura matematica</h2>
 
 <p class="lead">
@@ -3071,7 +3071,7 @@ AUF2026/FDM viene sviluppato come architettura generale di identificazione, inve
 </div>
 </div>
 
-<h3>9.1 Procedimento comune</h3>
+<h3>16.1 Procedimento comune</h3>
 
 <div class="formula center">
 Osservazione
